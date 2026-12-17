@@ -1,0 +1,767 @@
+{
+  "schemaVersion": 1,
+  "atlas": "materials.webp",
+  "size": [
+    1536,
+    768
+  ],
+  "cell": [
+    384,
+    384
+  ],
+  "grid": [
+    4,
+    2
+  ],
+  "order": [
+    "granite",
+    "moss",
+    "gold-leaf",
+    "bone",
+    "coarse-cloth",
+    "scales",
+    "rust",
+    "wax"
+  ],
+  "quality": 100,
+  "encoding": {
+    "lossless": true,
+    "quality": 100,
+    "method": 6,
+    "coloursPerCell": 128
+  },
+  "bytes": 1011434,
+  "sha256": "af9895022a1b1979d2265050f5eb60be589235957679c6f841f3746caa314e3d",
+  "budgetBytes": 1258291,
+  "server": "http://127.0.0.1:13305",
+  "model": "Flux-2-Klein-4B",
+  "promptPrefix": "seamless tileable {material} texture, top-down, flat, no objects, no shadows, no perspective, tileable, even diffuse albedo, fills the frame edge to edge, no lighting gradient",
+  "promptSuffix": "no vignette, no border, no frame, no text, no logo, no single hero object, no depth of field",
+  "seamRepair": {
+    "method": "wrap-blend",
+    "band": 32,
+    "why": "Flux cannot emit a pixel-wrapping boundary. A deterministic 32-pixel wrap blend makes the opposite edges equal by construction; the raw model PNG is kept beside the repaired sheet and the checks grade the repaired sheet."
+  },
+  "materials": {
+    "granite": {
+      "prompt": "seamless tileable cold grey granite stone with fine grain texture, top-down, flat, no objects, no shadows, no perspective, tileable, even diffuse albedo, fills the frame edge to edge, no lighting gradient, no vignette, no border, no frame, no text, no logo, no single hero object, no depth of field",
+      "seed": 7301,
+      "steps": 4,
+      "model": "Flux-2-Klein-4B",
+      "size": [
+        512,
+        512
+      ],
+      "attempts": 1,
+      "seconds": 80.27,
+      "repair": {
+        "method": "wrap-blend",
+        "band": 32,
+        "why": "Flux cannot emit a pixel-wrapping boundary. A deterministic 32-pixel wrap blend makes the opposite edges equal by construction; the raw model PNG is kept beside the repaired sheet and the checks grade the repaired sheet."
+      },
+      "status": "accepted",
+      "accepted": true,
+      "failedCheck": null,
+      "failedChecks": [],
+      "checks": {
+        "seam": {
+          "value": 0.0,
+          "limit": 3.0,
+          "pass": true,
+          "columnsAndRows": {
+            "columns": 0.0,
+            "rows": 0.0
+          }
+        },
+        "luminance": {
+          "value": 1.7766,
+          "limit": 8.0,
+          "grid": [
+            4,
+            4
+          ],
+          "pass": true,
+          "tileMeans": [
+            155.2552,
+            154.368,
+            154.9307,
+            155.4959,
+            155.1251,
+            154.7007,
+            153.9515,
+            154.9086,
+            155.7281,
+            154.6503,
+            155.2012,
+            154.4847,
+            155.7011,
+            154.869,
+            154.8871,
+            154.8032
+          ]
+        },
+        "palette": {
+          "mean": [
+            150.674,
+            155.979,
+            161.024
+          ],
+          "band": {
+            "r": [
+              80,
+              170
+            ],
+            "g": [
+              85,
+              175
+            ],
+            "b": [
+              90,
+              185
+            ]
+          },
+          "pass": true
+        }
+      },
+      "atlasRect": [
+        0,
+        0,
+        384,
+        384
+      ],
+      "sourceSha256": "28128ca15f781b30cea651ee629223d60d4c74cd4c21e8161f345adab3f9d467",
+      "sheetSha256": "f9ad6b734b6a1b1f5c5241b3b66dc73b4947046d306cd36402a2ea2facec9901",
+      "fallbackColor": "#80858a"
+    },
+    "moss": {
+      "prompt": "seamless tileable damp green moss fuzz over dark soil texture, top-down, flat, no objects, no shadows, no perspective, tileable, even diffuse albedo, fills the frame edge to edge, no lighting gradient, no vignette, no border, no frame, no text, no logo, no single hero object, no depth of field",
+      "seed": 7302,
+      "steps": 4,
+      "model": "Flux-2-Klein-4B",
+      "size": [
+        512,
+        512
+      ],
+      "attempts": 1,
+      "seconds": 80.4,
+      "repair": {
+        "method": "wrap-blend",
+        "band": 32,
+        "why": "Flux cannot emit a pixel-wrapping boundary. A deterministic 32-pixel wrap blend makes the opposite edges equal by construction; the raw model PNG is kept beside the repaired sheet and the checks grade the repaired sheet."
+      },
+      "status": "accepted",
+      "accepted": true,
+      "failedCheck": null,
+      "failedChecks": [],
+      "checks": {
+        "seam": {
+          "value": 0.0,
+          "limit": 3.0,
+          "pass": true,
+          "columnsAndRows": {
+            "columns": 0.0,
+            "rows": 0.0
+          }
+        },
+        "luminance": {
+          "value": 6.7295,
+          "limit": 8.0,
+          "grid": [
+            4,
+            4
+          ],
+          "pass": true,
+          "tileMeans": [
+            53.3552,
+            56.0815,
+            55.8035,
+            53.6368,
+            53.6726,
+            54.7145,
+            55.4025,
+            53.2408,
+            54.8168,
+            52.7867,
+            54.8351,
+            54.0704,
+            54.1951,
+            57.726,
+            55.8889,
+            50.9965
+          ]
+        },
+        "palette": {
+          "mean": [
+            41.603,
+            67.845,
+            19.148
+          ],
+          "band": {
+            "r": [
+              30,
+              120
+            ],
+            "g": [
+              50,
+              150
+            ],
+            "b": [
+              10,
+              110
+            ]
+          },
+          "pass": true
+        }
+      },
+      "atlasRect": [
+        384,
+        0,
+        384,
+        384
+      ],
+      "sourceSha256": "ba07413b37acdb717fcf4527a4b627505ef3c545d2f47e9b2ff381f6dade8fc5",
+      "sheetSha256": "108229366492a65a0676b45c362c064db844f1d6a817d0cc48af6ccd8edff5ce",
+      "fallbackColor": "#5d7a43"
+    },
+    "gold-leaf": {
+      "prompt": "seamless tileable perfectly uniform flat matte yellow-ochre gold leaf, no shine, no reflections, no highlights, no shading and no gradient texture, top-down, flat, no objects, no shadows, no perspective, tileable, even diffuse albedo, fills the frame edge to edge, no lighting gradient, no vignette, no border, no frame, no text, no logo, no single hero object, no depth of field",
+      "seed": 7303,
+      "steps": 4,
+      "model": "Flux-2-Klein-4B",
+      "size": [
+        512,
+        512
+      ],
+      "attempts": 1,
+      "seconds": 67.7,
+      "repair": {
+        "method": "wrap-blend",
+        "band": 32,
+        "why": "Flux cannot emit a pixel-wrapping boundary. A deterministic 32-pixel wrap blend makes the opposite edges equal by construction; the raw model PNG is kept beside the repaired sheet and the checks grade the repaired sheet."
+      },
+      "status": "accepted",
+      "accepted": true,
+      "failedCheck": null,
+      "failedChecks": [],
+      "checks": {
+        "seam": {
+          "value": 0.0,
+          "limit": 3.0,
+          "pass": true,
+          "columnsAndRows": {
+            "columns": 0.0,
+            "rows": 0.0
+          }
+        },
+        "luminance": {
+          "value": 2.2386,
+          "limit": 8.0,
+          "grid": [
+            4,
+            4
+          ],
+          "pass": true,
+          "tileMeans": [
+            151.9166,
+            152.7937,
+            152.3041,
+            152.6441,
+            151.8357,
+            153.2158,
+            152.7009,
+            152.6474,
+            151.3613,
+            152.0266,
+            151.8113,
+            152.1548,
+            150.9772,
+            152.0775,
+            151.7625,
+            151.7495
+          ]
+        },
+        "palette": {
+          "mean": [
+            192.704,
+            160.3,
+            3.441
+          ],
+          "band": {
+            "r": [
+              120,
+              235
+            ],
+            "g": [
+              85,
+              200
+            ],
+            "b": [
+              0,
+              140
+            ]
+          },
+          "pass": true
+        }
+      },
+      "atlasRect": [
+        768,
+        0,
+        384,
+        384
+      ],
+      "sourceSha256": "8a43e08842785eea62b2bac414d11509f3c36aa1e4ee92fd11caab70fd21089f",
+      "sheetSha256": "fc3e7a35dd3f1b936c6a252940910836baf8cb6cbc22e5cc0c41a375100a8379",
+      "fallbackColor": "#c89a3c"
+    },
+    "bone": {
+      "prompt": "seamless tileable pale matte bone with faint striation texture, top-down, flat, no objects, no shadows, no perspective, tileable, even diffuse albedo, fills the frame edge to edge, no lighting gradient, no vignette, no border, no frame, no text, no logo, no single hero object, no depth of field",
+      "seed": 7304,
+      "steps": 4,
+      "model": "Flux-2-Klein-4B",
+      "size": [
+        512,
+        512
+      ],
+      "attempts": 1,
+      "seconds": 215.93,
+      "repair": {
+        "method": "wrap-blend",
+        "band": 32,
+        "why": "Flux cannot emit a pixel-wrapping boundary. A deterministic 32-pixel wrap blend makes the opposite edges equal by construction; the raw model PNG is kept beside the repaired sheet and the checks grade the repaired sheet."
+      },
+      "status": "accepted",
+      "accepted": true,
+      "failedCheck": null,
+      "failedChecks": [],
+      "checks": {
+        "seam": {
+          "value": 0.0,
+          "limit": 3.0,
+          "pass": true,
+          "columnsAndRows": {
+            "columns": 0.0,
+            "rows": 0.0
+          }
+        },
+        "luminance": {
+          "value": 1.5659,
+          "limit": 8.0,
+          "grid": [
+            4,
+            4
+          ],
+          "pass": true,
+          "tileMeans": [
+            222.1592,
+            222.5558,
+            221.9258,
+            221.9084,
+            222.1448,
+            222.0426,
+            222.3988,
+            222.4037,
+            223.474,
+            222.5261,
+            223.0798,
+            221.9081,
+            222.5995,
+            222.8426,
+            222.4049,
+            222.325
+          ]
+        },
+        "palette": {
+          "mean": [
+            226.963,
+            221.746,
+            213.734
+          ],
+          "band": {
+            "r": [
+              150,
+              245
+            ],
+            "g": [
+              140,
+              235
+            ],
+            "b": [
+              100,
+              235
+            ]
+          },
+          "pass": true
+        }
+      },
+      "atlasRect": [
+        1152,
+        0,
+        384,
+        384
+      ],
+      "sourceSha256": "96ff7c6568474dc29362aa0ce05f5a81dcb5a4b39eafea1a37ee823ed9ab78c6",
+      "sheetSha256": "ad631f6dbf7465ddd3ad138bc9a888323046784206c07efa95e75a4f4ac1b2c1",
+      "fallbackColor": "#d8cdb4"
+    },
+    "coarse-cloth": {
+      "prompt": "seamless tileable coarse woven undyed brown cloth fibre with visible weft texture, top-down, flat, no objects, no shadows, no perspective, tileable, even diffuse albedo, fills the frame edge to edge, no lighting gradient, no vignette, no border, no frame, no text, no logo, no single hero object, no depth of field",
+      "seed": 7305,
+      "steps": 4,
+      "model": "Flux-2-Klein-4B",
+      "size": [
+        512,
+        512
+      ],
+      "attempts": 1,
+      "seconds": 76.45,
+      "repair": {
+        "method": "wrap-blend",
+        "band": 32,
+        "why": "Flux cannot emit a pixel-wrapping boundary. A deterministic 32-pixel wrap blend makes the opposite edges equal by construction; the raw model PNG is kept beside the repaired sheet and the checks grade the repaired sheet."
+      },
+      "status": "accepted",
+      "accepted": true,
+      "failedCheck": null,
+      "failedChecks": [],
+      "checks": {
+        "seam": {
+          "value": 0.0,
+          "limit": 3.0,
+          "pass": true,
+          "columnsAndRows": {
+            "columns": 0.0,
+            "rows": 0.0
+          }
+        },
+        "luminance": {
+          "value": 1.0071,
+          "limit": 8.0,
+          "grid": [
+            4,
+            4
+          ],
+          "pass": true,
+          "tileMeans": [
+            91.0287,
+            90.9821,
+            91.0337,
+            90.9509,
+            91.2181,
+            90.9974,
+            90.5603,
+            91.0396,
+            91.5462,
+            91.2194,
+            90.8465,
+            90.8015,
+            91.4798,
+            91.1459,
+            91.1251,
+            90.5391
+          ]
+        },
+        "palette": {
+          "mean": [
+            112.155,
+            84.863,
+            67.405
+          ],
+          "band": {
+            "r": [
+              80,
+              190
+            ],
+            "g": [
+              65,
+              170
+            ],
+            "b": [
+              45,
+              145
+            ]
+          },
+          "pass": true
+        }
+      },
+      "atlasRect": [
+        0,
+        384,
+        384,
+        384
+      ],
+      "sourceSha256": "571088faed3159149792a7e207440d4b383e720e511f9c4f8490e040276dc93c",
+      "sheetSha256": "adb308ba9b0a03d65688c11c4f4bf431df87eefcb6f976465cf0ae505c96d414",
+      "fallbackColor": "#9a7b58"
+    },
+    "scales": {
+      "prompt": "seamless tileable overlapping flat reptile scales in muted grey-green texture, top-down, flat, no objects, no shadows, no perspective, tileable, even diffuse albedo, fills the frame edge to edge, no lighting gradient, no vignette, no border, no frame, no text, no logo, no single hero object, no depth of field",
+      "seed": 7306,
+      "steps": 4,
+      "model": "Flux-2-Klein-4B",
+      "size": [
+        512,
+        512
+      ],
+      "attempts": 1,
+      "seconds": 76.08,
+      "repair": {
+        "method": "wrap-blend",
+        "band": 32,
+        "why": "Flux cannot emit a pixel-wrapping boundary. A deterministic 32-pixel wrap blend makes the opposite edges equal by construction; the raw model PNG is kept beside the repaired sheet and the checks grade the repaired sheet."
+      },
+      "status": "accepted",
+      "accepted": true,
+      "failedCheck": null,
+      "failedChecks": [],
+      "checks": {
+        "seam": {
+          "value": 0.0,
+          "limit": 3.0,
+          "pass": true,
+          "columnsAndRows": {
+            "columns": 0.0,
+            "rows": 0.0
+          }
+        },
+        "luminance": {
+          "value": 1.4648,
+          "limit": 8.0,
+          "grid": [
+            4,
+            4
+          ],
+          "pass": true,
+          "tileMeans": [
+            132.4055,
+            132.9382,
+            132.3295,
+            132.5226,
+            133.1002,
+            133.5632,
+            132.9539,
+            133.08,
+            133.3361,
+            133.7943,
+            133.311,
+            132.9645,
+            132.9826,
+            133.5356,
+            133.1504,
+            132.8797
+          ]
+        },
+        "palette": {
+          "mean": [
+            126.525,
+            138.019,
+            125.198
+          ],
+          "band": {
+            "r": [
+              60,
+              160
+            ],
+            "g": [
+              70,
+              170
+            ],
+            "b": [
+              60,
+              160
+            ]
+          },
+          "pass": true
+        }
+      },
+      "atlasRect": [
+        384,
+        384,
+        384,
+        384
+      ],
+      "sourceSha256": "699d96a70fa4c930ca8cdb2aba2d708c6f73bc4a91c2a6c74bf09b69c814797e",
+      "sheetSha256": "2a263a812e7e7e49f5d1cc36dba19814a4f212e266400138287c9209747a7746",
+      "fallbackColor": "#718078"
+    },
+    "rust": {
+      "prompt": "seamless tileable orange-brown pitted rusted iron texture, top-down, flat, no objects, no shadows, no perspective, tileable, even diffuse albedo, fills the frame edge to edge, no lighting gradient, no vignette, no border, no frame, no text, no logo, no single hero object, no depth of field",
+      "seed": 7307,
+      "steps": 4,
+      "model": "Flux-2-Klein-4B",
+      "size": [
+        512,
+        512
+      ],
+      "attempts": 1,
+      "seconds": 74.9,
+      "repair": {
+        "method": "wrap-blend",
+        "band": 32,
+        "why": "Flux cannot emit a pixel-wrapping boundary. A deterministic 32-pixel wrap blend makes the opposite edges equal by construction; the raw model PNG is kept beside the repaired sheet and the checks grade the repaired sheet."
+      },
+      "status": "accepted",
+      "accepted": true,
+      "failedCheck": null,
+      "failedChecks": [],
+      "checks": {
+        "seam": {
+          "value": 0.0,
+          "limit": 3.0,
+          "pass": true,
+          "columnsAndRows": {
+            "columns": 0.0,
+            "rows": 0.0
+          }
+        },
+        "luminance": {
+          "value": 1.78,
+          "limit": 8.0,
+          "grid": [
+            4,
+            4
+          ],
+          "pass": true,
+          "tileMeans": [
+            109.5606,
+            109.0992,
+            109.0032,
+            108.6201,
+            108.7518,
+            109.0291,
+            108.9186,
+            108.6194,
+            109.4792,
+            108.4458,
+            107.893,
+            108.5434,
+            109.2303,
+            109.673,
+            109.5824,
+            108.3391
+          ]
+        },
+        "palette": {
+          "mean": [
+            190.989,
+            83.893,
+            22.575
+          ],
+          "band": {
+            "r": [
+              90,
+              215
+            ],
+            "g": [
+              50,
+              145
+            ],
+            "b": [
+              0,
+              110
+            ]
+          },
+          "pass": true
+        }
+      },
+      "atlasRect": [
+        768,
+        384,
+        384,
+        384
+      ],
+      "sourceSha256": "f6bd4f25e02f1f6baf6e041ae7e97639df1f625c657d47315253415c649ff87e",
+      "sheetSha256": "5e7d2f4d1ab6444a9a1b1dd0da1f750eb503ecec6c4bbaf46217dcc9714c93de",
+      "fallbackColor": "#a45f32"
+    },
+    "wax": {
+      "prompt": "seamless tileable translucent ivory wax with soft mottle texture, top-down, flat, no objects, no shadows, no perspective, tileable, even diffuse albedo, fills the frame edge to edge, no lighting gradient, no vignette, no border, no frame, no text, no logo, no single hero object, no depth of field",
+      "seed": 7308,
+      "steps": 4,
+      "model": "Flux-2-Klein-4B",
+      "size": [
+        512,
+        512
+      ],
+      "attempts": 1,
+      "seconds": 75.51,
+      "repair": {
+        "method": "wrap-blend",
+        "band": 32,
+        "why": "Flux cannot emit a pixel-wrapping boundary. A deterministic 32-pixel wrap blend makes the opposite edges equal by construction; the raw model PNG is kept beside the repaired sheet and the checks grade the repaired sheet."
+      },
+      "status": "accepted",
+      "accepted": true,
+      "failedCheck": null,
+      "failedChecks": [],
+      "checks": {
+        "seam": {
+          "value": 0.0,
+          "limit": 3.0,
+          "pass": true,
+          "columnsAndRows": {
+            "columns": 0.0,
+            "rows": 0.0
+          }
+        },
+        "luminance": {
+          "value": 2.0484,
+          "limit": 8.0,
+          "grid": [
+            4,
+            4
+          ],
+          "pass": true,
+          "tileMeans": [
+            242.076,
+            242.8109,
+            242.5872,
+            244.1244,
+            242.7689,
+            243.3749,
+            243.2523,
+            244.1027,
+            243.5353,
+            243.6953,
+            243.3118,
+            244.0977,
+            243.8555,
+            243.1357,
+            242.8683,
+            243.8915
+          ]
+        },
+        "palette": {
+          "mean": [
+            247.751,
+            245.08,
+            223.087
+          ],
+          "band": {
+            "r": [
+              160,
+              255
+            ],
+            "g": [
+              145,
+              255
+            ],
+            "b": [
+              105,
+              240
+            ]
+          },
+          "pass": true
+        }
+      },
+      "atlasRect": [
+        1152,
+        384,
+        384,
+        384
+      ],
+      "sourceSha256": "16ee9532f8e632d2725ab48d75c4e3a2ee46b4b4917a35e9817d9a55abd2e145",
+      "sheetSha256": "6b387779722d3df866eb6e1e394bddb65494a2fed9ab4362c8e4d4c92c0ee034",
+      "fallbackColor": "#e5d6ae"
+    }
+  }
+}

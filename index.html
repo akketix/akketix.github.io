@@ -1,0 +1,1130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob:; media-src 'self' blob:; worker-src 'self' blob:"
+    />
+    <title>dkinf — Dungeon Keeper homage</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #0a0806;
+      }
+      #renderCanvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        outline: none;
+        touch-action: none;
+      }
+      #dkinf-boot-loading {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #0a0806;
+        color: #e8dcc8;
+        font-family: system-ui, sans-serif;
+        transition: opacity 0.4s ease;
+      }
+      #dkinf-boot-loading.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .spinner {
+        width: 40px;
+        height: 40px;
+        border: 3px solid rgba(232, 220, 200, 0.2);
+        border-top-color: #d4a017;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      #dkinf-boot-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(10, 8, 6, 0.95);
+        color: #fca5a5;
+        font-family: system-ui, sans-serif;
+        text-align: center;
+        padding: 2rem;
+      }
+      #dkinf-boot-overlay.visible {
+        display: flex;
+      }
+      /* Match verdict (wave 9B): the SAME overlay, reused for the end of a match.
+         It is not a failure, so it drops the failure red and states the verdict
+         in the panel colour; DEFEAT keeps the red. */
+      #dkinf-boot-overlay.match-over {
+        color: #e8dcc8;
+        font-size: 2.5rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+      }
+      #dkinf-boot-overlay.match-over.defeat {
+        color: #fca5a5;
+      }
+      /* WAVE 75 — THE VERDICT SCREEN'S CONTROLS. Built by main.ts when the match ends (a running
+         match must have NEITHER in the DOM, not a disabled promise), so this file only styles them.
+         `flex-direction: column` keeps the sentence above the pair, and the buttons inherit the
+         panel's palette rather than inventing a second one. */
+      #dkinf-match-actions {
+        display: flex;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+      }
+      #dkinf-match-actions button {
+        font: inherit;
+        font-size: 1rem;
+        letter-spacing: 0.05em;
+        color: #e8dcc8;
+        background: rgba(232, 220, 200, 0.12);
+        border: 1px solid rgba(232, 220, 200, 0.35);
+        border-radius: 6px;
+        padding: 0.5rem 1rem;
+        cursor: pointer;
+      }
+      #dkinf-match-actions button:hover {
+        background: rgba(232, 220, 200, 0.22);
+      }
+      /* HUD overlay: display-only, never intercepts pointer input. The boot
+         overlays (z-index 100/200) still cover it while booting. */
+      #dkinf-hud {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 50;
+        pointer-events: none;
+        user-select: none;
+        padding: 0.75rem 1rem;
+        font-family: system-ui, sans-serif;
+        font-size: 0.8rem;
+        line-height: 1.4;
+        color: #e8dcc8;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+      }
+      /* ── THE IN-GAME MENU — THE BOTTOM RIBBON ────────────────────────────────────────────────
+         The player asks for what DK, WFTO and Dungeons all ship: a persistent bar along the bottom
+         edge with a tab per category and a row of priced item buttons. Three rules make it honest:
+
+         1. IT TAKES POINTER INPUT (`pointer-events: auto`), and ONLY over its own strip: the canvas
+            behind it still receives every click above the bar, so the play area is untouched.
+         2. IT NEVER COVERS ANOTHER SURFACE. `--dkinf-ribbon-height` is the ONE number: the legend
+            (`#dkinf-controls`) and the minimap are anchored to it, so raising the ribbon raises them
+            with it and no rule has to restate the height. A page with no seat (a witness, the front
+            door) leaves `#dkinf-ribbon` EMPTY, and `:empty` hides it — the markup is what it was.
+         3. THE STATE IS LEGIBLE WITHOUT COLOUR: a button carries `data-ribbon-state` and prints its
+            own sentence, and the armed button is also outlined. Colour is never the only channel. */
+      :root {
+        --dkinf-ribbon-height: 8.5rem;
+      }
+      #dkinf-ribbon {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 54;
+        height: var(--dkinf-ribbon-height);
+        display: flex;
+        flex-direction: column;
+        background: rgba(10, 8, 6, 0.94);
+        border-top: 1px solid rgba(212, 160, 23, 0.45);
+        font-family: system-ui, sans-serif;
+        font-size: 0.74rem;
+        line-height: 1.3;
+        color: #e8dcc8;
+        user-select: none;
+        pointer-events: auto;
+      }
+      #dkinf-ribbon:empty {
+        display: none;
+      }
+      #dkinf-ribbon .ribbon-tabs {
+        display: flex;
+        gap: 2px;
+        padding: 3px 6px 0;
+        flex: 0 0 auto;
+      }
+      #dkinf-ribbon .ribbon-tab {
+        font: inherit;
+        color: #cbbfa8;
+        background: rgba(232, 220, 200, 0.06);
+        border: 1px solid rgba(232, 220, 200, 0.18);
+        border-bottom: none;
+        border-radius: 5px 5px 0 0;
+        padding: 3px 10px;
+        cursor: pointer;
+        letter-spacing: 0.03em;
+      }
+      #dkinf-ribbon .ribbon-tab[data-ribbon-active='true'] {
+        color: #0a0806;
+        background: #d4a017;
+        border-color: #d4a017;
+        font-weight: 600;
+      }
+      #dkinf-ribbon .ribbon-items {
+        display: flex;
+        align-items: stretch;
+        gap: 6px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 6px;
+        flex: 1 1 auto;
+      }
+      #dkinf-ribbon .ribbon-item {
+        flex: 0 0 auto;
+        display: grid;
+        grid-template-columns: auto auto;
+        grid-template-rows: auto auto auto;
+        column-gap: 8px;
+        align-content: start;
+        min-width: 9.5rem;
+        max-width: 13rem;
+        text-align: left;
+        font: inherit;
+        color: #e8dcc8;
+        background: rgba(232, 220, 200, 0.07);
+        border: 1px solid rgba(232, 220, 200, 0.22);
+        border-radius: 5px;
+        padding: 4px 7px;
+        cursor: pointer;
+      }
+      #dkinf-ribbon .ribbon-item:hover {
+        background: rgba(232, 220, 200, 0.15);
+      }
+      /* A ROOM THE PURSE CANNOT PAY FOR, ONE THE ARC HAS NOT OPENED, OR ONE WITH NO VERB AT ALL is
+         dimmed AND still answers a click with its own sentence (see `ui/Ribbon.ts`). */
+      #dkinf-ribbon .ribbon-item[data-ribbon-state='too-dear'],
+      #dkinf-ribbon .ribbon-item[data-ribbon-state='locked'],
+      #dkinf-ribbon .ribbon-item[data-ribbon-state='unavailable'] {
+        opacity: 0.55;
+      }
+      #dkinf-ribbon .ribbon-item[data-ribbon-state='built'] {
+        border-color: rgba(212, 160, 23, 0.55);
+      }
+      #dkinf-ribbon .ribbon-item[data-ribbon-armed='true'] {
+        outline: 2px solid #f0c14b;
+        outline-offset: -2px;
+      }
+      #dkinf-ribbon .ribbon-item-name {
+        grid-column: 1;
+        grid-row: 1;
+        font-weight: 600;
+        color: #f0c14b;
+      }
+      #dkinf-ribbon .ribbon-item-price {
+        grid-column: 1;
+        grid-row: 2;
+      }
+      #dkinf-ribbon .ribbon-item-key {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+        font: inherit;
+        color: #f0c14b;
+        border: 1px solid rgba(240, 193, 75, 0.5);
+        border-radius: 3px;
+        padding: 0 4px;
+      }
+      #dkinf-ribbon .ribbon-item-state {
+        grid-column: 1 / span 2;
+        grid-row: 3;
+        color: #cbbfa8;
+        font-size: 0.68rem;
+      }
+      #dkinf-hud .hud-summary {
+        margin-bottom: 0.35rem;
+        color: #d4a017;
+        letter-spacing: 0.04em;
+      }
+      #dkinf-hud .hud-players {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      #dkinf-hud .hud-row {
+        display: flex;
+        gap: 0.75rem;
+        padding: 2px 6px;
+        border-radius: 3px;
+        background: rgba(10, 8, 6, 0.55);
+      }
+      #dkinf-hud .hud-row.eliminated {
+        color: #fca5a5;
+        opacity: 0.45;
+        text-decoration: line-through;
+      }
+      #dkinf-hud .hud-slot {
+        min-width: 3.5rem;
+      }
+      /* ── THE CREATURE PANEL — the card of the body the keeper last clicked ─────────────────────
+         `ui/CreaturePanel.ts` renders ONE body's published card (`window.__creatureCards`, the fold
+         the fixed tick writes) into this container. Three rules, and each is a law the module keeps:
+
+         1. IT TAKES POINTER INPUT (`pointer-events: auto`) and ONLY inside its own box: the close
+            button is a real button, and the canvas behind it still receives every other click.
+         2. IT SITS ABOVE THE HUD (z 50) AND THE MINIMAP (z 52), BELOW THE RIBBON (z 54) and the
+            legend (z 55): a card is a reading surface, never a menu. Top-right because the seat rows
+            own the top-left and the minimap owns the bottom-left.
+         3. IT IS HIDDEN, NOT EMPTY, WHEN CLOSED: the container ships with the `hidden` attribute and
+            the module toggles it, so a page that never clicked a body carries an `hidden` empty div
+            — absent from the accessibility tree and from every pixel. */
+      #dkinf-creature-panel {
+        position: fixed;
+        top: 0.75rem;
+        right: 0.75rem;
+        z-index: 53;
+        width: 17rem;
+        max-height: calc(100vh - var(--dkinf-ribbon-height) - 1.5rem);
+        overflow-y: auto;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid rgba(212, 160, 23, 0.45);
+        border-radius: 6px;
+        background: rgba(10, 8, 6, 0.92);
+        color: #e8dcc8;
+        font-family: system-ui, sans-serif;
+        font-size: 0.76rem;
+        line-height: 1.4;
+        user-select: text;
+        pointer-events: auto;
+      }
+      #dkinf-creature-panel[hidden] {
+        display: none;
+      }
+      #dkinf-creature-panel .creature-panel-title {
+        color: #f0c14b;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        margin-bottom: 0.2rem;
+      }
+      #dkinf-creature-panel .creature-panel-refusal {
+        color: #fca5a5;
+        font-weight: 600;
+        margin-bottom: 0.2rem;
+      }
+      #dkinf-creature-panel .creature-panel-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+      }
+      #dkinf-creature-panel .creature-panel-row {
+        display: flex;
+        gap: 0.5rem;
+        align-items: baseline;
+      }
+      #dkinf-creature-panel .creature-panel-label {
+        flex: 0 0 5.5rem;
+        color: #d4a017;
+      }
+      #dkinf-creature-panel .creature-panel-value {
+        flex: 1 1 auto;
+      }
+      #dkinf-creature-panel .creature-panel-close {
+        margin-top: 0.4rem;
+        font: inherit;
+        color: #e8dcc8;
+        background: rgba(232, 220, 200, 0.12);
+        border: 1px solid rgba(232, 220, 200, 0.35);
+        border-radius: 4px;
+        padding: 0.15rem 0.6rem;
+        cursor: pointer;
+      }
+      #dkinf-creature-panel .creature-panel-close:hover {
+        background: rgba(232, 220, 200, 0.22);
+      }
+      /* THE POSSESSION MODE — what a body would NOT see is DIMMED, not deleted.
+         `Hud.setPossession` writes `data-possession="true"` on this element while a player rides one of
+         their own creatures (`ui/Hud.ts`), and the room census, the seat rows, the price line, the spell
+         bar, the standing build line and the build ladder all belong to the dungeon-management view a
+         body's eyes do not read. `opacity` rather than `display: none` on purpose: the numbers stay in
+         the DOM, so every pin written against the dungeon markup still describes it, and a page that
+         never possesses never matches this selector at all. 0.2 is a DIM that still shows something is
+         there (a player who releases must recognise the screen they left); `pointer-events` is already
+         off for the whole HUD, so nothing here can take a click. */
+      #dkinf-hud[data-possession='true'] .hud-summary,
+      #dkinf-hud[data-possession='true'] .hud-players,
+      #dkinf-hud[data-possession='true'] .hud-prices,
+      #dkinf-hud[data-possession='true'] .hud-spells,
+      #dkinf-hud[data-possession='true'] .hud-build,
+      #dkinf-hud[data-possession='true'] .hud-targets {
+        opacity: 0.2;
+      }
+      /* …and what it DOES see keeps full contrast and gets a mark so the mode is legible at a glance. */
+      #dkinf-hud .hud-possession {
+        margin: 0.2rem 0 0.35rem;
+        padding: 2px 6px;
+        border-left: 2px solid #f0c14b;
+        background: rgba(10, 8, 6, 0.72);
+        color: #f0c14b;
+      }
+      /* THE TUTORIAL (the page half of the curriculum). Same palette and pointer discipline as the
+         legend: it is a reading surface, so `pointer-events: none` keeps every click on the board.
+         Top-RIGHT — the HUD owns the top-left and the legend + minimap own the bottom-left, so the
+         curriculum gets the one free corner. z 51: above the HUD (50), below the legend (55) and the
+         overlays, so a match verdict still outranks it. `hidden` is set on the container by the
+         panel whenever no step is current (the pre-tutorial page drew nothing here). */
+      #dkinf-tutorial {
+        position: fixed;
+        top: 0;
+        right: 0;
+        z-index: 51;
+        max-width: 26rem;
+        padding: 0.6rem 0.75rem;
+        border-bottom: 1px solid rgba(212, 160, 23, 0.35);
+        border-left: 1px solid rgba(212, 160, 23, 0.35);
+        border-bottom-left-radius: 6px;
+        border-top-left-radius: 6px;
+        background: rgba(10, 8, 6, 0.92);
+        font-family: system-ui, sans-serif;
+        font-size: 0.78rem;
+        line-height: 1.45;
+        color: #e8dcc8;
+        pointer-events: none;
+        user-select: none;
+      }
+      #dkinf-tutorial[hidden] {
+        display: none;
+      }
+      #dkinf-tutorial .tutorial-head {
+        color: #d4a017;
+        letter-spacing: 0.04em;
+      }
+      #dkinf-tutorial .tutorial-keys {
+        color: #f0c14b;
+        font-weight: 600;
+      }
+      /* The wait line: a step that is LOCKED says what it waits on, in the gate's own words. It is
+         a different colour from the key so a player can tell "do this" from "not yet". */
+      #dkinf-tutorial .tutorial-wait {
+        color: #f0c14b;
+        opacity: 0.8;
+      }
+      #dkinf-tutorial .tutorial-wait[hidden] {
+        display: none;
+      }
+      /* CONTROLS LEGEND (wave 38, lane A). The page's own key legend: a text-only panel
+         under the HUD, generated by `src/game/ui/Controls.ts` from the binding table.
+         Three facts live in this rule and each is a law, not a taste:
+           1. `pointer-events: none` — the board keeps EVERY click. The legend is a reading
+              surface; it is opened and closed by a key, so it needs no pointer at all.
+           2. `color: #e8dcc8` on `background: rgba(10, 8, 6, 0.92)`. The panel composites
+              over the page's own `#0a0806`, so the measured pair is #e8dcc8 on #0a0806 =
+              14.8:1 — above WCAG AAA (7:1). The key tokens below are #f0c14b = 11.8:1.
+              `Controls.test.ts` PARSES THESE TWO RULES AND COMPUTES THE RATIOS, so a
+              later recolour cannot quietly fall under 4.5:1.
+           3. It sits ABOVE the HUD (z 50) and BELOW the lobby (z 60) and the boot
+              overlays (z 100/200): a match verdict and a seat pick both outrank a legend. */
+      #dkinf-controls {
+        position: fixed;
+        left: 0;
+        /* THE LEGEND CLEARS THE RIBBON. The ribbon is the persistent menu along the bottom edge, so
+           the legend sits ON TOP OF IT rather than under it: both are reading surfaces a player may
+           need at once, and a legend whose last rows were hidden behind a menu would be the
+           "surface that lies" this file's other rules exist to prevent. */
+        bottom: var(--dkinf-ribbon-height);
+        z-index: 55;
+        max-width: 34rem;
+        padding: 0.5rem 0.75rem;
+        border-top: 1px solid rgba(212, 160, 23, 0.35);
+        border-right: 1px solid rgba(212, 160, 23, 0.35);
+        border-top-right-radius: 6px;
+        background: rgba(10, 8, 6, 0.92);
+        font-family: system-ui, sans-serif;
+        font-size: 0.78rem;
+        line-height: 1.45;
+        color: #e8dcc8;
+        pointer-events: none;
+        user-select: none;
+      }
+      #dkinf-controls .controls-hint {
+        color: #d4a017;
+        letter-spacing: 0.04em;
+      }
+      #dkinf-controls .controls-list {
+        list-style: none;
+        margin-top: 0.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+      }
+      /* `display: flex` above would beat the UA's `[hidden] { display: none }`, so the
+         closed state is spelled out: a closed legend draws NO row (and, because the
+         attribute is `hidden`, it is also absent from the accessibility tree). */
+      #dkinf-controls .controls-list[hidden] {
+        display: none;
+      }
+      #dkinf-controls .controls-row {
+        display: flex;
+        gap: 0.5rem;
+        align-items: baseline;
+      }
+      #dkinf-controls .controls-keys {
+        flex: 0 0 auto;
+        min-width: 7rem;
+        color: #f0c14b;
+        font-weight: 600;
+      }
+      #dkinf-controls .controls-key {
+        font: inherit;
+      }
+      #dkinf-controls .controls-action {
+        flex: 1 1 auto;
+      }
+      /* The minimap (wave 52): 128 screen pixels for a 64x64 board, one canvas pixel per tile and no
+         smoothing — a DIAGRAM, not a picture. z-index 52 sits between the HUD (50) and the legend
+         (55), so the legend still covers it when opened. */
+      #dkinf-minimap {
+        position: fixed;
+        left: 12px;
+        /* ABOVE THE RIBBON — a diagram a player clicks must never be half-covered by the menu. */
+        bottom: calc(var(--dkinf-ribbon-height) + 12px);
+        width: 128px;
+        height: 128px;
+        z-index: 52;
+        image-rendering: pixelated;
+        border: 1px solid rgba(232, 220, 200, 0.25);
+        background: #0a0806;
+        cursor: crosshair;
+        display: block;
+      }
+      /* Lobby overlay (wave 11A): hidden by default; the mount owner adds
+         `.visible` once the relay lobby snapshot exists. It IS interactive
+         (seat picks, ready toggles), so it takes pointer input back from the
+         HUD's `pointer-events: none`. Sits above the HUD (z 50) and below the
+         boot overlays (z 100/200). */
+      #dkinf-lobby {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 60;
+        min-width: 20rem;
+        padding: 1rem 1.25rem;
+        border-radius: 6px;
+        border: 1px solid rgba(212, 160, 23, 0.35);
+        background: rgba(10, 8, 6, 0.9);
+        font-family: system-ui, sans-serif;
+        font-size: 0.85rem;
+        line-height: 1.4;
+        color: #e8dcc8;
+        text-align: left;
+      }
+      #dkinf-lobby.visible {
+        display: block;
+      }
+      #dkinf-lobby .lobby-header {
+        margin-bottom: 0.5rem;
+        color: #d4a017;
+        letter-spacing: 0.04em;
+      }
+      #dkinf-lobby .lobby-slots {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      #dkinf-lobby .lobby-entry {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+      }
+      #dkinf-lobby .lobby-row {
+        flex: 1;
+        padding: 2px 6px;
+        border: 0;
+        border-radius: 3px;
+        background: rgba(232, 220, 200, 0.08);
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+      #dkinf-lobby .lobby-row.kind-bot {
+        color: #93c5fd;
+      }
+      #dkinf-lobby .lobby-row.kind-closed {
+        opacity: 0.5;
+        font-style: italic;
+      }
+      #dkinf-lobby .lobby-row[data-ready='true'] {
+        color: #86efac;
+      }
+      #dkinf-lobby .lobby-ready {
+        padding: 2px 8px;
+        border: 1px solid rgba(212, 160, 23, 0.35);
+        border-radius: 3px;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+      }
+      #dkinf-lobby .lobby-ready:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      /* Start control (wave 13B). The lobby's "start match" action is a primary
+         action, so it gets its own rule instead of borrowing `.lobby-ready`
+         (that class is the per-seat toggle: small, quiet border, no fill).
+         This one spans its container, is gold-bordered/filled, and looks inert
+         while disabled (non-host, or the match already started). */
+      #dkinf-lobby .lobby-start {
+        width: 100%;
+        margin-top: 0.5rem;
+        padding: 4px 12px;
+        border: 1px solid #d4a017;
+        border-radius: 3px;
+        background: rgba(212, 160, 23, 0.18);
+        color: #f0c14b;
+        font: inherit;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-align: center;
+        cursor: pointer;
+      }
+      #dkinf-lobby .lobby-start:disabled {
+        opacity: 0.4;
+        border-color: rgba(212, 160, 23, 0.35);
+        background: transparent;
+        color: inherit;
+        font-weight: 400;
+        cursor: default;
+      }
+      /* THE BRIEFING (wave 163) — the mission's own screen, shown ONCE at boot and ONLY when the URL
+         named a mission. Three facts in this rule are laws, not tastes:
+           1. `display: none` UNLESS `.visible`: with no `?mission=` the container is empty and hidden,
+              so the default boot paints exactly what it painted before this wave.
+           2. It takes POINTER INPUT (no `pointer-events: none`, unlike the legend): a click anywhere
+              is one of its two dismissals, so the backdrop has to receive it. Once dismissed the
+              element is `display: none` again and the board gets every click back.
+           3. z-index 90 — above the legend (55) and the lobby (60), below the splash (100) and the
+              failure overlay (200). The briefing is the first thing a player reads; a boot failure
+              still outranks it. `#e8dcc8` on `#0a0806` is the legend's own measured pair (14.8:1). */
+      #dkinf-briefing {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        background: rgba(10, 8, 6, 0.94);
+        font-family: system-ui, sans-serif;
+        color: #e8dcc8;
+        cursor: pointer;
+        user-select: none;
+      }
+      #dkinf-briefing.visible {
+        display: flex;
+      }
+      #dkinf-briefing .briefing-panel {
+        max-width: 44rem;
+      }
+      #dkinf-briefing .briefing-title {
+        margin-bottom: 0.75rem;
+        font-size: 2rem;
+        letter-spacing: 0.06em;
+        color: #d4a017;
+      }
+      #dkinf-briefing .briefing-prose {
+        font-size: 1rem;
+        line-height: 1.55;
+      }
+      #dkinf-briefing .briefing-hint {
+        margin-top: 1.25rem;
+        font-size: 0.85rem;
+        letter-spacing: 0.04em;
+        color: #f0c14b;
+      }
+      /* THE MISSION PICKER (wave 171). The briefing container's rules, for the same three reasons,
+         plus one of its own: `display: none` UNLESS `.visible`, so a boot that did not ask for the
+         picker paints exactly what it painted before. z-index 91 — above the briefing (90): the two
+         cannot be on the same page (`?missions=1` refuses `?mission=`), and if a future page ever
+         asked for both, the chooser is the surface that must be reachable. */
+      #dkinf-mission-picker {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 91;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        background: rgba(10, 8, 6, 0.94);
+        font-family: system-ui, sans-serif;
+        color: #e8dcc8;
+        user-select: none;
+      }
+      #dkinf-mission-picker.visible {
+        display: flex;
+      }
+      #dkinf-mission-picker .picker-panel {
+        max-width: 46rem;
+        width: 100%;
+        /* NINE ROWS DO NOT FIT A 720-PIXEL VIEWPORT (2026-12-12). The campaign gained `the-hearth`, the
+           panel grew to 1 048 px inside a 720 px viewport, and `align-items: center` on the fixed sheet
+           pushed its FIRST row 90 px ABOVE the top of the screen — where nothing can scroll to it. The
+           root mission's Start was therefore unreachable at the bar's own viewport, which is exactly what
+           `tests/mission-picker.spec.ts`'s "a click starts one" clause is for. The panel is now capped to
+           the sheet and scrolls its own list, so every row of every campaign length is reachable and the
+           sheet still centers while the list is short. */
+        max-height: 100%;
+        overflow-y: auto;
+      }
+      #dkinf-mission-picker .picker-heading {
+        margin-bottom: 1rem;
+        font-size: 1.6rem;
+        letter-spacing: 0.06em;
+        color: #d4a017;
+      }
+      #dkinf-mission-picker .mission-list {
+        display: grid;
+        gap: 0.75rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      #dkinf-mission-picker .mission-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 0.25rem 1rem;
+        padding: 0.85rem 1rem;
+        border: 1px solid rgba(212, 160, 23, 0.35);
+        border-radius: 4px;
+      }
+      #dkinf-mission-picker .mission-row[data-locked='true'] {
+        opacity: 0.72;
+      }
+      #dkinf-mission-picker .mission-title {
+        font-size: 1.15rem;
+        color: #f0c14b;
+      }
+      #dkinf-mission-picker .mission-objective {
+        grid-column: 1;
+        margin: 0;
+        font-size: 0.95rem;
+        line-height: 1.45;
+      }
+      #dkinf-mission-picker .mission-lock,
+      #dkinf-mission-picker .mission-completed {
+        grid-column: 1;
+        margin: 0;
+        font-size: 0.85rem;
+        letter-spacing: 0.04em;
+        color: #f0c14b;
+      }
+      #dkinf-mission-picker .mission-start {
+        grid-column: 2;
+        grid-row: 1 / span 3;
+        align-self: center;
+        padding: 0.5rem 1.1rem;
+        font: inherit;
+        color: #0a0806;
+        background: #d4a017;
+        border: 0;
+        border-radius: 3px;
+        cursor: pointer;
+      }
+      #dkinf-mission-picker .mission-start:disabled {
+        color: #8a8172;
+        background: #2a241c;
+        cursor: not-allowed;
+      }
+      /* ═══ THE FRONT DOOR (2026-12-05) ═══════════════════════════════════════════════════════════
+         The title screen, Settings and How to Play are built by `ui/FrontDoor.ts`; this file owns
+         their palette and the two page-wide rules they depend on. The screen is a fixed sheet above
+         the canvas (150 — above the HUD/legend/tutorial/lobby, below the boot overlay at 200), so a
+         route that never boots a match still covers the black canvas and the empty HUD. The
+         back-to-menu link is different: it must exist on a MATCH page, which never loads the front
+         door module, so its one empty anchor is in this file and `main.ts` un-hides it on every
+         non-title route. Colour pairs are the page's own: #f0c14b on #0a0806 is 11.8:1, #e8dcc8 is
+         14.8:1, and the #bdb2a0 hint text is 9.1:1 — all above WCAG AA. */
+      #dkinf-front-door {
+        position: fixed;
+        inset: 0;
+        z-index: 150;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: auto;
+        padding: 2rem;
+        background:
+          radial-gradient(circle at 50% 28%, rgba(212, 160, 23, 0.12), transparent 62%),
+          #0a0806;
+        color: #e8dcc8;
+        font-family: system-ui, sans-serif;
+      }
+      #dkinf-front-door .front-door-panel {
+        width: min(46rem, 100%);
+        animation: front-door-in 0.35s ease-out both;
+      }
+      @keyframes front-door-in {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      #dkinf-front-door .front-door-title {
+        color: #f0c14b;
+        font-size: clamp(3rem, 9vw, 6rem);
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        line-height: 1;
+      }
+      #dkinf-front-door .front-door-promise {
+        margin: 0.9rem 0 2rem;
+        max-width: 40rem;
+        font-size: 1.05rem;
+        line-height: 1.45;
+      }
+      #dkinf-front-door .front-door-list,
+      #dkinf-front-door .front-door-settings {
+        list-style: none;
+      }
+      #dkinf-front-door .front-door-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+      }
+      #dkinf-front-door .front-door-item {
+        display: grid;
+        grid-template-columns: 11rem 1fr;
+        gap: 1rem;
+        align-items: baseline;
+        padding: 0.55rem 0.75rem;
+        border-left: 2px solid transparent;
+        border-radius: 4px;
+        color: #e8dcc8;
+        text-decoration: none;
+      }
+      #dkinf-front-door .front-door-item:hover {
+        background: rgba(232, 220, 200, 0.07);
+      }
+      /* FOCUS IS A FACT, NOT A HEURISTIC. The roving focus writes `data-focused` on the one row that
+         owns it; `:focus-visible` is kept for Tab users (and for browsers that do match it on a
+         scripted focus). The outline is always visible in both channels. */
+      #dkinf-front-door .front-door-item[data-focused='true'],
+      #dkinf-front-door .front-door-item:focus-visible {
+        outline: 2px solid #f0c14b;
+        outline-offset: 2px;
+        border-left-color: #d4a017;
+        background: rgba(212, 160, 23, 0.12);
+      }
+      #dkinf-front-door .front-door-label {
+        color: #f0c14b;
+        font-size: 1.05rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+      }
+      #dkinf-front-door .front-door-item-hint {
+        color: #bdb2a0;
+        font-size: 0.85rem;
+        line-height: 1.35;
+      }
+      #dkinf-front-door .front-door-hint {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        align-items: center;
+        margin-top: 1.75rem;
+        color: #bdb2a0;
+        font-size: 0.8rem;
+      }
+      #dkinf-front-door .front-door-hint > span {
+        margin-right: 0.6rem;
+      }
+      #dkinf-front-door .front-door-separator {
+        opacity: 0.45;
+        margin: 0 0.35rem;
+      }
+      #dkinf-front-door .front-door-key,
+      #dkinf-front-door kbd {
+        display: inline-block;
+        min-width: 1.4rem;
+        padding: 0 0.3rem;
+        border: 1px solid rgba(212, 160, 23, 0.45);
+        border-radius: 3px;
+        color: #f0c14b;
+        font-family: inherit;
+        font-size: 0.78rem;
+        line-height: 1.35;
+        text-align: center;
+      }
+      #dkinf-front-door .front-door-heading {
+        color: #f0c14b;
+        font-size: 2rem;
+        letter-spacing: 0.04em;
+        margin-bottom: 0.5rem;
+      }
+      #dkinf-front-door .front-door-note {
+        max-width: 44rem;
+        margin-bottom: 1.5rem;
+        color: #bdb2a0;
+        font-size: 0.85rem;
+        line-height: 1.45;
+      }
+      /* 2026-12-05 — THE GENERATED SCORE'S ONE VISIBLE FAILURE. A track the browser cannot decode is
+         printed beside the promise in the menu's own colours (warm, small, no dialog), because the
+         title screen's music is the only thing on this page that can fail without a control to
+         explain it. */
+      #dkinf-front-door .front-door-audio-error {
+        max-width: 44rem;
+        margin-bottom: 1rem;
+        padding: 0.5rem 0.75rem;
+        border-left: 3px solid #c0563b;
+        background: rgba(192, 86, 59, 0.12);
+        color: #e8dcc8;
+        font-size: 0.8rem;
+        line-height: 1.45;
+      }
+      #dkinf-front-door .front-door-settings {
+        display: grid;
+        gap: 0.75rem;
+        max-width: 46rem;
+      }
+      #dkinf-front-door .front-door-setting {
+        display: grid;
+        grid-template-columns: 11rem 1fr;
+        gap: 0.35rem 1rem;
+        align-items: center;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid rgba(232, 220, 200, 0.14);
+      }
+      #dkinf-front-door .front-door-setting-label {
+        color: #f0c14b;
+        font-weight: 600;
+      }
+      #dkinf-front-door .front-door-setting-field {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      #dkinf-front-door .front-door-setting-note {
+        grid-column: 2;
+        color: #bdb2a0;
+        font-size: 0.78rem;
+        line-height: 1.35;
+      }
+      #dkinf-front-door input[type='range'] {
+        width: 16rem;
+        max-width: 100%;
+        accent-color: #d4a017;
+      }
+      #dkinf-front-door input[type='checkbox'] {
+        width: 1.1rem;
+        height: 1.1rem;
+        accent-color: #d4a017;
+      }
+      #dkinf-front-door input:focus-visible,
+      #dkinf-front-door select:focus-visible,
+      #dkinf-front-door a:focus-visible {
+        outline: 2px solid #f0c14b;
+        outline-offset: 2px;
+      }
+      #dkinf-front-door select {
+        font: inherit;
+        color: #e8dcc8;
+        background: rgba(232, 220, 200, 0.08);
+        border: 1px solid rgba(212, 160, 23, 0.35);
+        border-radius: 4px;
+        padding: 2px 6px;
+      }
+      #dkinf-front-door .front-door-setting-value {
+        min-width: 6rem;
+        color: #e8dcc8;
+      }
+      #dkinf-front-door .front-door-setting-keys .front-door-setting-note {
+        grid-column: auto;
+        margin-top: 0.3rem;
+      }
+      #dkinf-front-door .front-door-howto {
+        max-height: calc(100vh - 16rem);
+        overflow: auto;
+        display: grid;
+        gap: 0.35rem;
+        padding-left: 1.4rem;
+      }
+      #dkinf-front-door .front-door-howto-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        align-items: baseline;
+        padding: 0.25rem 0.15rem;
+      }
+      #dkinf-front-door .front-door-howto-family {
+        min-width: 5.2rem;
+        color: #8a8172;
+        font-size: 0.65rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      #dkinf-front-door .front-door-howto-keys {
+        min-width: 4.5rem;
+      }
+      #dkinf-front-door .front-door-howto-sentence {
+        flex: 1 1 20rem;
+        font-size: 0.88rem;
+        line-height: 1.4;
+      }
+      #dkinf-front-door .front-door-howto-count {
+        color: #d4a017;
+        font-size: 0.8rem;
+        letter-spacing: 0.04em;
+        margin-bottom: 0.75rem;
+      }
+      #dkinf-front-door .front-door-howto-refusals {
+        margin-top: 1.5rem;
+        color: #bdb2a0;
+        font-size: 0.78rem;
+        line-height: 1.4;
+      }
+      #dkinf-front-door .front-door-howto-refusals h2 {
+        color: #d4a017;
+        font-size: 0.85rem;
+        letter-spacing: 0.04em;
+        margin-bottom: 0.4rem;
+      }
+      #dkinf-front-door .front-door-howto-refusals ul {
+        list-style: none;
+        display: grid;
+        gap: 0.3rem;
+      }
+      #dkinf-front-door .front-door-back {
+        display: inline-block;
+        margin-top: 1.75rem;
+        color: #f0c14b;
+        font-size: 0.85rem;
+        letter-spacing: 0.04em;
+        text-decoration: none;
+      }
+      #dkinf-front-door .front-door-back:hover {
+        text-decoration: underline;
+      }
+      #dkinf-menu-link {
+        position: fixed;
+        top: 0.5rem;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 400;
+        padding: 0.25rem 0.9rem;
+        border: 1px solid rgba(212, 160, 23, 0.5);
+        border-radius: 999px;
+        background: rgba(10, 8, 6, 0.85);
+        color: #f0c14b;
+        font-family: system-ui, sans-serif;
+        font-size: 0.78rem;
+        letter-spacing: 0.06em;
+        text-decoration: none;
+        user-select: none;
+      }
+      #dkinf-menu-link:hover,
+      #dkinf-menu-link:focus-visible {
+        background: rgba(212, 160, 23, 0.18);
+        border-color: #f0c14b;
+        outline: 2px solid #f0c14b;
+        outline-offset: 2px;
+      }
+      /* THE REDUCED-MOTION SETTING'S ONE READER. The toggle writes `data-reduced-motion` on <html>
+         (`ui/Settings.ts`), and this rule removes every animation and transition on the page —
+         the splash's opacity fade, the spinner, the title screen's entrance and the HUD's dimming.
+         `!important` is deliberate: it is a player preference overriding every author rule, the
+         same way a browser's own reduced-motion media query would. */
+      html[data-reduced-motion='true'] *,
+      html[data-reduced-motion='true'] *::before,
+      html[data-reduced-motion='true'] *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    </style>
+      <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="/assets/index-Dm_VyS-V.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/babylon-core-BJ8K9Jv2.js">
+    <link rel="modulepreload" crossorigin href="/assets/substrate-BnmTCgGr.js">
+    <link rel="modulepreload" crossorigin href="/assets/game-CzZFviXE.js">
+  </head>
+  <body>
+    <canvas id="renderCanvas"></canvas>
+    <div id="dkinf-hud"></div>
+    <!-- THE CREATURE PANEL (the DK-alignment plan's wave 2, page half). One empty container: the
+         title, rows and refusal are ALL built by `src/game/ui/CreaturePanel.ts` from the published
+         card (`window.__creatureCards`, the fold the fixed tick writes), so this file holds no field
+         name and no number that could drift from the read model. A page that never clicks a body
+         leaves it `hidden`; `main.ts` mounts into it only for a page that holds a seat. -->
+    <div id="dkinf-creature-panel" hidden></div>
+    <!-- THE IN-GAME MENU (the bottom ribbon): one empty container. Its tabs, items, prices, keys and
+         states are ALL derived by `src/game/ui/Ribbon.ts` from the page's own catalogue and
+         projections, so this file holds no room name, no price and no key that could drift from the
+         homes that own them. `main.ts` mounts it only for a page that holds a seat; a witness leaves
+         it empty and `#dkinf-ribbon:empty` hides it. -->
+    <div id="dkinf-ribbon"></div>
+    <!-- Controls legend (wave 38, lane A). One empty container: the ROWS are generated by
+         `src/game/ui/Controls.ts` from the input layer's own bindings, so this file holds no
+         key name that could drift from the binding. The module sets the landmark role and
+         its accessible name on mount. -->
+    <div id="dkinf-controls"></div>
+    <!-- THE TUTORIAL (the page half of the curriculum). One empty container: the panel's ONE step,
+         its sentence, its key and its wait line are built by `src/game/ui/TutorialPanel.ts` from
+         `ui/TutorialSequence.ts`'s derived order, so this file holds no verb, no sentence and no
+         key that could drift from the tips table. The panel hides itself once every taught step has
+         been performed. -->
+    <div id="dkinf-tutorial" hidden></div>
+    <div id="dkinf-lobby"></div>
+    <!-- THE BRIEFING (wave 163). One empty container: the screen's title, prose and hint are built by
+         `src/game/ui/BriefingScreen.ts` from the mission row (`DK_MISSIONS`), so this file holds no
+         campaign word that could drift from the data. `main.ts` mounts into it ONLY when the URL named
+         a mission; with no `?mission=` the container stays empty and hidden. -->
+    <div id="dkinf-briefing" hidden></div>
+    <!-- THE MISSION PICKER (wave 171). One empty container: the rows are built by
+         `src/game/ui/MissionPicker.ts` from `DK_MISSIONS` and the player's completed set, so this file
+         holds no mission word and no lock reason that could drift from the data. `main.ts` mounts into
+         it ONLY when the URL asks for it (`?missions=1`); with no request the container stays empty and
+         hidden, and the page every existing spec boots carries no row and no pixel of it. -->
+    <div id="dkinf-mission-picker" hidden></div>
+    <!-- The minimap (wave 52). One empty CANVAS: its pixels are computed by
+         `src/game/render/Minimap.ts` from the projections the fixed tick already publishes, and
+         drawn here on the presentation cadence. No map data lives in this file — a container and
+         one rule block is the whole of its markup share. -->
+    <canvas
+      id="dkinf-minimap"
+      width="64"
+      height="64"
+      role="img"
+      aria-label="minimap (click to move the camera)"
+    ></canvas>
+    <div id="dkinf-boot-loading"><div class="spinner"></div></div>
+    <div id="dkinf-boot-overlay" role="alert" hidden></div>
+    <!-- THE BACK PATH (2026-12-05). Every surface the front door opens keeps a way home: a real
+         link, one click, no router. It lives here — not in `ui/FrontDoor.ts` — because a MATCH page
+         never loads the front door module, and `hidden` keeps it out of the title screen's way until
+         `main.ts` un-hides it on a route that is not the front door. -->
+    <a id="dkinf-menu-link" href="/" aria-label="Back to the main menu" hidden>Menu</a>
+  </body>
+</html>
