@@ -228,6 +228,31 @@
         { "id": "horn", "part": "horn", "size": [0.062, 0.092, 0.062], "at": [0.095, 0.948, 0.02], "material": "scales", "mirror": "x" }
       ],
       "texelDensity": { "bone": 1.25, "coarse-cloth": 1.0, "wax": 1.5, "scales": 1.0 }
-    }
-  }
-}
+          },
+          "hero": {
+            "planVersion": 1,
+            "race": "hero",
+            "role": "hero",
+            "heightCells": 1.0,
+            "footprint": [0.82, 0.48],
+            "axes": { "headScale": 1.42, "legShorten": 0.12, "eyeScale": 1.4, "hornSpread": 0.0, "hunch": 0.06 },
+            "materials": ["granite", "coarse-cloth", "bone", "gold-leaf", "scales"],
+            "trim": "gold-leaf",
+            "boxes": [
+              { "id": "legs", "part": "legs", "size": [0.34, 0.34, 0.26], "at": [0, 0.17, 0], "material": "granite" },
+              { "id": "blade", "part": "blade", "size": [0.08, 0.62, 0.06], "at": [0.36, 0.55, 0.02], "rot": [0, 0, -0.12], "material": "scales" },
+              { "id": "shield", "part": "shield", "size": [0.10, 0.42, 0.34], "at": [-0.34, 0.52, 0.02], "rot": [0, 0, 0.08], "material": "gold-leaf" },
+              { "id": "torso", "part": "torso", "size": [0.44, 0.34, 0.30], "at": [0, 0.50, 0], "material": "coarse-cloth" },
+              { "id": "belt", "part": "torso", "size": [0.46, 0.08, 0.32], "at": [0, 0.43, 0], "material": "gold-leaf" },
+              { "id": "head", "part": "head", "size": [0.28, 0.28, 0.26], "at": [0, 0.82, 0.015], "rot": [-0.04, 0, 0], "material": "bone" },
+              { "id": "eye", "part": "eye", "size": [0.055, 0.055, 0.02], "at": [0.085, 0.86, 0.157], "material": "gold-leaf", "mirror": "x" },
+              { "id": "helm", "part": "helm", "size": [0.36, 0.14, 0.30], "at": [0, 1.04, 0.01], "material": "granite" },
+              { "id": "plume", "part": "plume", "size": [0.10, 0.22, 0.12], "at": [0, 1.14, -0.02], "material": "gold-leaf" }
+            ],
+            "texelDensity": { "granite": 0.75, "coarse-cloth": 1.0, "bone": 1.25, "gold-leaf": 1.5, "scales": 1.0 }
+          }
+        },
+        "aliases": {
+          "hero-ranged": "hero"
+        }
+      }

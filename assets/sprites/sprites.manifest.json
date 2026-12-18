@@ -506,6 +506,1866 @@
               }
             }
           }
+        },
+        "beetle": {
+          "anchor": [
+            0.5,
+            0.93
+          ],
+          "heightCells": 1.18,
+          "cell": [
+            160,
+            160
+          ],
+          "bodyFraction": 1.0,
+          "mirror": false,
+          "directions": [
+            {
+              "view": "front",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterFront",
+              "mirror": false
+            },
+            {
+              "view": "side",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterBack",
+              "mirror": false
+            },
+            {
+              "view": "back",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterBack",
+              "mirror": true
+            },
+            {
+              "view": "side",
+              "mirror": true
+            },
+            {
+              "view": "threeQuarterFront",
+              "mirror": true
+            }
+          ],
+          "views": [
+            "front",
+            "threeQuarterFront",
+            "side",
+            "threeQuarterBack",
+            "back"
+          ],
+          "states": {
+            "idle": {
+              "fps": 0,
+              "loop": true,
+              "views": {
+                "front": [
+                  [
+                    0,
+                    0,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterFront": [
+                  [
+                    160,
+                    0,
+                    160,
+                    160
+                  ]
+                ],
+                "side": [
+                  [
+                    320,
+                    0,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterBack": [
+                  [
+                    480,
+                    0,
+                    160,
+                    160
+                  ]
+                ],
+                "back": [
+                  [
+                    640,
+                    0,
+                    160,
+                    160
+                  ]
+                ]
+              }
+            },
+            "walk": {
+              "fps": 4,
+              "loop": true,
+              "views": {
+                "front": [
+                  [
+                    0,
+                    0,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterFront": [
+                  [
+                    160,
+                    0,
+                    160,
+                    160
+                  ]
+                ],
+                "side": [
+                  [
+                    320,
+                    0,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterBack": [
+                  [
+                    480,
+                    0,
+                    160,
+                    160
+                  ]
+                ],
+                "back": [
+                  [
+                    640,
+                    0,
+                    160,
+                    160
+                  ]
+                ]
+              }
+            }
+          },
+          "atlas": "units-blocks.webp",
+          "atlasSize": [
+            1280,
+            1280
+          ],
+          "bytes": 179542,
+          "sha256": "d6acfe351df3b4aa20f400b29b790b202b975db84c3fc5412e00ac9513c35f0d"
+        },
+        "spitter": {
+          "anchor": [
+            0.5,
+            0.93
+          ],
+          "heightCells": 1.12,
+          "cell": [
+            160,
+            160
+          ],
+          "bodyFraction": 1.0,
+          "mirror": false,
+          "directions": [
+            {
+              "view": "front",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterFront",
+              "mirror": false
+            },
+            {
+              "view": "side",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterBack",
+              "mirror": false
+            },
+            {
+              "view": "back",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterBack",
+              "mirror": true
+            },
+            {
+              "view": "side",
+              "mirror": true
+            },
+            {
+              "view": "threeQuarterFront",
+              "mirror": true
+            }
+          ],
+          "views": [
+            "front",
+            "threeQuarterFront",
+            "side",
+            "threeQuarterBack",
+            "back"
+          ],
+          "states": {
+            "idle": {
+              "fps": 0,
+              "loop": true,
+              "views": {
+                "front": [
+                  [
+                    800,
+                    0,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterFront": [
+                  [
+                    960,
+                    0,
+                    160,
+                    160
+                  ]
+                ],
+                "side": [
+                  [
+                    1120,
+                    0,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterBack": [
+                  [
+                    0,
+                    160,
+                    160,
+                    160
+                  ]
+                ],
+                "back": [
+                  [
+                    160,
+                    160,
+                    160,
+                    160
+                  ]
+                ]
+              }
+            },
+            "walk": {
+              "fps": 4,
+              "loop": true,
+              "views": {
+                "front": [
+                  [
+                    800,
+                    0,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterFront": [
+                  [
+                    960,
+                    0,
+                    160,
+                    160
+                  ]
+                ],
+                "side": [
+                  [
+                    1120,
+                    0,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterBack": [
+                  [
+                    0,
+                    160,
+                    160,
+                    160
+                  ]
+                ],
+                "back": [
+                  [
+                    160,
+                    160,
+                    160,
+                    160
+                  ]
+                ]
+              }
+            }
+          },
+          "atlas": "units-blocks.webp",
+          "atlasSize": [
+            1280,
+            1280
+          ],
+          "bytes": 179542,
+          "sha256": "d6acfe351df3b4aa20f400b29b790b202b975db84c3fc5412e00ac9513c35f0d"
+        },
+        "brood-imp": {
+          "anchor": [
+            0.5,
+            0.93
+          ],
+          "heightCells": 0.96,
+          "cell": [
+            160,
+            160
+          ],
+          "bodyFraction": 1.0,
+          "mirror": false,
+          "directions": [
+            {
+              "view": "front",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterFront",
+              "mirror": false
+            },
+            {
+              "view": "side",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterBack",
+              "mirror": false
+            },
+            {
+              "view": "back",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterBack",
+              "mirror": true
+            },
+            {
+              "view": "side",
+              "mirror": true
+            },
+            {
+              "view": "threeQuarterFront",
+              "mirror": true
+            }
+          ],
+          "views": [
+            "front",
+            "threeQuarterFront",
+            "side",
+            "threeQuarterBack",
+            "back"
+          ],
+          "states": {
+            "idle": {
+              "fps": 0,
+              "loop": true,
+              "views": {
+                "front": [
+                  [
+                    320,
+                    160,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterFront": [
+                  [
+                    480,
+                    160,
+                    160,
+                    160
+                  ]
+                ],
+                "side": [
+                  [
+                    640,
+                    160,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterBack": [
+                  [
+                    800,
+                    160,
+                    160,
+                    160
+                  ]
+                ],
+                "back": [
+                  [
+                    960,
+                    160,
+                    160,
+                    160
+                  ]
+                ]
+              }
+            },
+            "walk": {
+              "fps": 4,
+              "loop": true,
+              "views": {
+                "front": [
+                  [
+                    320,
+                    160,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterFront": [
+                  [
+                    480,
+                    160,
+                    160,
+                    160
+                  ]
+                ],
+                "side": [
+                  [
+                    640,
+                    160,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterBack": [
+                  [
+                    800,
+                    160,
+                    160,
+                    160
+                  ]
+                ],
+                "back": [
+                  [
+                    960,
+                    160,
+                    160,
+                    160
+                  ]
+                ]
+              }
+            }
+          },
+          "atlas": "units-blocks.webp",
+          "atlasSize": [
+            1280,
+            1280
+          ],
+          "bytes": 179542,
+          "sha256": "d6acfe351df3b4aa20f400b29b790b202b975db84c3fc5412e00ac9513c35f0d"
+        },
+        "brood-beetle": {
+          "anchor": [
+            0.5,
+            0.93
+          ],
+          "heightCells": 1.1,
+          "cell": [
+            160,
+            160
+          ],
+          "bodyFraction": 1.0,
+          "mirror": false,
+          "directions": [
+            {
+              "view": "front",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterFront",
+              "mirror": false
+            },
+            {
+              "view": "side",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterBack",
+              "mirror": false
+            },
+            {
+              "view": "back",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterBack",
+              "mirror": true
+            },
+            {
+              "view": "side",
+              "mirror": true
+            },
+            {
+              "view": "threeQuarterFront",
+              "mirror": true
+            }
+          ],
+          "views": [
+            "front",
+            "threeQuarterFront",
+            "side",
+            "threeQuarterBack",
+            "back"
+          ],
+          "states": {
+            "idle": {
+              "fps": 0,
+              "loop": true,
+              "views": {
+                "front": [
+                  [
+                    1120,
+                    160,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterFront": [
+                  [
+                    0,
+                    320,
+                    160,
+                    160
+                  ]
+                ],
+                "side": [
+                  [
+                    160,
+                    320,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterBack": [
+                  [
+                    320,
+                    320,
+                    160,
+                    160
+                  ]
+                ],
+                "back": [
+                  [
+                    480,
+                    320,
+                    160,
+                    160
+                  ]
+                ]
+              }
+            },
+            "walk": {
+              "fps": 4,
+              "loop": true,
+              "views": {
+                "front": [
+                  [
+                    1120,
+                    160,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterFront": [
+                  [
+                    0,
+                    320,
+                    160,
+                    160
+                  ]
+                ],
+                "side": [
+                  [
+                    160,
+                    320,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterBack": [
+                  [
+                    320,
+                    320,
+                    160,
+                    160
+                  ]
+                ],
+                "back": [
+                  [
+                    480,
+                    320,
+                    160,
+                    160
+                  ]
+                ]
+              }
+            }
+          },
+          "atlas": "units-blocks.webp",
+          "atlasSize": [
+            1280,
+            1280
+          ],
+          "bytes": 179542,
+          "sha256": "d6acfe351df3b4aa20f400b29b790b202b975db84c3fc5412e00ac9513c35f0d"
+        },
+        "brood-spitter": {
+          "anchor": [
+            0.5,
+            0.93
+          ],
+          "heightCells": 1.02,
+          "cell": [
+            160,
+            160
+          ],
+          "bodyFraction": 1.0,
+          "mirror": false,
+          "directions": [
+            {
+              "view": "front",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterFront",
+              "mirror": false
+            },
+            {
+              "view": "side",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterBack",
+              "mirror": false
+            },
+            {
+              "view": "back",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterBack",
+              "mirror": true
+            },
+            {
+              "view": "side",
+              "mirror": true
+            },
+            {
+              "view": "threeQuarterFront",
+              "mirror": true
+            }
+          ],
+          "views": [
+            "front",
+            "threeQuarterFront",
+            "side",
+            "threeQuarterBack",
+            "back"
+          ],
+          "states": {
+            "idle": {
+              "fps": 0,
+              "loop": true,
+              "views": {
+                "front": [
+                  [
+                    640,
+                    320,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterFront": [
+                  [
+                    800,
+                    320,
+                    160,
+                    160
+                  ]
+                ],
+                "side": [
+                  [
+                    960,
+                    320,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterBack": [
+                  [
+                    1120,
+                    320,
+                    160,
+                    160
+                  ]
+                ],
+                "back": [
+                  [
+                    0,
+                    480,
+                    160,
+                    160
+                  ]
+                ]
+              }
+            },
+            "walk": {
+              "fps": 4,
+              "loop": true,
+              "views": {
+                "front": [
+                  [
+                    640,
+                    320,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterFront": [
+                  [
+                    800,
+                    320,
+                    160,
+                    160
+                  ]
+                ],
+                "side": [
+                  [
+                    960,
+                    320,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterBack": [
+                  [
+                    1120,
+                    320,
+                    160,
+                    160
+                  ]
+                ],
+                "back": [
+                  [
+                    0,
+                    480,
+                    160,
+                    160
+                  ]
+                ]
+              }
+            }
+          },
+          "atlas": "units-blocks.webp",
+          "atlasSize": [
+            1280,
+            1280
+          ],
+          "bytes": 179542,
+          "sha256": "d6acfe351df3b4aa20f400b29b790b202b975db84c3fc5412e00ac9513c35f0d"
+        },
+        "forgeborn-imp": {
+          "anchor": [
+            0.5,
+            0.93
+          ],
+          "heightCells": 1.08,
+          "cell": [
+            160,
+            160
+          ],
+          "bodyFraction": 1.0,
+          "mirror": false,
+          "directions": [
+            {
+              "view": "front",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterFront",
+              "mirror": false
+            },
+            {
+              "view": "side",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterBack",
+              "mirror": false
+            },
+            {
+              "view": "back",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterBack",
+              "mirror": true
+            },
+            {
+              "view": "side",
+              "mirror": true
+            },
+            {
+              "view": "threeQuarterFront",
+              "mirror": true
+            }
+          ],
+          "views": [
+            "front",
+            "threeQuarterFront",
+            "side",
+            "threeQuarterBack",
+            "back"
+          ],
+          "states": {
+            "idle": {
+              "fps": 0,
+              "loop": true,
+              "views": {
+                "front": [
+                  [
+                    160,
+                    480,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterFront": [
+                  [
+                    320,
+                    480,
+                    160,
+                    160
+                  ]
+                ],
+                "side": [
+                  [
+                    480,
+                    480,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterBack": [
+                  [
+                    640,
+                    480,
+                    160,
+                    160
+                  ]
+                ],
+                "back": [
+                  [
+                    800,
+                    480,
+                    160,
+                    160
+                  ]
+                ]
+              }
+            },
+            "walk": {
+              "fps": 4,
+              "loop": true,
+              "views": {
+                "front": [
+                  [
+                    160,
+                    480,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterFront": [
+                  [
+                    320,
+                    480,
+                    160,
+                    160
+                  ]
+                ],
+                "side": [
+                  [
+                    480,
+                    480,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterBack": [
+                  [
+                    640,
+                    480,
+                    160,
+                    160
+                  ]
+                ],
+                "back": [
+                  [
+                    800,
+                    480,
+                    160,
+                    160
+                  ]
+                ]
+              }
+            }
+          },
+          "atlas": "units-blocks.webp",
+          "atlasSize": [
+            1280,
+            1280
+          ],
+          "bytes": 179542,
+          "sha256": "d6acfe351df3b4aa20f400b29b790b202b975db84c3fc5412e00ac9513c35f0d"
+        },
+        "forgeborn-beetle": {
+          "anchor": [
+            0.5,
+            0.93
+          ],
+          "heightCells": 1.24,
+          "cell": [
+            160,
+            160
+          ],
+          "bodyFraction": 1.0,
+          "mirror": false,
+          "directions": [
+            {
+              "view": "front",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterFront",
+              "mirror": false
+            },
+            {
+              "view": "side",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterBack",
+              "mirror": false
+            },
+            {
+              "view": "back",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterBack",
+              "mirror": true
+            },
+            {
+              "view": "side",
+              "mirror": true
+            },
+            {
+              "view": "threeQuarterFront",
+              "mirror": true
+            }
+          ],
+          "views": [
+            "front",
+            "threeQuarterFront",
+            "side",
+            "threeQuarterBack",
+            "back"
+          ],
+          "states": {
+            "idle": {
+              "fps": 0,
+              "loop": true,
+              "views": {
+                "front": [
+                  [
+                    960,
+                    480,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterFront": [
+                  [
+                    1120,
+                    480,
+                    160,
+                    160
+                  ]
+                ],
+                "side": [
+                  [
+                    0,
+                    640,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterBack": [
+                  [
+                    160,
+                    640,
+                    160,
+                    160
+                  ]
+                ],
+                "back": [
+                  [
+                    320,
+                    640,
+                    160,
+                    160
+                  ]
+                ]
+              }
+            },
+            "walk": {
+              "fps": 4,
+              "loop": true,
+              "views": {
+                "front": [
+                  [
+                    960,
+                    480,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterFront": [
+                  [
+                    1120,
+                    480,
+                    160,
+                    160
+                  ]
+                ],
+                "side": [
+                  [
+                    0,
+                    640,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterBack": [
+                  [
+                    160,
+                    640,
+                    160,
+                    160
+                  ]
+                ],
+                "back": [
+                  [
+                    320,
+                    640,
+                    160,
+                    160
+                  ]
+                ]
+              }
+            }
+          },
+          "atlas": "units-blocks.webp",
+          "atlasSize": [
+            1280,
+            1280
+          ],
+          "bytes": 179542,
+          "sha256": "d6acfe351df3b4aa20f400b29b790b202b975db84c3fc5412e00ac9513c35f0d"
+        },
+        "forgeborn-spitter": {
+          "anchor": [
+            0.5,
+            0.93
+          ],
+          "heightCells": 1.18,
+          "cell": [
+            160,
+            160
+          ],
+          "bodyFraction": 1.0,
+          "mirror": false,
+          "directions": [
+            {
+              "view": "front",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterFront",
+              "mirror": false
+            },
+            {
+              "view": "side",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterBack",
+              "mirror": false
+            },
+            {
+              "view": "back",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterBack",
+              "mirror": true
+            },
+            {
+              "view": "side",
+              "mirror": true
+            },
+            {
+              "view": "threeQuarterFront",
+              "mirror": true
+            }
+          ],
+          "views": [
+            "front",
+            "threeQuarterFront",
+            "side",
+            "threeQuarterBack",
+            "back"
+          ],
+          "states": {
+            "idle": {
+              "fps": 0,
+              "loop": true,
+              "views": {
+                "front": [
+                  [
+                    480,
+                    640,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterFront": [
+                  [
+                    640,
+                    640,
+                    160,
+                    160
+                  ]
+                ],
+                "side": [
+                  [
+                    800,
+                    640,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterBack": [
+                  [
+                    960,
+                    640,
+                    160,
+                    160
+                  ]
+                ],
+                "back": [
+                  [
+                    1120,
+                    640,
+                    160,
+                    160
+                  ]
+                ]
+              }
+            },
+            "walk": {
+              "fps": 4,
+              "loop": true,
+              "views": {
+                "front": [
+                  [
+                    480,
+                    640,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterFront": [
+                  [
+                    640,
+                    640,
+                    160,
+                    160
+                  ]
+                ],
+                "side": [
+                  [
+                    800,
+                    640,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterBack": [
+                  [
+                    960,
+                    640,
+                    160,
+                    160
+                  ]
+                ],
+                "back": [
+                  [
+                    1120,
+                    640,
+                    160,
+                    160
+                  ]
+                ]
+              }
+            }
+          },
+          "atlas": "units-blocks.webp",
+          "atlasSize": [
+            1280,
+            1280
+          ],
+          "bytes": 179542,
+          "sha256": "d6acfe351df3b4aa20f400b29b790b202b975db84c3fc5412e00ac9513c35f0d"
+        },
+        "wraithkin-imp": {
+          "anchor": [
+            0.5,
+            0.93
+          ],
+          "heightCells": 1.04,
+          "cell": [
+            160,
+            160
+          ],
+          "bodyFraction": 1.0,
+          "mirror": false,
+          "directions": [
+            {
+              "view": "front",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterFront",
+              "mirror": false
+            },
+            {
+              "view": "side",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterBack",
+              "mirror": false
+            },
+            {
+              "view": "back",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterBack",
+              "mirror": true
+            },
+            {
+              "view": "side",
+              "mirror": true
+            },
+            {
+              "view": "threeQuarterFront",
+              "mirror": true
+            }
+          ],
+          "views": [
+            "front",
+            "threeQuarterFront",
+            "side",
+            "threeQuarterBack",
+            "back"
+          ],
+          "states": {
+            "idle": {
+              "fps": 0,
+              "loop": true,
+              "views": {
+                "front": [
+                  [
+                    0,
+                    800,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterFront": [
+                  [
+                    160,
+                    800,
+                    160,
+                    160
+                  ]
+                ],
+                "side": [
+                  [
+                    320,
+                    800,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterBack": [
+                  [
+                    480,
+                    800,
+                    160,
+                    160
+                  ]
+                ],
+                "back": [
+                  [
+                    640,
+                    800,
+                    160,
+                    160
+                  ]
+                ]
+              }
+            },
+            "walk": {
+              "fps": 4,
+              "loop": true,
+              "views": {
+                "front": [
+                  [
+                    0,
+                    800,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterFront": [
+                  [
+                    160,
+                    800,
+                    160,
+                    160
+                  ]
+                ],
+                "side": [
+                  [
+                    320,
+                    800,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterBack": [
+                  [
+                    480,
+                    800,
+                    160,
+                    160
+                  ]
+                ],
+                "back": [
+                  [
+                    640,
+                    800,
+                    160,
+                    160
+                  ]
+                ]
+              }
+            }
+          },
+          "atlas": "units-blocks.webp",
+          "atlasSize": [
+            1280,
+            1280
+          ],
+          "bytes": 179542,
+          "sha256": "d6acfe351df3b4aa20f400b29b790b202b975db84c3fc5412e00ac9513c35f0d"
+        },
+        "wraithkin-beetle": {
+          "anchor": [
+            0.5,
+            0.93
+          ],
+          "heightCells": 1.2,
+          "cell": [
+            160,
+            160
+          ],
+          "bodyFraction": 1.0,
+          "mirror": false,
+          "directions": [
+            {
+              "view": "front",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterFront",
+              "mirror": false
+            },
+            {
+              "view": "side",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterBack",
+              "mirror": false
+            },
+            {
+              "view": "back",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterBack",
+              "mirror": true
+            },
+            {
+              "view": "side",
+              "mirror": true
+            },
+            {
+              "view": "threeQuarterFront",
+              "mirror": true
+            }
+          ],
+          "views": [
+            "front",
+            "threeQuarterFront",
+            "side",
+            "threeQuarterBack",
+            "back"
+          ],
+          "states": {
+            "idle": {
+              "fps": 0,
+              "loop": true,
+              "views": {
+                "front": [
+                  [
+                    800,
+                    800,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterFront": [
+                  [
+                    960,
+                    800,
+                    160,
+                    160
+                  ]
+                ],
+                "side": [
+                  [
+                    1120,
+                    800,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterBack": [
+                  [
+                    0,
+                    960,
+                    160,
+                    160
+                  ]
+                ],
+                "back": [
+                  [
+                    160,
+                    960,
+                    160,
+                    160
+                  ]
+                ]
+              }
+            },
+            "walk": {
+              "fps": 4,
+              "loop": true,
+              "views": {
+                "front": [
+                  [
+                    800,
+                    800,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterFront": [
+                  [
+                    960,
+                    800,
+                    160,
+                    160
+                  ]
+                ],
+                "side": [
+                  [
+                    1120,
+                    800,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterBack": [
+                  [
+                    0,
+                    960,
+                    160,
+                    160
+                  ]
+                ],
+                "back": [
+                  [
+                    160,
+                    960,
+                    160,
+                    160
+                  ]
+                ]
+              }
+            }
+          },
+          "atlas": "units-blocks.webp",
+          "atlasSize": [
+            1280,
+            1280
+          ],
+          "bytes": 179542,
+          "sha256": "d6acfe351df3b4aa20f400b29b790b202b975db84c3fc5412e00ac9513c35f0d"
+        },
+        "wraithkin-spitter": {
+          "anchor": [
+            0.5,
+            0.93
+          ],
+          "heightCells": 1.16,
+          "cell": [
+            160,
+            160
+          ],
+          "bodyFraction": 1.0,
+          "mirror": false,
+          "directions": [
+            {
+              "view": "front",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterFront",
+              "mirror": false
+            },
+            {
+              "view": "side",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterBack",
+              "mirror": false
+            },
+            {
+              "view": "back",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterBack",
+              "mirror": true
+            },
+            {
+              "view": "side",
+              "mirror": true
+            },
+            {
+              "view": "threeQuarterFront",
+              "mirror": true
+            }
+          ],
+          "views": [
+            "front",
+            "threeQuarterFront",
+            "side",
+            "threeQuarterBack",
+            "back"
+          ],
+          "states": {
+            "idle": {
+              "fps": 0,
+              "loop": true,
+              "views": {
+                "front": [
+                  [
+                    320,
+                    960,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterFront": [
+                  [
+                    480,
+                    960,
+                    160,
+                    160
+                  ]
+                ],
+                "side": [
+                  [
+                    640,
+                    960,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterBack": [
+                  [
+                    800,
+                    960,
+                    160,
+                    160
+                  ]
+                ],
+                "back": [
+                  [
+                    960,
+                    960,
+                    160,
+                    160
+                  ]
+                ]
+              }
+            },
+            "walk": {
+              "fps": 4,
+              "loop": true,
+              "views": {
+                "front": [
+                  [
+                    320,
+                    960,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterFront": [
+                  [
+                    480,
+                    960,
+                    160,
+                    160
+                  ]
+                ],
+                "side": [
+                  [
+                    640,
+                    960,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterBack": [
+                  [
+                    800,
+                    960,
+                    160,
+                    160
+                  ]
+                ],
+                "back": [
+                  [
+                    960,
+                    960,
+                    160,
+                    160
+                  ]
+                ]
+              }
+            }
+          },
+          "atlas": "units-blocks.webp",
+          "atlasSize": [
+            1280,
+            1280
+          ],
+          "bytes": 179542,
+          "sha256": "d6acfe351df3b4aa20f400b29b790b202b975db84c3fc5412e00ac9513c35f0d"
+        },
+        "hero": {
+          "anchor": [
+            0.5,
+            0.93
+          ],
+          "heightCells": 1.0,
+          "cell": [
+            160,
+            160
+          ],
+          "bodyFraction": 1.0,
+          "mirror": false,
+          "directions": [
+            {
+              "view": "front",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterFront",
+              "mirror": false
+            },
+            {
+              "view": "side",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterBack",
+              "mirror": false
+            },
+            {
+              "view": "back",
+              "mirror": false
+            },
+            {
+              "view": "threeQuarterBack",
+              "mirror": true
+            },
+            {
+              "view": "side",
+              "mirror": true
+            },
+            {
+              "view": "threeQuarterFront",
+              "mirror": true
+            }
+          ],
+          "views": [
+            "front",
+            "threeQuarterFront",
+            "side",
+            "threeQuarterBack",
+            "back"
+          ],
+          "states": {
+            "idle": {
+              "fps": 0,
+              "loop": true,
+              "views": {
+                "front": [
+                  [
+                    1120,
+                    960,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterFront": [
+                  [
+                    0,
+                    1120,
+                    160,
+                    160
+                  ]
+                ],
+                "side": [
+                  [
+                    160,
+                    1120,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterBack": [
+                  [
+                    320,
+                    1120,
+                    160,
+                    160
+                  ]
+                ],
+                "back": [
+                  [
+                    480,
+                    1120,
+                    160,
+                    160
+                  ]
+                ]
+              }
+            },
+            "walk": {
+              "fps": 4,
+              "loop": true,
+              "views": {
+                "front": [
+                  [
+                    1120,
+                    960,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterFront": [
+                  [
+                    0,
+                    1120,
+                    160,
+                    160
+                  ]
+                ],
+                "side": [
+                  [
+                    160,
+                    1120,
+                    160,
+                    160
+                  ]
+                ],
+                "threeQuarterBack": [
+                  [
+                    320,
+                    1120,
+                    160,
+                    160
+                  ]
+                ],
+                "back": [
+                  [
+                    480,
+                    1120,
+                    160,
+                    160
+                  ]
+                ]
+              }
+            }
+          },
+          "atlas": "units-blocks.webp",
+          "atlasSize": [
+            1280,
+            1280
+          ],
+          "bytes": 179542,
+          "sha256": "d6acfe351df3b4aa20f400b29b790b202b975db84c3fc5412e00ac9513c35f0d"
         }
       },
       "props": {},
@@ -665,7 +2525,398 @@
           "anchor": [
             0.5,
             0.94
-          ]
+          ],
+          "file": "rooms/lair-props.webp",
+          "size": [
+            512,
+            256
+          ],
+          "bytes": 23596,
+          "sha256": "d6d462964ac97edd935b78647967157b1d4ddce26041a232a3755318fdc10a62"
+        },
+        "coin-chest": {
+          "heightCells": 0.8,
+          "states": [
+            "idle"
+          ],
+          "room": "treasury",
+          "frame": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "frames": {
+            "idle": [
+              0,
+              0,
+              256,
+              256
+            ]
+          },
+          "anchor": [
+            0.5,
+            0.94
+          ],
+          "file": "rooms/treasury-props.webp",
+          "size": [
+            256,
+            256
+          ],
+          "bytes": 1728,
+          "sha256": "0ec46245f9ad31ed043010c1bb54f8b3ed7534a6e9344bf479b1cada5879eaa4"
+        },
+        "nest": {
+          "heightCells": 0.8,
+          "states": [
+            "idle"
+          ],
+          "room": "hatchery",
+          "frame": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "frames": {
+            "idle": [
+              0,
+              0,
+              256,
+              256
+            ]
+          },
+          "anchor": [
+            0.5,
+            0.94
+          ],
+          "file": "rooms/hatchery-props.webp",
+          "size": [
+            256,
+            256
+          ],
+          "bytes": 2866,
+          "sha256": "4dbdfda48f83853ba67f5ae712e353ef67da18846d8029ffa8f5003fb4eda347"
+        },
+        "training-dummy": {
+          "heightCells": 0.95,
+          "states": [
+            "idle"
+          ],
+          "room": "training",
+          "frame": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "frames": {
+            "idle": [
+              0,
+              0,
+              256,
+              256
+            ]
+          },
+          "anchor": [
+            0.5,
+            0.94
+          ],
+          "file": "rooms/training-props.webp",
+          "size": [
+            256,
+            256
+          ],
+          "bytes": 2472,
+          "sha256": "9719e23076f5ed8216ef7606b920d907e1b762006dd0f0b3646cc1f9d3d355e4"
+        },
+        "wheel-table": {
+          "heightCells": 0.8,
+          "states": [
+            "idle"
+          ],
+          "room": "casino",
+          "frame": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "frames": {
+            "idle": [
+              0,
+              0,
+              256,
+              256
+            ]
+          },
+          "anchor": [
+            0.5,
+            0.94
+          ],
+          "file": "rooms/casino-props.webp",
+          "size": [
+            256,
+            256
+          ],
+          "bytes": 2836,
+          "sha256": "11906523ee5b00c962fec7da54f60682e370b86ff428e8212c936a03b974dffd"
+        },
+        "spear-rack": {
+          "heightCells": 0.95,
+          "states": [
+            "idle"
+          ],
+          "room": "guardpost",
+          "frame": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "frames": {
+            "idle": [
+              0,
+              0,
+              256,
+              256
+            ]
+          },
+          "anchor": [
+            0.5,
+            0.94
+          ],
+          "file": "rooms/guardpost-props.webp",
+          "size": [
+            256,
+            256
+          ],
+          "bytes": 2940,
+          "sha256": "c9a3bdb4f683c3f39ffb7f09a7c48468e209a3d6cbec1cf5dc461f1513a58db5"
+        },
+        "barred-cage": {
+          "heightCells": 0.9,
+          "states": [
+            "idle"
+          ],
+          "room": "prison",
+          "frame": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "frames": {
+            "idle": [
+              0,
+              0,
+              256,
+              256
+            ]
+          },
+          "anchor": [
+            0.5,
+            0.94
+          ],
+          "file": "rooms/prison-props.webp",
+          "size": [
+            256,
+            256
+          ],
+          "bytes": 4644,
+          "sha256": "adec4f058e0cf43991a52a68176048159dec35d24e23298816f3ab2fd34637fc"
+        },
+        "anvil-and-tools": {
+          "heightCells": 0.8,
+          "states": [
+            "idle"
+          ],
+          "room": "workshop",
+          "frame": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "frames": {
+            "idle": [
+              0,
+              0,
+              256,
+              256
+            ]
+          },
+          "anchor": [
+            0.5,
+            0.94
+          ],
+          "file": "rooms/workshop-props.webp",
+          "size": [
+            256,
+            256
+          ],
+          "bytes": 2950,
+          "sha256": "1071627c107d23d414e2818ef1350513090ee9bd9758420b96d43acf67517fa4"
+        },
+        "bookshelf": {
+          "heightCells": 0.95,
+          "states": [
+            "idle"
+          ],
+          "room": "library",
+          "frame": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "frames": {
+            "idle": [
+              0,
+              0,
+              256,
+              256
+            ]
+          },
+          "anchor": [
+            0.5,
+            0.94
+          ],
+          "file": "rooms/library-props.webp",
+          "size": [
+            256,
+            256
+          ],
+          "bytes": 1648,
+          "sha256": "b75db3f7ca8eb4470c9bd0b8153990db00f8a221493e9e82bc0b7a010818e2fb"
+        },
+        "chair-and-crank": {
+          "heightCells": 0.85,
+          "states": [
+            "idle"
+          ],
+          "room": "torture",
+          "frame": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "frames": {
+            "idle": [
+              0,
+              0,
+              256,
+              256
+            ]
+          },
+          "anchor": [
+            0.5,
+            0.94
+          ],
+          "file": "rooms/torture-props.webp",
+          "size": [
+            256,
+            256
+          ],
+          "bytes": 2218,
+          "sha256": "ee9f4e2e1f16e12f8e7812a003d1b883c9262a0c7872dfbfd5add10be23c5a71"
+        },
+        "altar-and-candles": {
+          "heightCells": 0.85,
+          "states": [
+            "idle"
+          ],
+          "room": "temple",
+          "frame": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "frames": {
+            "idle": [
+              0,
+              0,
+              256,
+              256
+            ]
+          },
+          "anchor": [
+            0.5,
+            0.94
+          ],
+          "file": "rooms/temple-props.webp",
+          "size": [
+            256,
+            256
+          ],
+          "bytes": 2476,
+          "sha256": "766517d1737a202c0c10c8eccc07a201acbeae7fb2eb5c64dcaa90e699af77d0"
+        },
+        "headstone": {
+          "heightCells": 0.85,
+          "states": [
+            "idle"
+          ],
+          "room": "graveyard",
+          "frame": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "frames": {
+            "idle": [
+              0,
+              0,
+              256,
+              256
+            ]
+          },
+          "anchor": [
+            0.5,
+            0.94
+          ],
+          "file": "rooms/graveyard-props.webp",
+          "size": [
+            256,
+            256
+          ],
+          "bytes": 3006,
+          "sha256": "4ac16fe2017285f102e4c4e4478daf7adc559645576fecd16eb341b5c08510c2"
+        },
+        "sand-ring-and-banners": {
+          "heightCells": 1.0,
+          "states": [
+            "idle"
+          ],
+          "room": "arena",
+          "frame": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "frames": {
+            "idle": [
+              0,
+              0,
+              256,
+              256
+            ]
+          },
+          "anchor": [
+            0.5,
+            0.94
+          ],
+          "file": "rooms/arena-props.webp",
+          "size": [
+            256,
+            256
+          ],
+          "bytes": 2562,
+          "sha256": "b14e870565e66186a744e35eb90ecfd92c58b9d7f604407a42559d9a5552ef7f"
         }
       },
       "floors": {
@@ -698,7 +2949,392 @@
               256,
               256
             ]
-          ]
+          ],
+          "sha256": "b30ec89d658a8d97928641c21881710f2adb58aca71b926424377154b1e5a40b"
+        },
+        "treasury": {
+          "file": "rooms/treasury-floor.webp",
+          "tileCells": 1,
+          "variants": 3,
+          "cellPx": 256,
+          "size": [
+            768,
+            256
+          ],
+          "bytes": 24300,
+          "variantRects": [
+            [
+              0,
+              0,
+              256,
+              256
+            ],
+            [
+              256,
+              0,
+              256,
+              256
+            ],
+            [
+              512,
+              0,
+              256,
+              256
+            ]
+          ],
+          "sha256": "1beb898ee77b1dcaf92db5fc46424418000b35d15cf953e52ba8d0e30f4ecbee"
+        },
+        "hatchery": {
+          "file": "rooms/hatchery-floor.webp",
+          "tileCells": 1,
+          "variants": 3,
+          "cellPx": 256,
+          "size": [
+            768,
+            256
+          ],
+          "bytes": 55394,
+          "variantRects": [
+            [
+              0,
+              0,
+              256,
+              256
+            ],
+            [
+              256,
+              0,
+              256,
+              256
+            ],
+            [
+              512,
+              0,
+              256,
+              256
+            ]
+          ],
+          "sha256": "fc6d70695a909455e451c572766738bf1cd0a3a9d512cee1cd55c3af1168472d"
+        },
+        "training": {
+          "file": "rooms/training-floor.webp",
+          "tileCells": 1,
+          "variants": 3,
+          "cellPx": 256,
+          "size": [
+            768,
+            256
+          ],
+          "bytes": 28646,
+          "variantRects": [
+            [
+              0,
+              0,
+              256,
+              256
+            ],
+            [
+              256,
+              0,
+              256,
+              256
+            ],
+            [
+              512,
+              0,
+              256,
+              256
+            ]
+          ],
+          "sha256": "0ef5e156402f550e8a98db0093a1eda57d13f5d2f8a1611241e196b31fbe98cd"
+        },
+        "casino": {
+          "file": "rooms/casino-floor.webp",
+          "tileCells": 1,
+          "variants": 3,
+          "cellPx": 256,
+          "size": [
+            768,
+            256
+          ],
+          "bytes": 29822,
+          "variantRects": [
+            [
+              0,
+              0,
+              256,
+              256
+            ],
+            [
+              256,
+              0,
+              256,
+              256
+            ],
+            [
+              512,
+              0,
+              256,
+              256
+            ]
+          ],
+          "sha256": "12b40603a73c9cad2456d57b4cc1c12ac7f0ee3fd78935195a6221a5a5099281"
+        },
+        "guardpost": {
+          "file": "rooms/guardpost-floor.webp",
+          "tileCells": 1,
+          "variants": 3,
+          "cellPx": 256,
+          "size": [
+            768,
+            256
+          ],
+          "bytes": 38110,
+          "variantRects": [
+            [
+              0,
+              0,
+              256,
+              256
+            ],
+            [
+              256,
+              0,
+              256,
+              256
+            ],
+            [
+              512,
+              0,
+              256,
+              256
+            ]
+          ],
+          "sha256": "eb5f3ccc710ab614d05acccf12d6f3e0c4d5fcba8c0b99ed11186316a30aff55"
+        },
+        "prison": {
+          "file": "rooms/prison-floor.webp",
+          "tileCells": 1,
+          "variants": 3,
+          "cellPx": 256,
+          "size": [
+            768,
+            256
+          ],
+          "bytes": 39334,
+          "variantRects": [
+            [
+              0,
+              0,
+              256,
+              256
+            ],
+            [
+              256,
+              0,
+              256,
+              256
+            ],
+            [
+              512,
+              0,
+              256,
+              256
+            ]
+          ],
+          "sha256": "7cd56854f21a6dc740f0e98f6d8cf80e96aacab3cac87f823d773b7c199e676c"
+        },
+        "workshop": {
+          "file": "rooms/workshop-floor.webp",
+          "tileCells": 1,
+          "variants": 3,
+          "cellPx": 256,
+          "size": [
+            768,
+            256
+          ],
+          "bytes": 36432,
+          "variantRects": [
+            [
+              0,
+              0,
+              256,
+              256
+            ],
+            [
+              256,
+              0,
+              256,
+              256
+            ],
+            [
+              512,
+              0,
+              256,
+              256
+            ]
+          ],
+          "sha256": "d05d483f632d919f924280af130da5b3362df90ab485f2300dbaa2c72eb4bc89"
+        },
+        "library": {
+          "file": "rooms/library-floor.webp",
+          "tileCells": 1,
+          "variants": 3,
+          "cellPx": 256,
+          "size": [
+            768,
+            256
+          ],
+          "bytes": 24180,
+          "variantRects": [
+            [
+              0,
+              0,
+              256,
+              256
+            ],
+            [
+              256,
+              0,
+              256,
+              256
+            ],
+            [
+              512,
+              0,
+              256,
+              256
+            ]
+          ],
+          "sha256": "f4f071f62f32f2cb37434f839a85f218c15341ac3040bc79c619beccdb0028dc"
+        },
+        "torture": {
+          "file": "rooms/torture-floor.webp",
+          "tileCells": 1,
+          "variants": 3,
+          "cellPx": 256,
+          "size": [
+            768,
+            256
+          ],
+          "bytes": 37670,
+          "variantRects": [
+            [
+              0,
+              0,
+              256,
+              256
+            ],
+            [
+              256,
+              0,
+              256,
+              256
+            ],
+            [
+              512,
+              0,
+              256,
+              256
+            ]
+          ],
+          "sha256": "dbbd817399b0cc75344cf41f660db86780de4fd2ead9c51570b65e90ae788c77"
+        },
+        "temple": {
+          "file": "rooms/temple-floor.webp",
+          "tileCells": 1,
+          "variants": 3,
+          "cellPx": 256,
+          "size": [
+            768,
+            256
+          ],
+          "bytes": 17786,
+          "variantRects": [
+            [
+              0,
+              0,
+              256,
+              256
+            ],
+            [
+              256,
+              0,
+              256,
+              256
+            ],
+            [
+              512,
+              0,
+              256,
+              256
+            ]
+          ],
+          "sha256": "00933e9aeb0901de21cc49cb2b476b52f4e12f8972225004a15408681c1ef6f0"
+        },
+        "graveyard": {
+          "file": "rooms/graveyard-floor.webp",
+          "tileCells": 1,
+          "variants": 3,
+          "cellPx": 256,
+          "size": [
+            768,
+            256
+          ],
+          "bytes": 55734,
+          "variantRects": [
+            [
+              0,
+              0,
+              256,
+              256
+            ],
+            [
+              256,
+              0,
+              256,
+              256
+            ],
+            [
+              512,
+              0,
+              256,
+              256
+            ]
+          ],
+          "sha256": "6c8568439959e3064cb2f6940c3f63b3df8064aebe1463727c9ec57eecd2269a"
+        },
+        "arena": {
+          "file": "rooms/arena-floor.webp",
+          "tileCells": 1,
+          "variants": 3,
+          "cellPx": 256,
+          "size": [
+            768,
+            256
+          ],
+          "bytes": 8478,
+          "variantRects": [
+            [
+              0,
+              0,
+              256,
+              256
+            ],
+            [
+              256,
+              0,
+              256,
+              256
+            ],
+            [
+              512,
+              0,
+              256,
+              256
+            ]
+          ],
+          "sha256": "7bab7bc828680515f3bbc2b9d55efc7b9777acb52fbe4adf9d64e54255643074"
         }
       },
       "files": [
@@ -739,9 +3375,505 @@
               256,
               256
             ]
-          ]
+          ],
+          "sha256": "b30ec89d658a8d97928641c21881710f2adb58aca71b926424377154b1e5a40b"
+        },
+        {
+          "file": "rooms/treasury-floor.webp",
+          "tileCells": 1,
+          "variants": 3,
+          "cellPx": 256,
+          "size": [
+            768,
+            256
+          ],
+          "bytes": 24300,
+          "variantRects": [
+            [
+              0,
+              0,
+              256,
+              256
+            ],
+            [
+              256,
+              0,
+              256,
+              256
+            ],
+            [
+              512,
+              0,
+              256,
+              256
+            ]
+          ],
+          "sha256": "1beb898ee77b1dcaf92db5fc46424418000b35d15cf953e52ba8d0e30f4ecbee"
+        },
+        {
+          "file": "rooms/treasury-props.webp",
+          "bytes": 1728,
+          "size": [
+            256,
+            256
+          ],
+          "sha256": "0ec46245f9ad31ed043010c1bb54f8b3ed7534a6e9344bf479b1cada5879eaa4"
+        },
+        {
+          "file": "rooms/hatchery-floor.webp",
+          "tileCells": 1,
+          "variants": 3,
+          "cellPx": 256,
+          "size": [
+            768,
+            256
+          ],
+          "bytes": 55394,
+          "variantRects": [
+            [
+              0,
+              0,
+              256,
+              256
+            ],
+            [
+              256,
+              0,
+              256,
+              256
+            ],
+            [
+              512,
+              0,
+              256,
+              256
+            ]
+          ],
+          "sha256": "fc6d70695a909455e451c572766738bf1cd0a3a9d512cee1cd55c3af1168472d"
+        },
+        {
+          "file": "rooms/hatchery-props.webp",
+          "bytes": 2866,
+          "size": [
+            256,
+            256
+          ],
+          "sha256": "4dbdfda48f83853ba67f5ae712e353ef67da18846d8029ffa8f5003fb4eda347"
+        },
+        {
+          "file": "rooms/training-floor.webp",
+          "tileCells": 1,
+          "variants": 3,
+          "cellPx": 256,
+          "size": [
+            768,
+            256
+          ],
+          "bytes": 28646,
+          "variantRects": [
+            [
+              0,
+              0,
+              256,
+              256
+            ],
+            [
+              256,
+              0,
+              256,
+              256
+            ],
+            [
+              512,
+              0,
+              256,
+              256
+            ]
+          ],
+          "sha256": "0ef5e156402f550e8a98db0093a1eda57d13f5d2f8a1611241e196b31fbe98cd"
+        },
+        {
+          "file": "rooms/training-props.webp",
+          "bytes": 2472,
+          "size": [
+            256,
+            256
+          ],
+          "sha256": "9719e23076f5ed8216ef7606b920d907e1b762006dd0f0b3646cc1f9d3d355e4"
+        },
+        {
+          "file": "rooms/casino-floor.webp",
+          "tileCells": 1,
+          "variants": 3,
+          "cellPx": 256,
+          "size": [
+            768,
+            256
+          ],
+          "bytes": 29822,
+          "variantRects": [
+            [
+              0,
+              0,
+              256,
+              256
+            ],
+            [
+              256,
+              0,
+              256,
+              256
+            ],
+            [
+              512,
+              0,
+              256,
+              256
+            ]
+          ],
+          "sha256": "12b40603a73c9cad2456d57b4cc1c12ac7f0ee3fd78935195a6221a5a5099281"
+        },
+        {
+          "file": "rooms/casino-props.webp",
+          "bytes": 2836,
+          "size": [
+            256,
+            256
+          ],
+          "sha256": "11906523ee5b00c962fec7da54f60682e370b86ff428e8212c936a03b974dffd"
+        },
+        {
+          "file": "rooms/guardpost-floor.webp",
+          "tileCells": 1,
+          "variants": 3,
+          "cellPx": 256,
+          "size": [
+            768,
+            256
+          ],
+          "bytes": 38110,
+          "variantRects": [
+            [
+              0,
+              0,
+              256,
+              256
+            ],
+            [
+              256,
+              0,
+              256,
+              256
+            ],
+            [
+              512,
+              0,
+              256,
+              256
+            ]
+          ],
+          "sha256": "eb5f3ccc710ab614d05acccf12d6f3e0c4d5fcba8c0b99ed11186316a30aff55"
+        },
+        {
+          "file": "rooms/guardpost-props.webp",
+          "bytes": 2940,
+          "size": [
+            256,
+            256
+          ],
+          "sha256": "c9a3bdb4f683c3f39ffb7f09a7c48468e209a3d6cbec1cf5dc461f1513a58db5"
+        },
+        {
+          "file": "rooms/prison-floor.webp",
+          "tileCells": 1,
+          "variants": 3,
+          "cellPx": 256,
+          "size": [
+            768,
+            256
+          ],
+          "bytes": 39334,
+          "variantRects": [
+            [
+              0,
+              0,
+              256,
+              256
+            ],
+            [
+              256,
+              0,
+              256,
+              256
+            ],
+            [
+              512,
+              0,
+              256,
+              256
+            ]
+          ],
+          "sha256": "7cd56854f21a6dc740f0e98f6d8cf80e96aacab3cac87f823d773b7c199e676c"
+        },
+        {
+          "file": "rooms/prison-props.webp",
+          "bytes": 4644,
+          "size": [
+            256,
+            256
+          ],
+          "sha256": "adec4f058e0cf43991a52a68176048159dec35d24e23298816f3ab2fd34637fc"
+        },
+        {
+          "file": "rooms/workshop-floor.webp",
+          "tileCells": 1,
+          "variants": 3,
+          "cellPx": 256,
+          "size": [
+            768,
+            256
+          ],
+          "bytes": 36432,
+          "variantRects": [
+            [
+              0,
+              0,
+              256,
+              256
+            ],
+            [
+              256,
+              0,
+              256,
+              256
+            ],
+            [
+              512,
+              0,
+              256,
+              256
+            ]
+          ],
+          "sha256": "d05d483f632d919f924280af130da5b3362df90ab485f2300dbaa2c72eb4bc89"
+        },
+        {
+          "file": "rooms/workshop-props.webp",
+          "bytes": 2950,
+          "size": [
+            256,
+            256
+          ],
+          "sha256": "1071627c107d23d414e2818ef1350513090ee9bd9758420b96d43acf67517fa4"
+        },
+        {
+          "file": "rooms/library-floor.webp",
+          "tileCells": 1,
+          "variants": 3,
+          "cellPx": 256,
+          "size": [
+            768,
+            256
+          ],
+          "bytes": 24180,
+          "variantRects": [
+            [
+              0,
+              0,
+              256,
+              256
+            ],
+            [
+              256,
+              0,
+              256,
+              256
+            ],
+            [
+              512,
+              0,
+              256,
+              256
+            ]
+          ],
+          "sha256": "f4f071f62f32f2cb37434f839a85f218c15341ac3040bc79c619beccdb0028dc"
+        },
+        {
+          "file": "rooms/library-props.webp",
+          "bytes": 1648,
+          "size": [
+            256,
+            256
+          ],
+          "sha256": "b75db3f7ca8eb4470c9bd0b8153990db00f8a221493e9e82bc0b7a010818e2fb"
+        },
+        {
+          "file": "rooms/torture-floor.webp",
+          "tileCells": 1,
+          "variants": 3,
+          "cellPx": 256,
+          "size": [
+            768,
+            256
+          ],
+          "bytes": 37670,
+          "variantRects": [
+            [
+              0,
+              0,
+              256,
+              256
+            ],
+            [
+              256,
+              0,
+              256,
+              256
+            ],
+            [
+              512,
+              0,
+              256,
+              256
+            ]
+          ],
+          "sha256": "dbbd817399b0cc75344cf41f660db86780de4fd2ead9c51570b65e90ae788c77"
+        },
+        {
+          "file": "rooms/torture-props.webp",
+          "bytes": 2218,
+          "size": [
+            256,
+            256
+          ],
+          "sha256": "ee9f4e2e1f16e12f8e7812a003d1b883c9262a0c7872dfbfd5add10be23c5a71"
+        },
+        {
+          "file": "rooms/temple-floor.webp",
+          "tileCells": 1,
+          "variants": 3,
+          "cellPx": 256,
+          "size": [
+            768,
+            256
+          ],
+          "bytes": 17786,
+          "variantRects": [
+            [
+              0,
+              0,
+              256,
+              256
+            ],
+            [
+              256,
+              0,
+              256,
+              256
+            ],
+            [
+              512,
+              0,
+              256,
+              256
+            ]
+          ],
+          "sha256": "00933e9aeb0901de21cc49cb2b476b52f4e12f8972225004a15408681c1ef6f0"
+        },
+        {
+          "file": "rooms/temple-props.webp",
+          "bytes": 2476,
+          "size": [
+            256,
+            256
+          ],
+          "sha256": "766517d1737a202c0c10c8eccc07a201acbeae7fb2eb5c64dcaa90e699af77d0"
+        },
+        {
+          "file": "rooms/graveyard-floor.webp",
+          "tileCells": 1,
+          "variants": 3,
+          "cellPx": 256,
+          "size": [
+            768,
+            256
+          ],
+          "bytes": 55734,
+          "variantRects": [
+            [
+              0,
+              0,
+              256,
+              256
+            ],
+            [
+              256,
+              0,
+              256,
+              256
+            ],
+            [
+              512,
+              0,
+              256,
+              256
+            ]
+          ],
+          "sha256": "6c8568439959e3064cb2f6940c3f63b3df8064aebe1463727c9ec57eecd2269a"
+        },
+        {
+          "file": "rooms/graveyard-props.webp",
+          "bytes": 3006,
+          "size": [
+            256,
+            256
+          ],
+          "sha256": "4ac16fe2017285f102e4c4e4478daf7adc559645576fecd16eb341b5c08510c2"
+        },
+        {
+          "file": "rooms/arena-floor.webp",
+          "tileCells": 1,
+          "variants": 3,
+          "cellPx": 256,
+          "size": [
+            768,
+            256
+          ],
+          "bytes": 8478,
+          "variantRects": [
+            [
+              0,
+              0,
+              256,
+              256
+            ],
+            [
+              256,
+              0,
+              256,
+              256
+            ],
+            [
+              512,
+              0,
+              256,
+              256
+            ]
+          ],
+          "sha256": "7bab7bc828680515f3bbc2b9d55efc7b9777acb52fbe4adf9d64e54255643074"
+        },
+        {
+          "file": "rooms/arena-props.webp",
+          "bytes": 2562,
+          "size": [
+            256,
+            256
+          ],
+          "sha256": "b14e870565e66186a744e35eb90ecfd92c58b9d7f604407a42559d9a5552ef7f"
         }
       ]
     }
+  },
+  "aliases": {
+    "hero-ranged": "hero"
   }
 }
