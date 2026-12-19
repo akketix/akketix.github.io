@@ -447,7 +447,11 @@
            "surface that lies" this file's other rules exist to prevent. */
         bottom: var(--dkinf-ribbon-height);
         z-index: 55;
-        max-width: 34rem;
+        /* OPEN WIDTH IS BOUNDED. 22rem is 352px at the shipped 16px root — 24.4% of a
+           1440px-wide board, under a quarter, and the same bound at every wider size. `90vw`
+           is the narrow-viewport allowance: a phone may overlay, but the panel never leaves the
+           screen. The panel is fixed, so "push" is impossible; this is the cover bound. */
+        max-width: min(22rem, 90vw);
         padding: 0.5rem 0.75rem;
         border-top: 1px solid rgba(212, 160, 23, 0.35);
         border-right: 1px solid rgba(212, 160, 23, 0.35);
@@ -459,6 +463,13 @@
         color: #e8dcc8;
         pointer-events: none;
         user-select: none;
+      }
+      /* COLLAPSED = ONE LINE. The hint is the whole affordance while `data-open` is false:
+         `? / — controls`, no list, no second row. Tightening only the closed state's padding keeps
+         the open panel's reading measure and takes the resting footprint to about 91px (6.3% of a
+         1440px board). The list is `hidden`, so it is also absent from the accessibility tree. */
+      #dkinf-controls[data-open='false'] {
+        padding: 0.25rem 0.5rem;
       }
       #dkinf-controls .controls-hint {
         color: #d4a017;
@@ -1065,10 +1076,10 @@
       }
     </style>
       <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="/assets/index-bIoiluZV.js"></script>
+    <script type="module" crossorigin src="/assets/index-cXAfVyuB.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/babylon-core-BJ8K9Jv2.js">
     <link rel="modulepreload" crossorigin href="/assets/substrate-DNmmiJjH.js">
-    <link rel="modulepreload" crossorigin href="/assets/game-CHUT4_GE.js">
+    <link rel="modulepreload" crossorigin href="/assets/game-B4sPydIk.js">
   </head>
   <body>
     <canvas id="renderCanvas"></canvas>
