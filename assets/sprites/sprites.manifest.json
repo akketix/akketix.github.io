@@ -2563,8 +2563,8 @@
             256,
             256
           ],
-          "bytes": 49378,
-          "sha256": "86895165c242efcdfb7c88a26bc71491cfab5a857686b99e4b7b9b9e083c0f4c"
+          "bytes": 42654,
+          "sha256": "6d0a10f23c3baab2a4d4c9a901455c1186461f79080265d1bcfb5d937f420784"
         },
         "nest": {
           "heightCells": 0.8,
@@ -2595,8 +2595,8 @@
             256,
             256
           ],
-          "bytes": 56052,
-          "sha256": "2d547132ee7359051208f9d75df7fb5ff6d73e4ac57bb0f49db53d797fefa15e"
+          "bytes": 47408,
+          "sha256": "f1d3eab58c7c0f9b58405cb39b988a77e49c55801a4b30e8581806c7860c12e6"
         },
         "training-dummy": {
           "heightCells": 0.95,
@@ -2627,8 +2627,8 @@
             256,
             256
           ],
-          "bytes": 36438,
-          "sha256": "2305886b15348eb423f02eb9868c05317572181f7a85a714e862ca10c900eb00"
+          "bytes": 37694,
+          "sha256": "2956e4d2710aedcf6bbd97eafe5ad84899e00ae244a2248433d1587fc303a3cb"
         },
         "wheel-table": {
           "heightCells": 0.8,
@@ -2659,8 +2659,8 @@
             256,
             256
           ],
-          "bytes": 35674,
-          "sha256": "a1f99b21a825ce2d706a7289b7795683cf6ee140ebfa96471ed94e7592f847ef"
+          "bytes": 34858,
+          "sha256": "ed46bda1c361925d493339b65a912903b39bd41ce09a15b50df65b3a4acbabd5"
         },
         "spear-rack": {
           "heightCells": 0.95,
@@ -2691,8 +2691,8 @@
             256,
             256
           ],
-          "bytes": 40240,
-          "sha256": "d2eeecadeef3ff42fd46ff45188cc9747bb28a09c38ca1056a97243b6091486e"
+          "bytes": 34486,
+          "sha256": "8a95771b8593131d579e205610ae06ca0978e1a285d82fe293b4b519db445fb6"
         },
         "barred-cage": {
           "heightCells": 0.9,
@@ -2723,8 +2723,8 @@
             256,
             256
           ],
-          "bytes": 56430,
-          "sha256": "6879c9ad1063cd1515a5c0ffaf3f2f3a17b9f90adc0141c8c68d0c87c55c0c0b"
+          "bytes": 54796,
+          "sha256": "f12c544ec95be82f23894d2455096941737bf07a3e186354e4338fb8df459f6c"
         },
         "anvil-and-tools": {
           "heightCells": 0.8,
@@ -2755,8 +2755,8 @@
             256,
             256
           ],
-          "bytes": 36628,
-          "sha256": "88bf4c01c352cbd475d3887b41bdf53439f2ae38a4dcb7a4042c5fd348336aa1"
+          "bytes": 36754,
+          "sha256": "d5e5df24282bbd4e74e0a88ee78daa0de4697b5fa2c484f28cf5f3ad693c386c"
         },
         "bookshelf": {
           "heightCells": 0.95,
@@ -2787,8 +2787,8 @@
             256,
             256
           ],
-          "bytes": 70178,
-          "sha256": "20c67ce3dbf4ce4ace12a9b1a57cf6c20d308bf1c574c24e4030693156c8d70d"
+          "bytes": 46350,
+          "sha256": "bdb358f4f3fbe4c5b235fd909f3267e90cc7596e5cdf9258e025989a94547495"
         },
         "chair-and-crank": {
           "heightCells": 0.85,
@@ -2819,8 +2819,8 @@
             256,
             256
           ],
-          "bytes": 39504,
-          "sha256": "11a4a9d964acc9e176c2b64e3c887d3875a93763839cfbfc7a84f37a59d5599e"
+          "bytes": 42626,
+          "sha256": "b9731e2d3471bbf84baa088556206f0d8d20df90dd33923eeba267407c6eda86"
         },
         "altar-and-candles": {
           "heightCells": 0.85,
@@ -2851,8 +2851,8 @@
             256,
             256
           ],
-          "bytes": 34038,
-          "sha256": "ba960aa1b4a25f898b0ccc9c2100c0a8adb32749d58bd8212ccf2dce2bbf6886"
+          "bytes": 31884,
+          "sha256": "50f05c533c72d01494140570fa043805fc934803da61f18354667820f9bc03df"
         },
         "headstone": {
           "heightCells": 0.85,
@@ -2883,8 +2883,8 @@
             256,
             256
           ],
-          "bytes": 45364,
-          "sha256": "c7fcf36ddff72086fec8d9298090c0abac3e2fff1d31436297770104e4fe61f7"
+          "bytes": 39396,
+          "sha256": "10d29c114bdd91ebe436a76cc84a6d9290f4ff224cbdfad16d77ac4d4a443d03"
         },
         "sand-ring-and-banners": {
           "heightCells": 1.0,
@@ -2915,8 +2915,8 @@
             256,
             256
           ],
-          "bytes": 34658,
-          "sha256": "cb4125590d48c93001164090baa92eb4b9b5cf86f24bb86c87e027ee6a7b6e48"
+          "bytes": 37254,
+          "sha256": "5a3c833aa0e5bd05a375db07798d7ac0abe31336301c73334871e1377bd35730"
         }
       },
       "floors": {
@@ -2961,7 +2961,7 @@
             768,
             256
           ],
-          "bytes": 24300,
+          "bytes": 24120,
           "variantRects": [
             [
               0,
@@ -2982,7 +2982,7 @@
               256
             ]
           ],
-          "sha256": "1beb898ee77b1dcaf92db5fc46424418000b35d15cf953e52ba8d0e30f4ecbee"
+          "sha256": "0bacd02c9b5b29512e1d932b8adc13d9bd5297979a2c29a2a8ec493da129ca0f"
         },
         "hatchery": {
           "file": "rooms/hatchery-floor.webp",
@@ -2993,7 +2993,7 @@
             768,
             256
           ],
-          "bytes": 55394,
+          "bytes": 55284,
           "variantRects": [
             [
               0,
@@ -3014,7 +3014,7 @@
               256
             ]
           ],
-          "sha256": "fc6d70695a909455e451c572766738bf1cd0a3a9d512cee1cd55c3af1168472d"
+          "sha256": "dc608451e835e4ed8b3bc3e92626ca2c9ff3ffe856cb324a02510867156f4969"
         },
         "training": {
           "file": "rooms/training-floor.webp",
@@ -3025,7 +3025,7 @@
             768,
             256
           ],
-          "bytes": 28646,
+          "bytes": 28368,
           "variantRects": [
             [
               0,
@@ -3046,7 +3046,7 @@
               256
             ]
           ],
-          "sha256": "0ef5e156402f550e8a98db0093a1eda57d13f5d2f8a1611241e196b31fbe98cd"
+          "sha256": "10d989e85c8388d3ffdb943b00a6b37dd613d530a2106b351d58f0bd520ec421"
         },
         "casino": {
           "file": "rooms/casino-floor.webp",
@@ -3057,7 +3057,7 @@
             768,
             256
           ],
-          "bytes": 29822,
+          "bytes": 29680,
           "variantRects": [
             [
               0,
@@ -3078,7 +3078,7 @@
               256
             ]
           ],
-          "sha256": "12b40603a73c9cad2456d57b4cc1c12ac7f0ee3fd78935195a6221a5a5099281"
+          "sha256": "d46ef4265eb15ab25e362f8ad1318ae83e7a5472e4faace6036fa18be1573bea"
         },
         "guardpost": {
           "file": "rooms/guardpost-floor.webp",
@@ -3089,7 +3089,7 @@
             768,
             256
           ],
-          "bytes": 38110,
+          "bytes": 38112,
           "variantRects": [
             [
               0,
@@ -3110,7 +3110,7 @@
               256
             ]
           ],
-          "sha256": "eb5f3ccc710ab614d05acccf12d6f3e0c4d5fcba8c0b99ed11186316a30aff55"
+          "sha256": "12513f8c3efeeaaaf21330f89a7fda662f1c00538928be75c4fc4073ffe74e30"
         },
         "prison": {
           "file": "rooms/prison-floor.webp",
@@ -3121,7 +3121,7 @@
             768,
             256
           ],
-          "bytes": 39334,
+          "bytes": 39502,
           "variantRects": [
             [
               0,
@@ -3142,7 +3142,7 @@
               256
             ]
           ],
-          "sha256": "7cd56854f21a6dc740f0e98f6d8cf80e96aacab3cac87f823d773b7c199e676c"
+          "sha256": "ad693db1fd31ae19f6d371919e5767c474986ffcc35d09551c3bacfa0cf6cb3c"
         },
         "workshop": {
           "file": "rooms/workshop-floor.webp",
@@ -3153,7 +3153,7 @@
             768,
             256
           ],
-          "bytes": 36432,
+          "bytes": 36302,
           "variantRects": [
             [
               0,
@@ -3174,7 +3174,7 @@
               256
             ]
           ],
-          "sha256": "d05d483f632d919f924280af130da5b3362df90ab485f2300dbaa2c72eb4bc89"
+          "sha256": "8b7f140eaff4dfd0ece52ff3570efd68ade3baba3c576d72958b4b9af73d57bf"
         },
         "library": {
           "file": "rooms/library-floor.webp",
@@ -3185,7 +3185,7 @@
             768,
             256
           ],
-          "bytes": 24180,
+          "bytes": 24140,
           "variantRects": [
             [
               0,
@@ -3206,7 +3206,7 @@
               256
             ]
           ],
-          "sha256": "f4f071f62f32f2cb37434f839a85f218c15341ac3040bc79c619beccdb0028dc"
+          "sha256": "335b47b9cce2405a96b4a8074c974c12dc7b762d78a2604e9b58088f137dbce5"
         },
         "torture": {
           "file": "rooms/torture-floor.webp",
@@ -3217,7 +3217,7 @@
             768,
             256
           ],
-          "bytes": 37670,
+          "bytes": 37624,
           "variantRects": [
             [
               0,
@@ -3238,7 +3238,7 @@
               256
             ]
           ],
-          "sha256": "dbbd817399b0cc75344cf41f660db86780de4fd2ead9c51570b65e90ae788c77"
+          "sha256": "b54e5e50e614e32660cbbe0fa8a5405d3ab0c8003366fc5b05100db7fa0033df"
         },
         "temple": {
           "file": "rooms/temple-floor.webp",
@@ -3249,7 +3249,7 @@
             768,
             256
           ],
-          "bytes": 17786,
+          "bytes": 17686,
           "variantRects": [
             [
               0,
@@ -3270,7 +3270,7 @@
               256
             ]
           ],
-          "sha256": "00933e9aeb0901de21cc49cb2b476b52f4e12f8972225004a15408681c1ef6f0"
+          "sha256": "95712f20376f3d3c088f7e180974da1cc44f4280bc2a88bb6320dc8349a8a510"
         },
         "graveyard": {
           "file": "rooms/graveyard-floor.webp",
@@ -3281,7 +3281,7 @@
             768,
             256
           ],
-          "bytes": 55734,
+          "bytes": 55782,
           "variantRects": [
             [
               0,
@@ -3302,7 +3302,7 @@
               256
             ]
           ],
-          "sha256": "6c8568439959e3064cb2f6940c3f63b3df8064aebe1463727c9ec57eecd2269a"
+          "sha256": "26e73647c33f2424da28cf08eaf0011fb0af6a32b95833a237d2658bc121b843"
         },
         "arena": {
           "file": "rooms/arena-floor.webp",
@@ -3313,7 +3313,7 @@
             768,
             256
           ],
-          "bytes": 8478,
+          "bytes": 8580,
           "variantRects": [
             [
               0,
@@ -3334,7 +3334,7 @@
               256
             ]
           ],
-          "sha256": "7bab7bc828680515f3bbc2b9d55efc7b9777acb52fbe4adf9d64e54255643074"
+          "sha256": "a21ed4cbbc726fee26164b17f989eb71ec8e9929cc61812b64a889727857ec5c"
         }
       },
       "files": [
@@ -3387,7 +3387,7 @@
             768,
             256
           ],
-          "bytes": 24300,
+          "bytes": 24120,
           "variantRects": [
             [
               0,
@@ -3408,16 +3408,16 @@
               256
             ]
           ],
-          "sha256": "1beb898ee77b1dcaf92db5fc46424418000b35d15cf953e52ba8d0e30f4ecbee"
+          "sha256": "0bacd02c9b5b29512e1d932b8adc13d9bd5297979a2c29a2a8ec493da129ca0f"
         },
         {
           "file": "rooms/treasury-props.webp",
-          "bytes": 49378,
+          "bytes": 42654,
           "size": [
             256,
             256
           ],
-          "sha256": "86895165c242efcdfb7c88a26bc71491cfab5a857686b99e4b7b9b9e083c0f4c"
+          "sha256": "6d0a10f23c3baab2a4d4c9a901455c1186461f79080265d1bcfb5d937f420784"
         },
         {
           "file": "rooms/hatchery-floor.webp",
@@ -3428,7 +3428,7 @@
             768,
             256
           ],
-          "bytes": 55394,
+          "bytes": 55284,
           "variantRects": [
             [
               0,
@@ -3449,16 +3449,16 @@
               256
             ]
           ],
-          "sha256": "fc6d70695a909455e451c572766738bf1cd0a3a9d512cee1cd55c3af1168472d"
+          "sha256": "dc608451e835e4ed8b3bc3e92626ca2c9ff3ffe856cb324a02510867156f4969"
         },
         {
           "file": "rooms/hatchery-props.webp",
-          "bytes": 56052,
+          "bytes": 47408,
           "size": [
             256,
             256
           ],
-          "sha256": "2d547132ee7359051208f9d75df7fb5ff6d73e4ac57bb0f49db53d797fefa15e"
+          "sha256": "f1d3eab58c7c0f9b58405cb39b988a77e49c55801a4b30e8581806c7860c12e6"
         },
         {
           "file": "rooms/training-floor.webp",
@@ -3469,7 +3469,7 @@
             768,
             256
           ],
-          "bytes": 28646,
+          "bytes": 28368,
           "variantRects": [
             [
               0,
@@ -3490,16 +3490,16 @@
               256
             ]
           ],
-          "sha256": "0ef5e156402f550e8a98db0093a1eda57d13f5d2f8a1611241e196b31fbe98cd"
+          "sha256": "10d989e85c8388d3ffdb943b00a6b37dd613d530a2106b351d58f0bd520ec421"
         },
         {
           "file": "rooms/training-props.webp",
-          "bytes": 36438,
+          "bytes": 37694,
           "size": [
             256,
             256
           ],
-          "sha256": "2305886b15348eb423f02eb9868c05317572181f7a85a714e862ca10c900eb00"
+          "sha256": "2956e4d2710aedcf6bbd97eafe5ad84899e00ae244a2248433d1587fc303a3cb"
         },
         {
           "file": "rooms/casino-floor.webp",
@@ -3510,7 +3510,7 @@
             768,
             256
           ],
-          "bytes": 29822,
+          "bytes": 29680,
           "variantRects": [
             [
               0,
@@ -3531,16 +3531,16 @@
               256
             ]
           ],
-          "sha256": "12b40603a73c9cad2456d57b4cc1c12ac7f0ee3fd78935195a6221a5a5099281"
+          "sha256": "d46ef4265eb15ab25e362f8ad1318ae83e7a5472e4faace6036fa18be1573bea"
         },
         {
           "file": "rooms/casino-props.webp",
-          "bytes": 35674,
+          "bytes": 34858,
           "size": [
             256,
             256
           ],
-          "sha256": "a1f99b21a825ce2d706a7289b7795683cf6ee140ebfa96471ed94e7592f847ef"
+          "sha256": "ed46bda1c361925d493339b65a912903b39bd41ce09a15b50df65b3a4acbabd5"
         },
         {
           "file": "rooms/guardpost-floor.webp",
@@ -3551,7 +3551,7 @@
             768,
             256
           ],
-          "bytes": 38110,
+          "bytes": 38112,
           "variantRects": [
             [
               0,
@@ -3572,16 +3572,16 @@
               256
             ]
           ],
-          "sha256": "eb5f3ccc710ab614d05acccf12d6f3e0c4d5fcba8c0b99ed11186316a30aff55"
+          "sha256": "12513f8c3efeeaaaf21330f89a7fda662f1c00538928be75c4fc4073ffe74e30"
         },
         {
           "file": "rooms/guardpost-props.webp",
-          "bytes": 40240,
+          "bytes": 34486,
           "size": [
             256,
             256
           ],
-          "sha256": "d2eeecadeef3ff42fd46ff45188cc9747bb28a09c38ca1056a97243b6091486e"
+          "sha256": "8a95771b8593131d579e205610ae06ca0978e1a285d82fe293b4b519db445fb6"
         },
         {
           "file": "rooms/prison-floor.webp",
@@ -3592,7 +3592,7 @@
             768,
             256
           ],
-          "bytes": 39334,
+          "bytes": 39502,
           "variantRects": [
             [
               0,
@@ -3613,16 +3613,16 @@
               256
             ]
           ],
-          "sha256": "7cd56854f21a6dc740f0e98f6d8cf80e96aacab3cac87f823d773b7c199e676c"
+          "sha256": "ad693db1fd31ae19f6d371919e5767c474986ffcc35d09551c3bacfa0cf6cb3c"
         },
         {
           "file": "rooms/prison-props.webp",
-          "bytes": 56430,
+          "bytes": 54796,
           "size": [
             256,
             256
           ],
-          "sha256": "6879c9ad1063cd1515a5c0ffaf3f2f3a17b9f90adc0141c8c68d0c87c55c0c0b"
+          "sha256": "f12c544ec95be82f23894d2455096941737bf07a3e186354e4338fb8df459f6c"
         },
         {
           "file": "rooms/workshop-floor.webp",
@@ -3633,7 +3633,7 @@
             768,
             256
           ],
-          "bytes": 36432,
+          "bytes": 36302,
           "variantRects": [
             [
               0,
@@ -3654,16 +3654,16 @@
               256
             ]
           ],
-          "sha256": "d05d483f632d919f924280af130da5b3362df90ab485f2300dbaa2c72eb4bc89"
+          "sha256": "8b7f140eaff4dfd0ece52ff3570efd68ade3baba3c576d72958b4b9af73d57bf"
         },
         {
           "file": "rooms/workshop-props.webp",
-          "bytes": 36628,
+          "bytes": 36754,
           "size": [
             256,
             256
           ],
-          "sha256": "88bf4c01c352cbd475d3887b41bdf53439f2ae38a4dcb7a4042c5fd348336aa1"
+          "sha256": "d5e5df24282bbd4e74e0a88ee78daa0de4697b5fa2c484f28cf5f3ad693c386c"
         },
         {
           "file": "rooms/library-floor.webp",
@@ -3674,7 +3674,7 @@
             768,
             256
           ],
-          "bytes": 24180,
+          "bytes": 24140,
           "variantRects": [
             [
               0,
@@ -3695,16 +3695,16 @@
               256
             ]
           ],
-          "sha256": "f4f071f62f32f2cb37434f839a85f218c15341ac3040bc79c619beccdb0028dc"
+          "sha256": "335b47b9cce2405a96b4a8074c974c12dc7b762d78a2604e9b58088f137dbce5"
         },
         {
           "file": "rooms/library-props.webp",
-          "bytes": 70178,
+          "bytes": 46350,
           "size": [
             256,
             256
           ],
-          "sha256": "20c67ce3dbf4ce4ace12a9b1a57cf6c20d308bf1c574c24e4030693156c8d70d"
+          "sha256": "bdb358f4f3fbe4c5b235fd909f3267e90cc7596e5cdf9258e025989a94547495"
         },
         {
           "file": "rooms/torture-floor.webp",
@@ -3715,7 +3715,7 @@
             768,
             256
           ],
-          "bytes": 37670,
+          "bytes": 37624,
           "variantRects": [
             [
               0,
@@ -3736,16 +3736,16 @@
               256
             ]
           ],
-          "sha256": "dbbd817399b0cc75344cf41f660db86780de4fd2ead9c51570b65e90ae788c77"
+          "sha256": "b54e5e50e614e32660cbbe0fa8a5405d3ab0c8003366fc5b05100db7fa0033df"
         },
         {
           "file": "rooms/torture-props.webp",
-          "bytes": 39504,
+          "bytes": 42626,
           "size": [
             256,
             256
           ],
-          "sha256": "11a4a9d964acc9e176c2b64e3c887d3875a93763839cfbfc7a84f37a59d5599e"
+          "sha256": "b9731e2d3471bbf84baa088556206f0d8d20df90dd33923eeba267407c6eda86"
         },
         {
           "file": "rooms/temple-floor.webp",
@@ -3756,7 +3756,7 @@
             768,
             256
           ],
-          "bytes": 17786,
+          "bytes": 17686,
           "variantRects": [
             [
               0,
@@ -3777,16 +3777,16 @@
               256
             ]
           ],
-          "sha256": "00933e9aeb0901de21cc49cb2b476b52f4e12f8972225004a15408681c1ef6f0"
+          "sha256": "95712f20376f3d3c088f7e180974da1cc44f4280bc2a88bb6320dc8349a8a510"
         },
         {
           "file": "rooms/temple-props.webp",
-          "bytes": 34038,
+          "bytes": 31884,
           "size": [
             256,
             256
           ],
-          "sha256": "ba960aa1b4a25f898b0ccc9c2100c0a8adb32749d58bd8212ccf2dce2bbf6886"
+          "sha256": "50f05c533c72d01494140570fa043805fc934803da61f18354667820f9bc03df"
         },
         {
           "file": "rooms/graveyard-floor.webp",
@@ -3797,7 +3797,7 @@
             768,
             256
           ],
-          "bytes": 55734,
+          "bytes": 55782,
           "variantRects": [
             [
               0,
@@ -3818,16 +3818,16 @@
               256
             ]
           ],
-          "sha256": "6c8568439959e3064cb2f6940c3f63b3df8064aebe1463727c9ec57eecd2269a"
+          "sha256": "26e73647c33f2424da28cf08eaf0011fb0af6a32b95833a237d2658bc121b843"
         },
         {
           "file": "rooms/graveyard-props.webp",
-          "bytes": 45364,
+          "bytes": 39396,
           "size": [
             256,
             256
           ],
-          "sha256": "c7fcf36ddff72086fec8d9298090c0abac3e2fff1d31436297770104e4fe61f7"
+          "sha256": "10d29c114bdd91ebe436a76cc84a6d9290f4ff224cbdfad16d77ac4d4a443d03"
         },
         {
           "file": "rooms/arena-floor.webp",
@@ -3838,7 +3838,7 @@
             768,
             256
           ],
-          "bytes": 8478,
+          "bytes": 8580,
           "variantRects": [
             [
               0,
@@ -3859,16 +3859,16 @@
               256
             ]
           ],
-          "sha256": "7bab7bc828680515f3bbc2b9d55efc7b9777acb52fbe4adf9d64e54255643074"
+          "sha256": "a21ed4cbbc726fee26164b17f989eb71ec8e9929cc61812b64a889727857ec5c"
         },
         {
           "file": "rooms/arena-props.webp",
-          "bytes": 34658,
+          "bytes": 37254,
           "size": [
             256,
             256
           ],
-          "sha256": "cb4125590d48c93001164090baa92eb4b9b5cf86f24bb86c87e027ee6a7b6e48"
+          "sha256": "5a3c833aa0e5bd05a375db07798d7ac0abe31336301c73334871e1377bd35730"
         }
       ]
     }
