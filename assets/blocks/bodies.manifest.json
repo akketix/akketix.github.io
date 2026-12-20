@@ -2,257 +2,285 @@
   "schemaVersion": 1,
   "bodies": {
     "imp": {
-      "planVersion": 2,
+      "planVersion": 3,
       "race": "stonekin",
       "role": "imp",
       "heightCells": 1.0,
       "footprint": [0.44, 0.44],
-      "axes": { "headScale": 1.42, "legShorten": 0.18, "eyeScale": 1.6, "hornSpread": 0.105, "hunch": 0.12 },
-      "materials": ["granite", "coarse-cloth", "bone", "gold-leaf", "rust"],
+      "axes": { "headScale": 1.7, "legShorten": 0.18, "eyeScale": 1.8, "hornSpread": 0.18, "hunch": 0.12 },
+      "materials": ["scales", "coarse-cloth", "bone", "moss", "rust", "granite", "gold-leaf"],
       "trim": "gold-leaf",
       "boxes": [
-        { "id": "legs", "part": "legs", "size": [0.3, 0.306, 0.22], "at": [0, 0.153, 0], "material": "granite" },
+        { "id": "legs", "part": "legs", "size": [0.3, 0.306, 0.22], "at": [0, 0.153, 0], "material": "scales" },
         { "id": "torso", "part": "torso", "size": [0.36, 0.3, 0.28], "at": [0, 0.456, 0], "material": "coarse-cloth" },
         { "id": "arm", "part": "arm", "size": [0.08, 0.24, 0.112], "at": [0.195, 0.486, 0], "rot": [0, 0, -0.12], "material": "coarse-cloth", "mirror": "x" },
         { "id": "head", "part": "head", "size": [0.268, 0.282, 0.225], "at": [0, 0.747, 0.015], "rot": [-0.06, 0, 0], "material": "bone" },
-        { "id": "eye", "part": "eye", "size": [0.06, 0.06, 0.02], "at": [0.08, 0.817, 0.143], "material": "gold-leaf", "mirror": "x" },
-        { "id": "horn", "part": "horn", "size": [0.07, 0.13, 0.07], "at": [0.1, 0.953, 0], "material": "rust", "mirror": "x" }
+        { "id": "eye", "part": "eye", "size": [0.09, 0.09, 0.025], "at": [0.145, 0.817, 0.143], "material": "moss", "mirror": "x" },
+        { "id": "horn", "part": "horn", "size": [0.075, 0.15, 0.075], "at": [0.1, 0.953, 0], "material": "rust", "mirror": "x" }
       ],
-      "texelDensity": { "granite": 0.75, "coarse-cloth": 1.0, "bone": 1.25, "gold-leaf": 1.5, "rust": 0.75 }
+      "texelDensity": { "granite": 0.75, "coarse-cloth": 1.0, "bone": 1.25, "gold-leaf": 1.5, "rust": 0.75, "scales": 1.0, "moss": 1.0 }
     },
     "beetle": {
-      "planVersion": 2,
+      "planVersion": 3,
       "race": "stonekin",
       "role": "beetle",
       "heightCells": 1.18,
       "footprint": [0.66, 0.52],
-      "axes": { "headScale": 1.28, "legShorten": 0.22, "eyeScale": 1.85, "hornSpread": 0.0, "hunch": 0.14 },
-      "materials": ["granite", "bone", "gold-leaf", "scales"],
+      "axes": { "headScale": 1.45, "legShorten": 0.22, "eyeScale": 2.0, "hornSpread": 0.0, "hunch": 0.14 },
+      "materials": ["scales", "coarse-cloth", "bone", "moss", "granite", "gold-leaf"],
       "trim": "gold-leaf",
       "boxes": [
-        { "id": "leg-front", "part": "legs", "size": [0.16, 0.228, 0.16], "at": [0.22, 0.114, -0.12], "material": "granite", "mirror": "x" },
-        { "id": "leg-rear", "part": "legs", "size": [0.18, 0.25, 0.18], "at": [0.24, 0.125, 0.14], "material": "granite", "mirror": "x" },
-        { "id": "shell", "part": "torso", "size": [0.56, 0.28, 0.46], "at": [0, 0.38, 0.02], "material": "scales" },
-        { "id": "arm", "part": "arm", "size": [0.08, 0.224, 0.184], "at": [0.26, 0.408, 0.096], "rot": [0, 0, -0.12], "material": "scales", "mirror": "x" },
+        { "id": "leg-front", "part": "legs", "size": [0.16, 0.228, 0.16], "at": [0.22, 0.114, -0.12], "material": "scales", "mirror": "x" },
+        { "id": "leg-rear", "part": "legs", "size": [0.18, 0.25, 0.18], "at": [0.24, 0.125, 0.14], "material": "scales", "mirror": "x" },
+        { "id": "shell", "part": "torso", "size": [0.68, 0.32, 0.56], "at": [0, 0.38, 0.02], "material": "coarse-cloth" },
+        { "id": "arm", "part": "arm", "size": [0.08, 0.224, 0.184], "at": [0.26, 0.408, 0.096], "rot": [0, 0, -0.12], "material": "coarse-cloth", "mirror": "x" },
         { "id": "head", "part": "head", "size": [0.34, 0.318, 0.26], "at": [0, 0.679, 0.16], "rot": [-0.08, 0, 0], "material": "bone" },
-        { "id": "eye", "part": "eye", "size": [0.07, 0.07, 0.02], "at": [0.09, 0.719, 0.31], "material": "gold-leaf", "mirror": "x" }
+        { "id": "eye", "part": "eye", "size": [0.09, 0.09, 0.025], "at": [0.14, 0.719, 0.31], "material": "moss", "mirror": "x" }
       ],
-      "texelDensity": { "granite": 0.75, "bone": 1.25, "gold-leaf": 1.5, "scales": 1.0 }
+      "texelDensity": { "granite": 0.75, "bone": 1.25, "gold-leaf": 1.5, "scales": 1.0, "coarse-cloth": 1.0, "moss": 1.0 }
     },
     "spitter": {
-      "planVersion": 2,
+      "planVersion": 3,
       "race": "stonekin",
       "role": "spitter",
       "heightCells": 1.12,
       "footprint": [0.4, 0.4],
-      "axes": { "headScale": 1.4, "legShorten": 0.1, "eyeScale": 1.45, "hornSpread": 0.071, "hunch": 0.28 },
-      "materials": ["granite", "coarse-cloth", "bone", "gold-leaf", "rust"],
+      "axes": { "headScale": 1.8, "legShorten": 0.1, "eyeScale": 1.9, "hornSpread": 0.12, "hunch": 0.28 },
+      "materials": ["scales", "coarse-cloth", "bone", "moss", "rust", "granite", "gold-leaf"],
       "trim": "gold-leaf",
       "boxes": [
-        { "id": "legs", "part": "legs", "size": [0.22, 0.286, 0.2], "at": [0, 0.143, 0], "material": "granite" },
+        { "id": "legs", "part": "legs", "size": [0.22, 0.286, 0.2], "at": [0, 0.143, 0], "material": "scales" },
         { "id": "torso", "part": "torso", "size": [0.24, 0.308, 0.22], "at": [0, 0.44, 0], "material": "coarse-cloth" },
         { "id": "arm", "part": "arm", "size": [0.07, 0.246, 0.088], "at": [0.155, 0.471, 0], "rot": [0, 0, -0.12], "material": "coarse-cloth", "mirror": "x" },
         { "id": "head", "part": "head", "size": [0.214, 0.362, 0.186], "at": [0, 0.775, 0.04], "rot": [-0.1, 0, 0], "material": "bone" },
-        { "id": "eye", "part": "eye", "size": [0.05, 0.05, 0.02], "at": [0.085, 0.818, 0.148], "material": "gold-leaf", "mirror": "x" },
+        { "id": "eye", "part": "eye", "size": [0.075, 0.075, 0.025], "at": [0.115, 0.818, 0.148], "material": "moss", "mirror": "x" },
+        { "id": "hood", "part": "hood", "size": [0.34, 0.16, 0.22], "at": [0, 0.93, -0.05], "material": "scales" },
         { "id": "horn", "part": "horn", "size": [0.062, 0.092, 0.062], "at": [0.09, 0.952, 0.02], "material": "rust", "mirror": "x" }
       ],
-      "texelDensity": { "granite": 0.75, "coarse-cloth": 1.0, "bone": 1.25, "gold-leaf": 1.5, "rust": 0.75 }
+      "texelDensity": { "granite": 0.75, "coarse-cloth": 1.0, "bone": 1.25, "gold-leaf": 1.5, "rust": 0.75, "scales": 1.0, "moss": 1.0 }
     },
     "brood-imp": {
-      "planVersion": 2,
+      "planVersion": 3,
       "race": "brood",
       "role": "imp",
       "heightCells": 0.96,
       "footprint": [0.38, 0.38],
-      "axes": { "headScale": 1.62, "legShorten": 0.26, "eyeScale": 1.95, "hornSpread": 0.081, "hunch": 0.1 },
-      "materials": ["moss", "coarse-cloth", "bone", "rust"],
+      "axes": { "headScale": 1.8, "legShorten": 0.26, "eyeScale": 2.2, "hornSpread": 0.16, "hunch": 0.1 },
+      "materials": ["moss", "coarse-cloth", "bone", "rust", "scales"],
       "trim": "moss",
       "boxes": [
         { "id": "legs", "part": "legs", "size": [0.26, 0.346, 0.2], "at": [0, 0.173, 0], "material": "moss" },
         { "id": "torso", "part": "torso", "size": [0.3, 0.308, 0.24], "at": [0, 0.5, 0], "material": "coarse-cloth" },
         { "id": "arm", "part": "arm", "size": [0.08, 0.246, 0.096], "at": [0.165, 0.531, 0], "rot": [0, 0, -0.12], "material": "coarse-cloth", "mirror": "x" },
         { "id": "head", "part": "head", "size": [0.198, 0.272, 0.173], "at": [0, 0.79, 0.015], "rot": [-0.05, 0, 0], "material": "bone" },
-        { "id": "eye", "part": "eye", "size": [0.055, 0.055, 0.02], "at": [0.075, 0.858, 0.116], "material": "moss", "mirror": "x" },
-        { "id": "horn", "part": "horn", "size": [0.062, 0.118, 0.062], "at": [0.09, 0.985, 0], "material": "rust", "mirror": "x" }
+        { "id": "eye", "part": "eye", "size": [0.07, 0.07, 0.025], "at": [0.095, 0.858, 0.116], "material": "moss", "mirror": "x" },
+        { "id": "horn", "part": "horn", "size": [0.075, 0.15, 0.075], "at": [0.09, 0.985, 0], "material": "rust", "mirror": "x" }
       ],
-      "texelDensity": { "moss": 1.0, "coarse-cloth": 1.0, "bone": 1.25, "rust": 0.75 }
+      "texelDensity": { "moss": 1.0, "coarse-cloth": 1.0, "bone": 1.25, "rust": 0.75, "scales": 1.0 }
     },
     "brood-beetle": {
-      "planVersion": 2,
+      "planVersion": 3,
       "race": "brood",
       "role": "beetle",
       "heightCells": 1.1,
       "footprint": [0.58, 0.46],
-      "axes": { "headScale": 1.4, "legShorten": 0.24, "eyeScale": 2.1, "hornSpread": 0.0, "hunch": 0.12 },
-      "materials": ["moss", "bone", "coarse-cloth"],
+      "axes": { "headScale": 1.55, "legShorten": 0.24, "eyeScale": 2.2, "hornSpread": 0.0, "hunch": 0.12 },
+      "materials": ["moss", "coarse-cloth", "bone", "rust", "scales"],
       "trim": "moss",
       "boxes": [
         { "id": "leg-front", "part": "legs", "size": [0.16, 0.242, 0.16], "at": [0.2, 0.121, -0.1], "material": "moss", "mirror": "x" },
         { "id": "leg-rear", "part": "legs", "size": [0.18, 0.266, 0.18], "at": [0.22, 0.133, 0.12], "material": "moss", "mirror": "x" },
-        { "id": "shell", "part": "torso", "size": [0.48, 0.292, 0.4], "at": [0, 0.402, 0.02], "material": "coarse-cloth" },
+        { "id": "shell", "part": "torso", "size": [0.6, 0.32, 0.5], "at": [0, 0.402, 0.02], "material": "coarse-cloth" },
         { "id": "arm", "part": "arm", "size": [0.08, 0.234, 0.16], "at": [0.229, 0.431, 0.096], "rot": [0, 0, -0.12], "material": "coarse-cloth", "mirror": "x" },
         { "id": "head", "part": "head", "size": [0.32, 0.3, 0.26], "at": [0, 0.698, 0.16], "rot": [-0.07, 0, 0], "material": "bone" },
-        { "id": "eye", "part": "eye", "size": [0.06, 0.06, 0.02], "at": [0.085, 0.736, 0.31], "material": "moss", "mirror": "x" }
+        { "id": "eye", "part": "eye", "size": [0.085, 0.085, 0.025], "at": [0.13, 0.736, 0.31], "material": "moss", "mirror": "x" }
       ],
-      "texelDensity": { "moss": 1.0, "bone": 1.25, "coarse-cloth": 1.0 }
+      "texelDensity": { "moss": 1.0, "bone": 1.25, "coarse-cloth": 1.0, "rust": 0.75, "scales": 1.0 }
     },
     "brood-spitter": {
-      "planVersion": 2,
+      "planVersion": 3,
       "race": "brood",
       "role": "spitter",
       "heightCells": 1.02,
       "footprint": [0.36, 0.36],
-      "axes": { "headScale": 1.5, "legShorten": 0.14, "eyeScale": 1.7, "hornSpread": 0.066, "hunch": 0.3 },
-      "materials": ["moss", "coarse-cloth", "bone", "rust"],
+      "axes": { "headScale": 1.8, "legShorten": 0.14, "eyeScale": 2.0, "hornSpread": 0.12, "hunch": 0.3 },
+      "materials": ["moss", "coarse-cloth", "bone", "rust", "scales"],
       "trim": "moss",
       "boxes": [
         { "id": "legs", "part": "legs", "size": [0.2, 0.302, 0.18], "at": [0, 0.151, 0], "material": "moss" },
         { "id": "torso", "part": "torso", "size": [0.22, 0.312, 0.2], "at": [0, 0.458, 0], "material": "coarse-cloth" },
         { "id": "arm", "part": "arm", "size": [0.07, 0.25, 0.08], "at": [0.145, 0.489, 0], "rot": [0, 0, -0.12], "material": "coarse-cloth", "mirror": "x" },
         { "id": "head", "part": "head", "size": [0.187, 0.342, 0.16], "at": [0, 0.785, 0.04], "rot": [-0.12, 0, 0], "material": "bone" },
-        { "id": "eye", "part": "eye", "size": [0.05, 0.05, 0.02], "at": [0.08, 0.825, 0.135], "material": "moss", "mirror": "x" },
+        { "id": "eye", "part": "eye", "size": [0.075, 0.075, 0.025], "at": [0.105, 0.825, 0.135], "material": "moss", "mirror": "x" },
+        { "id": "hood", "part": "hood", "size": [0.34, 0.16, 0.22], "at": [0, 0.93, -0.05], "material": "moss" },
         { "id": "horn", "part": "horn", "size": [0.062, 0.092, 0.062], "at": [0.085, 0.952, 0.02], "material": "rust", "mirror": "x" }
       ],
-      "texelDensity": { "moss": 1.0, "coarse-cloth": 1.0, "bone": 1.25, "rust": 0.75 }
+      "texelDensity": { "moss": 1.0, "coarse-cloth": 1.0, "bone": 1.25, "rust": 0.75, "scales": 1.0 }
     },
     "forgeborn-imp": {
-      "planVersion": 2,
+      "planVersion": 3,
       "race": "forgeborn",
       "role": "imp",
       "heightCells": 1.08,
       "footprint": [0.52, 0.52],
-      "axes": { "headScale": 1.2, "legShorten": 0.32, "eyeScale": 1.3, "hornSpread": 0.115, "hunch": 0.06 },
-      "materials": ["rust", "coarse-cloth", "bone"],
+      "axes": { "headScale": 1.5, "legShorten": 0.32, "eyeScale": 1.7, "hornSpread": 0.16, "hunch": 0.06 },
+      "materials": ["rust", "scales", "bone", "moss", "coarse-cloth"],
       "trim": "rust",
       "boxes": [
         { "id": "legs", "part": "legs", "size": [0.36, 0.354, 0.26], "at": [0, 0.177, 0], "material": "rust" },
-        { "id": "torso", "part": "torso", "size": [0.44, 0.288, 0.32], "at": [0, 0.498, 0], "material": "coarse-cloth" },
-        { "id": "arm", "part": "arm", "size": [0.08, 0.23, 0.128], "at": [0.221, 0.527, 0], "rot": [0, 0, -0.12], "material": "coarse-cloth", "mirror": "x" },
+        { "id": "torso", "part": "torso", "size": [0.44, 0.288, 0.32], "at": [0, 0.498, 0], "material": "scales" },
+        { "id": "arm", "part": "arm", "size": [0.08, 0.23, 0.128], "at": [0.221, 0.527, 0], "rot": [0, 0, -0.12], "material": "scales", "mirror": "x" },
         { "id": "head", "part": "head", "size": [0.36, 0.266, 0.28], "at": [0, 0.775, 0.015], "rot": [-0.04, 0, 0], "material": "bone" },
-        { "id": "eye", "part": "eye", "size": [0.065, 0.065, 0.02], "at": [0.09, 0.842, 0.17], "material": "rust", "mirror": "x" },
+        { "id": "eye", "part": "eye", "size": [0.085, 0.085, 0.025], "at": [0.15, 0.842, 0.17], "material": "moss", "mirror": "x" },
         { "id": "horn", "part": "horn", "size": [0.078, 0.156, 0.078], "at": [0.12, 0.981, 0], "material": "rust", "mirror": "x" }
       ],
-      "texelDensity": { "rust": 0.75, "coarse-cloth": 1.0, "bone": 1.25 }
+      "texelDensity": { "rust": 0.75, "coarse-cloth": 1.0, "bone": 1.25, "scales": 1.0, "moss": 1.0 }
     },
     "forgeborn-beetle": {
-      "planVersion": 2,
+      "planVersion": 3,
       "race": "forgeborn",
       "role": "beetle",
       "heightCells": 1.24,
       "footprint": [0.72, 0.58],
-      "axes": { "headScale": 1.1, "legShorten": 0.3, "eyeScale": 1.3, "hornSpread": 0.0, "hunch": 0.08 },
-      "materials": ["rust", "scales", "bone"],
+      "axes": { "headScale": 1.35, "legShorten": 0.3, "eyeScale": 1.8, "hornSpread": 0.0, "hunch": 0.08 },
+      "materials": ["rust", "scales", "bone", "moss"],
       "trim": "rust",
       "boxes": [
         { "id": "leg-front", "part": "legs", "size": [0.16, 0.234, 0.16], "at": [0.26, 0.117, -0.14], "material": "rust", "mirror": "x" },
         { "id": "leg-rear", "part": "legs", "size": [0.18, 0.258, 0.18], "at": [0.28, 0.129, 0.16], "material": "rust", "mirror": "x" },
-        { "id": "shell", "part": "torso", "size": [0.64, 0.26, 0.52], "at": [0, 0.378, 0.02], "material": "scales" },
+        { "id": "shell", "part": "torso", "size": [0.72, 0.3, 0.6], "at": [0, 0.378, 0.02], "material": "scales" },
         { "id": "arm", "part": "arm", "size": [0.08, 0.208, 0.208], "at": [0.3, 0.404, 0.102], "rot": [0, 0, -0.12], "material": "scales", "mirror": "x" },
         { "id": "head", "part": "head", "size": [0.36, 0.332, 0.26], "at": [0, 0.674, 0.17], "rot": [-0.04, 0, 0], "material": "bone" },
-        { "id": "eye", "part": "eye", "size": [0.07, 0.07, 0.02], "at": [0.095, 0.716, 0.32], "material": "rust", "mirror": "x" }
+        { "id": "eye", "part": "eye", "size": [0.09, 0.09, 0.025], "at": [0.14, 0.716, 0.32], "material": "moss", "mirror": "x" }
       ],
-      "texelDensity": { "rust": 0.75, "scales": 1.0, "bone": 1.25 }
+      "texelDensity": { "rust": 0.75, "scales": 1.0, "bone": 1.25, "moss": 1.0 }
     },
     "forgeborn-spitter": {
-      "planVersion": 2,
+      "planVersion": 3,
       "race": "forgeborn",
       "role": "spitter",
       "heightCells": 1.18,
       "footprint": [0.46, 0.46],
-      "axes": { "headScale": 1.3, "legShorten": 0.2, "eyeScale": 1.2, "hornSpread": 0.091, "hunch": 0.22 },
-      "materials": ["rust", "scales", "bone"],
+      "axes": { "headScale": 1.65, "legShorten": 0.2, "eyeScale": 1.8, "hornSpread": 0.12, "hunch": 0.22 },
+      "materials": ["rust", "scales", "bone", "moss"],
       "trim": "rust",
       "boxes": [
         { "id": "legs", "part": "legs", "size": [0.26, 0.306, 0.22], "at": [0, 0.153, 0], "material": "rust" },
         { "id": "torso", "part": "torso", "size": [0.3, 0.294, 0.24], "at": [0, 0.453, 0], "material": "scales" },
         { "id": "arm", "part": "arm", "size": [0.07, 0.236, 0.096], "at": [0.185, 0.482, 0], "rot": [0, 0, -0.12], "material": "scales", "mirror": "x" },
         { "id": "head", "part": "head", "size": [0.277, 0.368, 0.215], "at": [0, 0.784, 0.04], "rot": [-0.09, 0, 0], "material": "bone" },
-        { "id": "eye", "part": "eye", "size": [0.05, 0.05, 0.02], "at": [0.09, 0.827, 0.162], "material": "rust", "mirror": "x" },
+        { "id": "eye", "part": "eye", "size": [0.08, 0.08, 0.025], "at": [0.13, 0.827, 0.162], "material": "moss", "mirror": "x" },
+        { "id": "hood", "part": "hood", "size": [0.34, 0.16, 0.22], "at": [0, 0.93, -0.05], "material": "scales" },
         { "id": "horn", "part": "horn", "size": [0.062, 0.092, 0.062], "at": [0.1, 0.964, 0.02], "material": "rust", "mirror": "x" }
       ],
-      "texelDensity": { "rust": 0.75, "scales": 1.0, "bone": 1.25 }
+      "texelDensity": { "rust": 0.75, "scales": 1.0, "bone": 1.25, "moss": 1.0 }
     },
     "wraithkin-imp": {
-      "planVersion": 2,
+      "planVersion": 3,
       "race": "wraithkin",
       "role": "imp",
       "heightCells": 1.04,
       "footprint": [0.4, 0.4],
-      "axes": { "headScale": 1.75, "legShorten": 0.12, "eyeScale": 1.75, "hornSpread": 0.09, "hunch": 0.06 },
-      "materials": ["bone", "coarse-cloth", "wax", "scales"],
+      "axes": { "headScale": 1.8, "legShorten": 0.12, "eyeScale": 2.1, "hornSpread": 0.14, "hunch": 0.06 },
+      "materials": ["scales", "coarse-cloth", "bone", "moss", "wax"],
       "trim": "wax",
       "boxes": [
-        { "id": "legs", "part": "legs", "size": [0.26, 0.316, 0.2], "at": [0, 0.158, 0], "material": "bone" },
+        { "id": "legs", "part": "legs", "size": [0.26, 0.316, 0.2], "at": [0, 0.158, 0], "material": "moss" },
         { "id": "torso", "part": "torso", "size": [0.3, 0.334, 0.24], "at": [0, 0.483, 0], "material": "coarse-cloth" },
         { "id": "arm", "part": "arm", "size": [0.08, 0.268, 0.096], "at": [0.165, 0.516, 0], "rot": [0, 0, -0.12], "material": "coarse-cloth", "mirror": "x" },
         { "id": "head", "part": "head", "size": [0.183, 0.246, 0.16], "at": [0, 0.773, 0.015], "rot": [-0.03, 0, 0], "material": "bone" },
-        { "id": "eye", "part": "eye", "size": [0.055, 0.055, 0.02], "at": [0.065, 0.835, 0.11], "material": "wax", "mirror": "x" },
-        { "id": "horn", "part": "horn", "size": [0.07, 0.182, 0.07], "at": [0.085, 0.977, 0], "material": "scales", "mirror": "x" }
+        { "id": "eye", "part": "eye", "size": [0.075, 0.075, 0.025], "at": [0.085, 0.835, 0.11], "material": "moss", "mirror": "x" },
+        { "id": "horn", "part": "horn", "size": [0.075, 0.182, 0.075], "at": [0.085, 0.977, 0], "material": "scales", "mirror": "x" }
       ],
-      "texelDensity": { "bone": 1.25, "coarse-cloth": 1.0, "wax": 1.5, "scales": 1.0 }
+      "texelDensity": { "bone": 1.25, "coarse-cloth": 1.0, "wax": 1.5, "scales": 1.0, "moss": 1.0 }
     },
     "wraithkin-beetle": {
-      "planVersion": 2,
+      "planVersion": 3,
       "race": "wraithkin",
       "role": "beetle",
       "heightCells": 1.2,
       "footprint": [0.62, 0.5],
-      "axes": { "headScale": 1.45, "legShorten": 0.12, "eyeScale": 1.9, "hornSpread": 0.0, "hunch": 0.1 },
-      "materials": ["bone", "scales", "wax"],
+      "axes": { "headScale": 1.6, "legShorten": 0.12, "eyeScale": 2.1, "hornSpread": 0.0, "hunch": 0.1 },
+      "materials": ["scales", "coarse-cloth", "bone", "moss", "wax"],
       "trim": "wax",
       "boxes": [
-        { "id": "leg-front", "part": "legs", "size": [0.16, 0.22, 0.16], "at": [0.22, 0.11, -0.11], "material": "bone", "mirror": "x" },
-        { "id": "leg-rear", "part": "legs", "size": [0.18, 0.242, 0.18], "at": [0.24, 0.121, 0.13], "material": "bone", "mirror": "x" },
-        { "id": "shell", "part": "torso", "size": [0.52, 0.306, 0.44], "at": [0, 0.385, 0.02], "material": "scales" },
-        { "id": "arm", "part": "arm", "size": [0.08, 0.244, 0.176], "at": [0.24, 0.416, 0.096], "rot": [0, 0, -0.12], "material": "scales", "mirror": "x" },
+        { "id": "leg-front", "part": "legs", "size": [0.16, 0.22, 0.16], "at": [0.22, 0.11, -0.11], "material": "scales", "mirror": "x" },
+        { "id": "leg-rear", "part": "legs", "size": [0.18, 0.242, 0.18], "at": [0.24, 0.121, 0.13], "material": "scales", "mirror": "x" },
+        { "id": "shell", "part": "torso", "size": [0.64, 0.32, 0.54], "at": [0, 0.385, 0.02], "material": "coarse-cloth" },
+        { "id": "arm", "part": "arm", "size": [0.08, 0.244, 0.176], "at": [0.24, 0.416, 0.096], "rot": [0, 0, -0.12], "material": "coarse-cloth", "mirror": "x" },
         { "id": "head", "part": "head", "size": [0.32, 0.302, 0.26], "at": [0, 0.689, 0.16], "rot": [-0.06, 0, 0], "material": "bone" },
-        { "id": "eye", "part": "eye", "size": [0.06, 0.06, 0.02], "at": [0.085, 0.727, 0.31], "material": "wax", "mirror": "x" }
+        { "id": "eye", "part": "eye", "size": [0.09, 0.09, 0.025], "at": [0.14, 0.727, 0.31], "material": "moss", "mirror": "x" }
       ],
-      "texelDensity": { "bone": 1.25, "scales": 1.0, "wax": 1.5 }
+      "texelDensity": { "bone": 1.25, "scales": 1.0, "wax": 1.5, "coarse-cloth": 1.0, "moss": 1.0 }
     },
     "wraithkin-spitter": {
-      "planVersion": 2,
+      "planVersion": 3,
       "race": "wraithkin",
       "role": "spitter",
       "heightCells": 1.16,
       "footprint": [0.42, 0.42],
-      "axes": { "headScale": 1.42, "legShorten": 0.06, "eyeScale": 1.55, "hornSpread": 0.076, "hunch": 0.32 },
-      "materials": ["bone", "coarse-cloth", "wax", "scales"],
+      "axes": { "headScale": 1.7, "legShorten": 0.06, "eyeScale": 1.9, "hornSpread": 0.12, "hunch": 0.32 },
+      "materials": ["scales", "coarse-cloth", "bone", "moss", "wax"],
       "trim": "wax",
       "boxes": [
-        { "id": "legs", "part": "legs", "size": [0.22, 0.276, 0.2], "at": [0, 0.138, 0], "material": "bone" },
+        { "id": "legs", "part": "legs", "size": [0.22, 0.276, 0.2], "at": [0, 0.138, 0], "material": "scales" },
         { "id": "torso", "part": "torso", "size": [0.26, 0.31, 0.22], "at": [0, 0.431, 0], "material": "coarse-cloth" },
         { "id": "arm", "part": "arm", "size": [0.07, 0.248, 0.088], "at": [0.165, 0.462, 0], "rot": [0, 0, -0.12], "material": "coarse-cloth", "mirror": "x" },
         { "id": "head", "part": "head", "size": [0.225, 0.366, 0.183], "at": [0, 0.769, 0.04], "rot": [-0.13, 0, 0], "material": "bone" },
-        { "id": "eye", "part": "eye", "size": [0.05, 0.05, 0.02], "at": [0.085, 0.812, 0.147], "material": "wax", "mirror": "x" },
+        { "id": "eye", "part": "eye", "size": [0.08, 0.08, 0.025], "at": [0.11, 0.812, 0.147], "material": "moss", "mirror": "x" },
+        { "id": "hood", "part": "hood", "size": [0.34, 0.16, 0.22], "at": [0, 0.93, -0.05], "material": "scales" },
         { "id": "horn", "part": "horn", "size": [0.062, 0.092, 0.062], "at": [0.095, 0.948, 0.02], "material": "scales", "mirror": "x" }
       ],
-      "texelDensity": { "bone": 1.25, "coarse-cloth": 1.0, "wax": 1.5, "scales": 1.0 }
-          },
-          "hero": {
-            "planVersion": 1,
-            "race": "hero",
-            "role": "hero",
-            "heightCells": 1.0,
-            "footprint": [0.82, 0.48],
-            "axes": { "headScale": 1.42, "legShorten": 0.12, "eyeScale": 1.4, "hornSpread": 0.0, "hunch": 0.06 },
-            "materials": ["granite", "coarse-cloth", "bone", "gold-leaf", "scales"],
-            "trim": "gold-leaf",
-            "boxes": [
-              { "id": "legs", "part": "legs", "size": [0.34, 0.34, 0.26], "at": [0, 0.17, 0], "material": "granite" },
-              { "id": "blade", "part": "blade", "size": [0.08, 0.62, 0.06], "at": [0.36, 0.55, 0.02], "rot": [0, 0, -0.12], "material": "scales" },
-              { "id": "shield", "part": "shield", "size": [0.10, 0.42, 0.34], "at": [-0.34, 0.52, 0.02], "rot": [0, 0, 0.08], "material": "gold-leaf" },
-              { "id": "torso", "part": "torso", "size": [0.44, 0.34, 0.30], "at": [0, 0.50, 0], "material": "coarse-cloth" },
-              { "id": "belt", "part": "torso", "size": [0.46, 0.08, 0.32], "at": [0, 0.43, 0], "material": "gold-leaf" },
-              { "id": "head", "part": "head", "size": [0.28, 0.28, 0.26], "at": [0, 0.82, 0.015], "rot": [-0.04, 0, 0], "material": "bone" },
-              { "id": "eye", "part": "eye", "size": [0.055, 0.055, 0.02], "at": [0.085, 0.86, 0.157], "material": "gold-leaf", "mirror": "x" },
-              { "id": "helm", "part": "helm", "size": [0.36, 0.14, 0.30], "at": [0, 1.04, 0.01], "material": "granite" },
-              { "id": "plume", "part": "plume", "size": [0.10, 0.22, 0.12], "at": [0, 1.14, -0.02], "material": "gold-leaf" }
-            ],
-            "texelDensity": { "granite": 0.75, "coarse-cloth": 1.0, "bone": 1.25, "gold-leaf": 1.5, "scales": 1.0 }
-          }
-        },
-        "aliases": {
-          "hero-ranged": "hero"
-        }
-      }
+      "texelDensity": { "bone": 1.25, "coarse-cloth": 1.0, "wax": 1.5, "scales": 1.0, "moss": 1.0 }
+    },
+    "hero": {
+      "planVersion": 2,
+      "race": "hero",
+      "role": "hero",
+      "heightCells": 1.0,
+      "footprint": [0.82, 0.48],
+      "axes": { "headScale": 1.7, "legShorten": 0.12, "eyeScale": 1.8, "hornSpread": 0.0, "hunch": 0.06 },
+      "materials": ["scales", "gold-leaf", "coarse-cloth", "bone", "moss", "granite"],
+      "trim": "gold-leaf",
+      "boxes": [
+        { "id": "legs", "part": "legs", "size": [0.34, 0.34, 0.26], "at": [0, 0.17, 0], "material": "scales" },
+        { "id": "blade", "part": "blade", "size": [0.08, 0.62, 0.06], "at": [0.36, 0.55, 0.02], "rot": [0, 0, -0.12], "material": "scales" },
+        { "id": "shield", "part": "shield", "size": [0.1, 0.42, 0.34], "at": [-0.34, 0.52, 0.02], "rot": [0, 0, 0.08], "material": "gold-leaf" },
+        { "id": "torso", "part": "torso", "size": [0.44, 0.34, 0.3], "at": [0, 0.5, 0], "material": "coarse-cloth" },
+        { "id": "belt", "part": "torso", "size": [0.46, 0.08, 0.32], "at": [0, 0.43, 0], "material": "coarse-cloth" },
+        { "id": "head", "part": "head", "size": [0.28, 0.28, 0.26], "at": [0, 0.82, 0.015], "rot": [-0.04, 0, 0], "material": "bone" },
+        { "id": "eye", "part": "eye", "size": [0.085, 0.085, 0.025], "at": [0.14, 0.86, 0.157], "material": "moss", "mirror": "x" },
+        { "id": "helm", "part": "helm", "size": [0.36, 0.14, 0.3], "at": [0, 1.04, 0.01], "material": "granite" },
+        { "id": "plume", "part": "plume", "size": [0.1, 0.22, 0.12], "at": [0, 1.14, -0.02], "material": "gold-leaf" }
+      ],
+      "texelDensity": { "granite": 0.75, "coarse-cloth": 1.0, "bone": 1.25, "gold-leaf": 1.5, "scales": 1.0, "moss": 1.0 }
+    },
+    "heart": {
+      "planVersion": 1,
+      "race": "dungeon",
+      "role": "heart",
+      "heightCells": 1.35,
+      "footprint": [1.05, 1.05],
+      "axes": { "headScale": 1.0, "legShorten": 0.0, "eyeScale": 1.0, "hornSpread": 0.0, "hunch": 0.0 },
+      "materials": ["granite", "scales", "gold-leaf", "rust", "moss", "coarse-cloth", "wax"],
+      "trim": "gold-leaf",
+      "boxes": [
+        { "id": "plinth-base", "part": "plinth", "size": [0.96, 0.16, 0.96], "at": [0, 0.08, 0], "material": "granite" },
+        { "id": "plinth-rune", "part": "plinth", "size": [0.36, 0.06, 0.02], "at": [0, 0.1, 0.49], "material": "gold-leaf" },
+        { "id": "plinth-step", "part": "plinth", "size": [0.78, 0.12, 0.78], "at": [0, 0.22, 0], "material": "granite" },
+        { "id": "plinth-lip", "part": "plinth", "size": [0.88, 0.08, 0.88], "at": [0, 0.32, 0], "material": "scales" },
+        { "id": "flesh-left", "part": "flesh", "size": [0.34, 0.48, 0.4], "at": [-0.19, 0.56, 0], "rot": [0, 0, -0.1], "material": "rust", "mirror": "x" },
+        { "id": "rib-outer", "part": "rib", "size": [0.07, 0.46, 0.08], "at": [0.33, 0.58, 0.2], "rot": [0.1, 0, -0.16], "material": "gold-leaf", "mirror": "x" },
+        { "id": "flesh-rear", "part": "flesh", "size": [0.44, 0.44, 0.3], "at": [0, 0.58, -0.16], "material": "moss" },
+        { "id": "rib-inner", "part": "rib", "size": [0.07, 0.52, 0.08], "at": [0.23, 0.62, 0.25], "rot": [0.08, 0, -0.2], "material": "gold-leaf", "mirror": "x" },
+        { "id": "vein", "part": "vein", "size": [0.05, 0.34, 0.04], "at": [0.12, 0.62, 0.3], "rot": [0.05, 0, -0.12], "material": "coarse-cloth", "mirror": "x" },
+        { "id": "core", "part": "core", "size": [0.26, 0.3, 0.18], "at": [0, 0.63, 0.32], "material": "gold-leaf" },
+        { "id": "core-inner", "part": "core", "size": [0.12, 0.16, 0.06], "at": [0, 0.65, 0.44], "material": "wax" },
+        { "id": "flesh-crown", "part": "flesh", "size": [0.38, 0.22, 0.34], "at": [0, 0.89, 0], "material": "rust" },
+        { "id": "crown-spine", "part": "flesh", "size": [0.12, 0.2, 0.16], "at": [0, 1.04, -0.05], "material": "moss" }
+      ],
+      "texelDensity": { "granite": 0.75, "scales": 1.0, "gold-leaf": 1.5, "rust": 0.75, "moss": 1.0, "coarse-cloth": 1.0, "wax": 1.5 }
+    }
+  },
+  "aliases": { "hero-ranged": "hero" }
+}
