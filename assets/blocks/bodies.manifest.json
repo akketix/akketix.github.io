@@ -5,7 +5,7 @@
       "planVersion": 5,
       "race": "stonekin",
       "role": "imp",
-      "heightCells": 1.0,
+      "heightCells": 1.3,
       "footprint": [
         0.44,
         0.44
@@ -565,7 +565,7 @@
       "planVersion": 5,
       "race": "stonekin",
       "role": "spitter",
-      "heightCells": 1.12,
+      "heightCells": 1.3,
       "footprint": [
         0.4,
         0.4
@@ -851,7 +851,7 @@
       "planVersion": 5,
       "race": "brood",
       "role": "imp",
-      "heightCells": 0.96,
+      "heightCells": 1.3,
       "footprint": [
         0.38,
         0.38
@@ -1132,7 +1132,7 @@
       "planVersion": 5,
       "race": "brood",
       "role": "beetle",
-      "heightCells": 1.1,
+      "heightCells": 1.25,
       "footprint": [
         0.58,
         0.46
@@ -1405,7 +1405,7 @@
       "planVersion": 5,
       "race": "brood",
       "role": "spitter",
-      "heightCells": 1.02,
+      "heightCells": 1.3,
       "footprint": [
         0.36,
         0.36
@@ -1687,7 +1687,7 @@
       "planVersion": 5,
       "race": "forgeborn",
       "role": "imp",
-      "heightCells": 1.08,
+      "heightCells": 1.3,
       "footprint": [
         0.52,
         0.52
@@ -2239,7 +2239,7 @@
       "planVersion": 5,
       "race": "forgeborn",
       "role": "spitter",
-      "heightCells": 1.18,
+      "heightCells": 1.3,
       "footprint": [
         0.46,
         0.46
@@ -2519,7 +2519,7 @@
       "planVersion": 5,
       "race": "wraithkin",
       "role": "imp",
-      "heightCells": 1.04,
+      "heightCells": 1.3,
       "footprint": [
         0.4,
         0.4
@@ -3073,7 +3073,7 @@
       "planVersion": 5,
       "race": "wraithkin",
       "role": "spitter",
-      "heightCells": 1.16,
+      "heightCells": 1.3,
       "footprint": [
         0.42,
         0.42
@@ -3355,7 +3355,7 @@
       "planVersion": 4,
       "race": "hero",
       "role": "hero",
-      "heightCells": 1.0,
+      "heightCells": 1.32,
       "footprint": [
         0.82,
         0.48
