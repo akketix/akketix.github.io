@@ -2,285 +2,4165 @@
   "schemaVersion": 1,
   "bodies": {
     "imp": {
-      "planVersion": 3,
+      "planVersion": 4,
       "race": "stonekin",
       "role": "imp",
       "heightCells": 1.0,
-      "footprint": [0.44, 0.44],
-      "axes": { "headScale": 1.7, "legShorten": 0.18, "eyeScale": 1.8, "hornSpread": 0.18, "hunch": 0.12 },
-      "materials": ["scales", "coarse-cloth", "bone", "moss", "rust", "granite", "gold-leaf"],
+      "footprint": [
+        0.44,
+        0.44
+      ],
+      "axes": {
+        "headScale": 1.7,
+        "legShorten": 0.18,
+        "eyeScale": 1.8,
+        "hornSpread": 0.18,
+        "hunch": 0.12
+      },
+      "materials": [
+        "scales",
+        "coarse-cloth",
+        "bone",
+        "moss",
+        "rust",
+        "granite",
+        "gold-leaf"
+      ],
       "trim": "gold-leaf",
       "boxes": [
-        { "id": "legs", "part": "legs", "size": [0.3, 0.306, 0.22], "at": [0, 0.153, 0], "material": "scales" },
-        { "id": "torso", "part": "torso", "size": [0.36, 0.3, 0.28], "at": [0, 0.456, 0], "material": "coarse-cloth" },
-        { "id": "arm", "part": "arm", "size": [0.08, 0.24, 0.112], "at": [0.195, 0.486, 0], "rot": [0, 0, -0.12], "material": "coarse-cloth", "mirror": "x" },
-        { "id": "head", "part": "head", "size": [0.268, 0.282, 0.225], "at": [0, 0.747, 0.015], "rot": [-0.06, 0, 0], "material": "bone" },
-        { "id": "eye", "part": "eye", "size": [0.09, 0.09, 0.025], "at": [0.145, 0.817, 0.143], "material": "moss", "mirror": "x" },
-        { "id": "horn", "part": "horn", "size": [0.075, 0.15, 0.075], "at": [0.1, 0.953, 0], "material": "rust", "mirror": "x" }
+        {
+          "id": "legs",
+          "part": "legs",
+          "size": [
+            0.126,
+            0.306,
+            0.1804
+          ],
+          "at": [
+            0.084,
+            0.153,
+            0.0
+          ],
+          "material": "scales",
+          "mirror": "x"
+        },
+        {
+          "id": "foots",
+          "part": "foot",
+          "size": [
+            0.1663,
+            0.0734,
+            0.249
+          ],
+          "at": [
+            0.084,
+            0.09178,
+            0.0397
+          ],
+          "material": "scales",
+          "mirror": "x"
+        },
+        {
+          "id": "hand",
+          "part": "hand",
+          "size": [
+            0.046,
+            0.0816,
+            0.1064
+          ],
+          "at": [
+            0.174,
+            0.3372,
+            0.004
+          ],
+          "material": "bone",
+          "rot": [
+            0.0,
+            0.0,
+            -0.06
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "torso",
+          "part": "torso",
+          "size": [
+            0.36,
+            0.3,
+            0.28
+          ],
+          "at": [
+            0,
+            0.456,
+            0
+          ],
+          "material": "coarse-cloth"
+        },
+        {
+          "id": "pick",
+          "part": "pick",
+          "size": [
+            0.038,
+            0.324,
+            0.038
+          ],
+          "at": [
+            0.19,
+            0.4706,
+            0.02
+          ],
+          "material": "rust",
+          "rot": [
+            0.0,
+            0.0,
+            -0.12
+          ]
+        },
+        {
+          "id": "belt",
+          "part": "torso",
+          "size": [
+            0.36,
+            0.06,
+            0.2856
+          ],
+          "at": [
+            0.0,
+            0.341,
+            0.0
+          ],
+          "material": "rust"
+        },
+        {
+          "id": "pouch",
+          "part": "pouch",
+          "size": [
+            0.108,
+            0.102,
+            0.05
+          ],
+          "at": [
+            -0.1008,
+            0.402,
+            0.165
+          ],
+          "material": "scales"
+        },
+        {
+          "id": "arm",
+          "part": "arm",
+          "size": [
+            0.08,
+            0.24,
+            0.112
+          ],
+          "at": [
+            0.174,
+            0.486,
+            0.0
+          ],
+          "material": "coarse-cloth",
+          "rot": [
+            0.0,
+            0.0,
+            -0.12
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "jaw",
+          "part": "jaw",
+          "size": [
+            0.1554,
+            0.0536,
+            0.1035
+          ],
+          "at": [
+            0.0,
+            0.4925,
+            0.2142
+          ],
+          "material": "rust"
+        },
+        {
+          "id": "shoulder",
+          "part": "shoulder",
+          "size": [
+            0.088,
+            0.0648,
+            0.121
+          ],
+          "at": [
+            0.174,
+            0.5816,
+            0.0
+          ],
+          "material": "gold-leaf",
+          "mirror": "x"
+        },
+        {
+          "id": "pick-head",
+          "part": "pick",
+          "size": [
+            0.1584,
+            0.05,
+            0.055
+          ],
+          "at": [
+            0.175,
+            0.6176,
+            0.02
+          ],
+          "material": "scales",
+          "rot": [
+            0.0,
+            0.0,
+            -0.12
+          ]
+        },
+        {
+          "id": "head",
+          "part": "head",
+          "size": [
+            0.268,
+            0.282,
+            0.225
+          ],
+          "at": [
+            0,
+            0.747,
+            0.015
+          ],
+          "rot": [
+            -0.06,
+            0,
+            0
+          ],
+          "material": "bone"
+        },
+        {
+          "id": "eye",
+          "part": "eye",
+          "size": [
+            0.09,
+            0.09,
+            0.025
+          ],
+          "at": [
+            0.145,
+            0.817,
+            0.143
+          ],
+          "material": "moss",
+          "mirror": "x"
+        },
+        {
+          "id": "horn",
+          "part": "horn",
+          "size": [
+            0.075,
+            0.15,
+            0.075
+          ],
+          "at": [
+            0.1,
+            0.953,
+            0
+          ],
+          "material": "rust",
+          "mirror": "x"
+        },
+        {
+          "id": "brow",
+          "part": "helm",
+          "size": [
+            0.2573,
+            0.0479,
+            0.099
+          ],
+          "at": [
+            0.0,
+            1.0047,
+            0.0263
+          ],
+          "material": "rust"
+        }
       ],
-      "texelDensity": { "granite": 0.75, "coarse-cloth": 1.0, "bone": 1.25, "gold-leaf": 1.5, "rust": 0.75, "scales": 1.0, "moss": 1.0 }
+      "texelDensity": {
+        "granite": 0.75,
+        "coarse-cloth": 1.0,
+        "bone": 1.25,
+        "gold-leaf": 1.5,
+        "rust": 0.75,
+        "scales": 1.0,
+        "moss": 1.0
+      }
     },
     "beetle": {
-      "planVersion": 3,
+      "planVersion": 4,
       "race": "stonekin",
       "role": "beetle",
       "heightCells": 1.18,
-      "footprint": [0.66, 0.52],
-      "axes": { "headScale": 1.45, "legShorten": 0.22, "eyeScale": 2.0, "hornSpread": 0.0, "hunch": 0.14 },
-      "materials": ["scales", "coarse-cloth", "bone", "moss", "granite", "gold-leaf"],
+      "footprint": [
+        0.66,
+        0.52
+      ],
+      "axes": {
+        "headScale": 1.45,
+        "legShorten": 0.22,
+        "eyeScale": 2.0,
+        "hornSpread": 0.0,
+        "hunch": 0.14
+      },
+      "materials": [
+        "scales",
+        "coarse-cloth",
+        "bone",
+        "moss",
+        "granite",
+        "gold-leaf"
+      ],
       "trim": "gold-leaf",
       "boxes": [
-        { "id": "leg-front", "part": "legs", "size": [0.16, 0.228, 0.16], "at": [0.22, 0.114, -0.12], "material": "scales", "mirror": "x" },
-        { "id": "leg-rear", "part": "legs", "size": [0.18, 0.25, 0.18], "at": [0.24, 0.125, 0.14], "material": "scales", "mirror": "x" },
-        { "id": "shell", "part": "torso", "size": [0.68, 0.32, 0.56], "at": [0, 0.38, 0.02], "material": "coarse-cloth" },
-        { "id": "arm", "part": "arm", "size": [0.08, 0.224, 0.184], "at": [0.26, 0.408, 0.096], "rot": [0, 0, -0.12], "material": "coarse-cloth", "mirror": "x" },
-        { "id": "head", "part": "head", "size": [0.34, 0.318, 0.26], "at": [0, 0.679, 0.16], "rot": [-0.08, 0, 0], "material": "bone" },
-        { "id": "eye", "part": "eye", "size": [0.09, 0.09, 0.025], "at": [0.14, 0.719, 0.31], "material": "moss", "mirror": "x" }
+        {
+          "id": "leg-front",
+          "part": "legs",
+          "size": [
+            0.16,
+            0.228,
+            0.16
+          ],
+          "at": [
+            0.22,
+            0.114,
+            -0.12
+          ],
+          "material": "scales",
+          "mirror": "x"
+        },
+        {
+          "id": "leg-rear",
+          "part": "legs",
+          "size": [
+            0.18,
+            0.25,
+            0.18
+          ],
+          "at": [
+            0.24,
+            0.125,
+            0.14
+          ],
+          "material": "scales",
+          "mirror": "x"
+        },
+        {
+          "id": "foot-rear",
+          "part": "foot",
+          "size": [
+            0.175,
+            0.06,
+            0.1558
+          ],
+          "at": [
+            0.24,
+            0.08499999999999999,
+            0.1796
+          ],
+          "material": "scales",
+          "mirror": "x"
+        },
+        {
+          "id": "foot-front",
+          "part": "foot",
+          "size": [
+            0.2112,
+            0.0547,
+            0.2208
+          ],
+          "at": [
+            0.22,
+            0.08235,
+            -0.0848
+          ],
+          "material": "scales",
+          "mirror": "x"
+        },
+        {
+          "id": "shell",
+          "part": "torso",
+          "size": [
+            0.68,
+            0.32,
+            0.56
+          ],
+          "at": [
+            0,
+            0.38,
+            0.02
+          ],
+          "material": "coarse-cloth"
+        },
+        {
+          "id": "belt",
+          "part": "torso",
+          "size": [
+            0.68,
+            0.064,
+            0.5712
+          ],
+          "at": [
+            0.0,
+            0.257,
+            0.02
+          ],
+          "material": "granite"
+        },
+        {
+          "id": "hand",
+          "part": "hand",
+          "size": [
+            0.07,
+            0.0762,
+            0.1748
+          ],
+          "at": [
+            0.26,
+            0.2699,
+            0.1
+          ],
+          "material": "bone",
+          "rot": [
+            0.0,
+            0.0,
+            -0.06
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "arm",
+          "part": "arm",
+          "size": [
+            0.08,
+            0.224,
+            0.184
+          ],
+          "at": [
+            0.26,
+            0.408,
+            0.096
+          ],
+          "material": "coarse-cloth",
+          "rot": [
+            0.0,
+            0.0,
+            -0.12
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "mandible",
+          "part": "mandible",
+          "size": [
+            0.0612,
+            0.0541,
+            0.0676
+          ],
+          "at": [
+            0.102,
+            0.4695,
+            0.3585
+          ],
+          "material": "granite",
+          "rot": [
+            0.1,
+            0.0,
+            0.0
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "shoulder",
+          "part": "shoulder",
+          "size": [
+            0.104,
+            0.0605,
+            0.1987
+          ],
+          "at": [
+            0.26,
+            0.4978,
+            0.096
+          ],
+          "material": "gold-leaf",
+          "mirror": "x"
+        },
+        {
+          "id": "ridge",
+          "part": "ridge",
+          "size": [
+            0.136,
+            0.16,
+            0.4032
+          ],
+          "at": [
+            0.0,
+            0.595,
+            -0.0024
+          ],
+          "material": "granite"
+        },
+        {
+          "id": "head",
+          "part": "head",
+          "size": [
+            0.34,
+            0.318,
+            0.26
+          ],
+          "at": [
+            0,
+            0.679,
+            0.16
+          ],
+          "rot": [
+            -0.08,
+            0,
+            0
+          ],
+          "material": "bone"
+        },
+        {
+          "id": "eye",
+          "part": "eye",
+          "size": [
+            0.09,
+            0.09,
+            0.025
+          ],
+          "at": [
+            0.14,
+            0.719,
+            0.31
+          ],
+          "material": "moss",
+          "mirror": "x"
+        },
+        {
+          "id": "head-shell",
+          "part": "shell",
+          "size": [
+            0.2924,
+            0.089,
+            0.1924
+          ],
+          "at": [
+            0.0,
+            0.9223,
+            0.0872
+          ],
+          "material": "bone"
+        },
+        {
+          "id": "brow",
+          "part": "shell",
+          "size": [
+            0.3468,
+            0.0636,
+            0.1248
+          ],
+          "at": [
+            0.0,
+            0.9296,
+            0.0872
+          ],
+          "material": "granite"
+        }
       ],
-      "texelDensity": { "granite": 0.75, "bone": 1.25, "gold-leaf": 1.5, "scales": 1.0, "coarse-cloth": 1.0, "moss": 1.0 }
+      "texelDensity": {
+        "granite": 0.75,
+        "bone": 1.25,
+        "gold-leaf": 1.5,
+        "scales": 1.0,
+        "coarse-cloth": 1.0,
+        "moss": 1.0
+      }
     },
     "spitter": {
-      "planVersion": 3,
+      "planVersion": 4,
       "race": "stonekin",
       "role": "spitter",
       "heightCells": 1.12,
-      "footprint": [0.4, 0.4],
-      "axes": { "headScale": 1.8, "legShorten": 0.1, "eyeScale": 1.9, "hornSpread": 0.12, "hunch": 0.28 },
-      "materials": ["scales", "coarse-cloth", "bone", "moss", "rust", "granite", "gold-leaf"],
+      "footprint": [
+        0.4,
+        0.4
+      ],
+      "axes": {
+        "headScale": 1.8,
+        "legShorten": 0.1,
+        "eyeScale": 1.9,
+        "hornSpread": 0.12,
+        "hunch": 0.28
+      },
+      "materials": [
+        "scales",
+        "coarse-cloth",
+        "bone",
+        "moss",
+        "rust",
+        "granite",
+        "gold-leaf"
+      ],
       "trim": "gold-leaf",
       "boxes": [
-        { "id": "legs", "part": "legs", "size": [0.22, 0.286, 0.2], "at": [0, 0.143, 0], "material": "scales" },
-        { "id": "torso", "part": "torso", "size": [0.24, 0.308, 0.22], "at": [0, 0.44, 0], "material": "coarse-cloth" },
-        { "id": "arm", "part": "arm", "size": [0.07, 0.246, 0.088], "at": [0.155, 0.471, 0], "rot": [0, 0, -0.12], "material": "coarse-cloth", "mirror": "x" },
-        { "id": "head", "part": "head", "size": [0.214, 0.362, 0.186], "at": [0, 0.775, 0.04], "rot": [-0.1, 0, 0], "material": "bone" },
-        { "id": "eye", "part": "eye", "size": [0.075, 0.075, 0.025], "at": [0.115, 0.818, 0.148], "material": "moss", "mirror": "x" },
-        { "id": "hood", "part": "hood", "size": [0.34, 0.16, 0.22], "at": [0, 0.93, -0.05], "material": "scales" },
-        { "id": "horn", "part": "horn", "size": [0.062, 0.092, 0.062], "at": [0.09, 0.952, 0.02], "material": "rust", "mirror": "x" }
+        {
+          "id": "legs",
+          "part": "legs",
+          "size": [
+            0.1012,
+            0.286,
+            0.168
+          ],
+          "at": [
+            0.0638,
+            0.143,
+            0.0
+          ],
+          "material": "scales",
+          "mirror": "x"
+        },
+        {
+          "id": "foots",
+          "part": "foot",
+          "size": [
+            0.1336,
+            0.0686,
+            0.2318
+          ],
+          "at": [
+            0.0638,
+            0.0629,
+            0.037
+          ],
+          "material": "scales",
+          "mirror": "x"
+        },
+        {
+          "id": "hand",
+          "part": "hand",
+          "size": [
+            0.045,
+            0.0836,
+            0.0836
+          ],
+          "at": [
+            0.155,
+            0.3182,
+            0.004
+          ],
+          "material": "bone",
+          "rot": [
+            0.0,
+            0.0,
+            -0.06
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "torso",
+          "part": "torso",
+          "size": [
+            0.24,
+            0.308,
+            0.22
+          ],
+          "at": [
+            0,
+            0.44,
+            0
+          ],
+          "material": "coarse-cloth"
+        },
+        {
+          "id": "belt",
+          "part": "torso",
+          "size": [
+            0.24,
+            0.0616,
+            0.2244
+          ],
+          "at": [
+            0.0,
+            0.3218,
+            0.0
+          ],
+          "material": "rust"
+        },
+        {
+          "id": "stinger",
+          "part": "stinger",
+          "size": [
+            0.042,
+            0.3075,
+            0.042
+          ],
+          "at": [
+            0.165,
+            0.4468,
+            0.025
+          ],
+          "material": "rust",
+          "rot": [
+            0.0,
+            0.0,
+            -0.16
+          ]
+        },
+        {
+          "id": "sac",
+          "part": "sac",
+          "size": [
+            0.1728,
+            0.1602,
+            0.0748
+          ],
+          "at": [
+            0.0,
+            0.4215,
+            0.122
+          ],
+          "material": "scales"
+        },
+        {
+          "id": "arm",
+          "part": "arm",
+          "size": [
+            0.07,
+            0.246,
+            0.088
+          ],
+          "at": [
+            0.155,
+            0.471,
+            0.0
+          ],
+          "material": "coarse-cloth",
+          "rot": [
+            0.0,
+            0.0,
+            -0.12
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "mandible",
+          "part": "mandible",
+          "size": [
+            0.0428,
+            0.0724,
+            0.0558
+          ],
+          "at": [
+            0.0578,
+            0.4774,
+            0.2194
+          ],
+          "material": "rust",
+          "rot": [
+            0.12,
+            0.0,
+            0.0
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "shoulder",
+          "part": "shoulder",
+          "size": [
+            0.086,
+            0.0664,
+            0.095
+          ],
+          "at": [
+            0.155,
+            0.5688,
+            0.0
+          ],
+          "material": "gold-leaf",
+          "mirror": "x"
+        },
+        {
+          "id": "stinger-tip",
+          "part": "stinger",
+          "size": [
+            0.075,
+            0.08,
+            0.075
+          ],
+          "at": [
+            0.145,
+            0.5906,
+            0.025
+          ],
+          "material": "gold-leaf",
+          "rot": [
+            0.0,
+            0.0,
+            -0.16
+          ]
+        },
+        {
+          "id": "head",
+          "part": "head",
+          "size": [
+            0.214,
+            0.362,
+            0.186
+          ],
+          "at": [
+            0,
+            0.775,
+            0.04
+          ],
+          "rot": [
+            -0.1,
+            0,
+            0
+          ],
+          "material": "bone"
+        },
+        {
+          "id": "eye",
+          "part": "eye",
+          "size": [
+            0.075,
+            0.075,
+            0.025
+          ],
+          "at": [
+            0.115,
+            0.818,
+            0.148
+          ],
+          "material": "moss",
+          "mirror": "x"
+        },
+        {
+          "id": "hood-tail",
+          "part": "hood",
+          "size": [
+            0.2312,
+            0.144,
+            0.1056
+          ],
+          "at": [
+            0.0,
+            0.885,
+            -0.1512
+          ],
+          "material": "scales"
+        },
+        {
+          "id": "hood",
+          "part": "hood",
+          "size": [
+            0.34,
+            0.16,
+            0.22
+          ],
+          "at": [
+            0,
+            0.93,
+            -0.05
+          ],
+          "material": "scales"
+        },
+        {
+          "id": "horn",
+          "part": "horn",
+          "size": [
+            0.062,
+            0.092,
+            0.062
+          ],
+          "at": [
+            0.09,
+            0.952,
+            0.02
+          ],
+          "material": "rust",
+          "mirror": "x"
+        }
       ],
-      "texelDensity": { "granite": 0.75, "coarse-cloth": 1.0, "bone": 1.25, "gold-leaf": 1.5, "rust": 0.75, "scales": 1.0, "moss": 1.0 }
+      "texelDensity": {
+        "granite": 0.75,
+        "coarse-cloth": 1.0,
+        "bone": 1.25,
+        "gold-leaf": 1.5,
+        "rust": 0.75,
+        "scales": 1.0,
+        "moss": 1.0
+      }
     },
     "brood-imp": {
-      "planVersion": 3,
+      "planVersion": 4,
       "race": "brood",
       "role": "imp",
       "heightCells": 0.96,
-      "footprint": [0.38, 0.38],
-      "axes": { "headScale": 1.8, "legShorten": 0.26, "eyeScale": 2.2, "hornSpread": 0.16, "hunch": 0.1 },
-      "materials": ["moss", "coarse-cloth", "bone", "rust", "scales"],
+      "footprint": [
+        0.38,
+        0.38
+      ],
+      "axes": {
+        "headScale": 1.8,
+        "legShorten": 0.26,
+        "eyeScale": 2.2,
+        "hornSpread": 0.16,
+        "hunch": 0.1
+      },
+      "materials": [
+        "moss",
+        "coarse-cloth",
+        "bone",
+        "rust",
+        "scales"
+      ],
       "trim": "moss",
       "boxes": [
-        { "id": "legs", "part": "legs", "size": [0.26, 0.346, 0.2], "at": [0, 0.173, 0], "material": "moss" },
-        { "id": "torso", "part": "torso", "size": [0.3, 0.308, 0.24], "at": [0, 0.5, 0], "material": "coarse-cloth" },
-        { "id": "arm", "part": "arm", "size": [0.08, 0.246, 0.096], "at": [0.165, 0.531, 0], "rot": [0, 0, -0.12], "material": "coarse-cloth", "mirror": "x" },
-        { "id": "head", "part": "head", "size": [0.198, 0.272, 0.173], "at": [0, 0.79, 0.015], "rot": [-0.05, 0, 0], "material": "bone" },
-        { "id": "eye", "part": "eye", "size": [0.07, 0.07, 0.025], "at": [0.095, 0.858, 0.116], "material": "moss", "mirror": "x" },
-        { "id": "horn", "part": "horn", "size": [0.075, 0.15, 0.075], "at": [0.09, 0.985, 0], "material": "rust", "mirror": "x" }
+        {
+          "id": "legs",
+          "part": "legs",
+          "size": [
+            0.1092,
+            0.346,
+            0.164
+          ],
+          "at": [
+            0.0728,
+            0.173,
+            0.0
+          ],
+          "material": "moss",
+          "mirror": "x"
+        },
+        {
+          "id": "foots",
+          "part": "foot",
+          "size": [
+            0.1441,
+            0.083,
+            0.2263
+          ],
+          "at": [
+            0.0728,
+            0.13146,
+            0.0361
+          ],
+          "material": "scales",
+          "mirror": "x"
+        },
+        {
+          "id": "hand",
+          "part": "hand",
+          "size": [
+            0.046,
+            0.0836,
+            0.0912
+          ],
+          "at": [
+            0.144,
+            0.3782,
+            0.004
+          ],
+          "material": "bone",
+          "rot": [
+            0.0,
+            0.0,
+            -0.06
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "torso",
+          "part": "torso",
+          "size": [
+            0.3,
+            0.308,
+            0.24
+          ],
+          "at": [
+            0,
+            0.5,
+            0
+          ],
+          "material": "coarse-cloth"
+        },
+        {
+          "id": "pick",
+          "part": "pick",
+          "size": [
+            0.038,
+            0.3321,
+            0.038
+          ],
+          "at": [
+            0.16,
+            0.515,
+            0.02
+          ],
+          "material": "rust",
+          "rot": [
+            0.0,
+            0.0,
+            -0.12
+          ]
+        },
+        {
+          "id": "belt",
+          "part": "torso",
+          "size": [
+            0.3,
+            0.0616,
+            0.2448
+          ],
+          "at": [
+            0.0,
+            0.3818,
+            0.0
+          ],
+          "material": "rust"
+        },
+        {
+          "id": "pouch",
+          "part": "pouch",
+          "size": [
+            0.09,
+            0.1047,
+            0.05
+          ],
+          "at": [
+            -0.084,
+            0.4446,
+            0.145
+          ],
+          "material": "scales"
+        },
+        {
+          "id": "arm",
+          "part": "arm",
+          "size": [
+            0.08,
+            0.246,
+            0.096
+          ],
+          "at": [
+            0.144,
+            0.531,
+            0.0
+          ],
+          "material": "coarse-cloth",
+          "rot": [
+            0.0,
+            0.0,
+            -0.12
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "jaw",
+          "part": "jaw",
+          "size": [
+            0.1148,
+            0.0517,
+            0.0796
+          ],
+          "at": [
+            0.0,
+            0.5314,
+            0.1787
+          ],
+          "material": "rust"
+        },
+        {
+          "id": "shoulder",
+          "part": "shoulder",
+          "size": [
+            0.088,
+            0.0664,
+            0.1037
+          ],
+          "at": [
+            0.144,
+            0.6288,
+            0.0
+          ],
+          "material": "moss",
+          "mirror": "x"
+        },
+        {
+          "id": "pick-head",
+          "part": "pick",
+          "size": [
+            0.1368,
+            0.05,
+            0.055
+          ],
+          "at": [
+            0.145,
+            0.666,
+            0.02
+          ],
+          "material": "scales",
+          "rot": [
+            0.0,
+            0.0,
+            -0.12
+          ]
+        },
+        {
+          "id": "head",
+          "part": "head",
+          "size": [
+            0.198,
+            0.272,
+            0.173
+          ],
+          "at": [
+            0,
+            0.79,
+            0.015
+          ],
+          "rot": [
+            -0.05,
+            0,
+            0
+          ],
+          "material": "bone"
+        },
+        {
+          "id": "eye",
+          "part": "eye",
+          "size": [
+            0.07,
+            0.07,
+            0.025
+          ],
+          "at": [
+            0.095,
+            0.858,
+            0.116
+          ],
+          "material": "moss",
+          "mirror": "x"
+        },
+        {
+          "id": "horn",
+          "part": "horn",
+          "size": [
+            0.075,
+            0.15,
+            0.075
+          ],
+          "at": [
+            0.09,
+            0.985,
+            0
+          ],
+          "material": "rust",
+          "mirror": "x"
+        },
+        {
+          "id": "brow",
+          "part": "helm",
+          "size": [
+            0.1901,
+            0.0462,
+            0.0761
+          ],
+          "at": [
+            0.0,
+            1.0528,
+            0.0236
+          ],
+          "material": "rust"
+        }
       ],
-      "texelDensity": { "moss": 1.0, "coarse-cloth": 1.0, "bone": 1.25, "rust": 0.75, "scales": 1.0 }
+      "texelDensity": {
+        "moss": 1.0,
+        "coarse-cloth": 1.0,
+        "bone": 1.25,
+        "rust": 0.75,
+        "scales": 1.0
+      }
     },
     "brood-beetle": {
-      "planVersion": 3,
+      "planVersion": 4,
       "race": "brood",
       "role": "beetle",
       "heightCells": 1.1,
-      "footprint": [0.58, 0.46],
-      "axes": { "headScale": 1.55, "legShorten": 0.24, "eyeScale": 2.2, "hornSpread": 0.0, "hunch": 0.12 },
-      "materials": ["moss", "coarse-cloth", "bone", "rust", "scales"],
+      "footprint": [
+        0.58,
+        0.46
+      ],
+      "axes": {
+        "headScale": 1.55,
+        "legShorten": 0.24,
+        "eyeScale": 2.2,
+        "hornSpread": 0.0,
+        "hunch": 0.12
+      },
+      "materials": [
+        "moss",
+        "coarse-cloth",
+        "bone",
+        "rust",
+        "scales"
+      ],
       "trim": "moss",
       "boxes": [
-        { "id": "leg-front", "part": "legs", "size": [0.16, 0.242, 0.16], "at": [0.2, 0.121, -0.1], "material": "moss", "mirror": "x" },
-        { "id": "leg-rear", "part": "legs", "size": [0.18, 0.266, 0.18], "at": [0.22, 0.133, 0.12], "material": "moss", "mirror": "x" },
-        { "id": "shell", "part": "torso", "size": [0.6, 0.32, 0.5], "at": [0, 0.402, 0.02], "material": "coarse-cloth" },
-        { "id": "arm", "part": "arm", "size": [0.08, 0.234, 0.16], "at": [0.229, 0.431, 0.096], "rot": [0, 0, -0.12], "material": "coarse-cloth", "mirror": "x" },
-        { "id": "head", "part": "head", "size": [0.32, 0.3, 0.26], "at": [0, 0.698, 0.16], "rot": [-0.07, 0, 0], "material": "bone" },
-        { "id": "eye", "part": "eye", "size": [0.085, 0.085, 0.025], "at": [0.13, 0.736, 0.31], "material": "moss", "mirror": "x" }
+        {
+          "id": "leg-front",
+          "part": "legs",
+          "size": [
+            0.16,
+            0.242,
+            0.16
+          ],
+          "at": [
+            0.2,
+            0.121,
+            -0.1
+          ],
+          "material": "moss",
+          "mirror": "x"
+        },
+        {
+          "id": "leg-rear",
+          "part": "legs",
+          "size": [
+            0.18,
+            0.266,
+            0.18
+          ],
+          "at": [
+            0.22,
+            0.133,
+            0.12
+          ],
+          "material": "moss",
+          "mirror": "x"
+        },
+        {
+          "id": "foot-front",
+          "part": "foot",
+          "size": [
+            0.175,
+            0.0581,
+            0.2208
+          ],
+          "at": [
+            0.2,
+            0.09289,
+            -0.0648
+          ],
+          "material": "scales",
+          "mirror": "x"
+        },
+        {
+          "id": "foot-rear",
+          "part": "foot",
+          "size": [
+            0.135,
+            0.0638,
+            0.1358
+          ],
+          "at": [
+            0.22,
+            0.09574,
+            0.1596
+          ],
+          "material": "scales",
+          "mirror": "x"
+        },
+        {
+          "id": "shell",
+          "part": "torso",
+          "size": [
+            0.6,
+            0.32,
+            0.5
+          ],
+          "at": [
+            0,
+            0.402,
+            0.02
+          ],
+          "material": "coarse-cloth"
+        },
+        {
+          "id": "hand",
+          "part": "hand",
+          "size": [
+            0.061,
+            0.0796,
+            0.152
+          ],
+          "at": [
+            0.229,
+            0.2862,
+            0.1
+          ],
+          "material": "bone",
+          "rot": [
+            0.0,
+            0.0,
+            -0.06
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "belt",
+          "part": "torso",
+          "size": [
+            0.6,
+            0.064,
+            0.51
+          ],
+          "at": [
+            0.0,
+            0.279,
+            0.02
+          ],
+          "material": "rust"
+        },
+        {
+          "id": "arm",
+          "part": "arm",
+          "size": [
+            0.08,
+            0.234,
+            0.16
+          ],
+          "at": [
+            0.229,
+            0.431,
+            0.096
+          ],
+          "material": "coarse-cloth",
+          "rot": [
+            0.0,
+            0.0,
+            -0.12
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "mandible",
+          "part": "mandible",
+          "size": [
+            0.0576,
+            0.051,
+            0.0676
+          ],
+          "at": [
+            0.096,
+            0.485,
+            0.3715
+          ],
+          "material": "rust",
+          "rot": [
+            0.1,
+            0.0,
+            0.0
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "shoulder",
+          "part": "shoulder",
+          "size": [
+            0.104,
+            0.0632,
+            0.1728
+          ],
+          "at": [
+            0.229,
+            0.5244,
+            0.096
+          ],
+          "material": "moss",
+          "mirror": "x"
+        },
+        {
+          "id": "ridge",
+          "part": "ridge",
+          "size": [
+            0.12,
+            0.16,
+            0.36
+          ],
+          "at": [
+            0.0,
+            0.617,
+            0.0
+          ],
+          "material": "rust"
+        },
+        {
+          "id": "head",
+          "part": "head",
+          "size": [
+            0.32,
+            0.3,
+            0.26
+          ],
+          "at": [
+            0,
+            0.698,
+            0.16
+          ],
+          "rot": [
+            -0.07,
+            0,
+            0
+          ],
+          "material": "bone"
+        },
+        {
+          "id": "eye",
+          "part": "eye",
+          "size": [
+            0.085,
+            0.085,
+            0.025
+          ],
+          "at": [
+            0.13,
+            0.736,
+            0.31
+          ],
+          "material": "moss",
+          "mirror": "x"
+        },
+        {
+          "id": "head-shell",
+          "part": "shell",
+          "size": [
+            0.2752,
+            0.084,
+            0.1924
+          ],
+          "at": [
+            0.0,
+            0.9425,
+            0.0872
+          ],
+          "material": "bone"
+        },
+        {
+          "id": "brow",
+          "part": "shell",
+          "size": [
+            0.3264,
+            0.06,
+            0.1248
+          ],
+          "at": [
+            0.0,
+            0.9505,
+            0.0872
+          ],
+          "material": "rust"
+        }
       ],
-      "texelDensity": { "moss": 1.0, "bone": 1.25, "coarse-cloth": 1.0, "rust": 0.75, "scales": 1.0 }
+      "texelDensity": {
+        "moss": 1.0,
+        "bone": 1.25,
+        "coarse-cloth": 1.0,
+        "rust": 0.75,
+        "scales": 1.0
+      }
     },
     "brood-spitter": {
-      "planVersion": 3,
+      "planVersion": 4,
       "race": "brood",
       "role": "spitter",
       "heightCells": 1.02,
-      "footprint": [0.36, 0.36],
-      "axes": { "headScale": 1.8, "legShorten": 0.14, "eyeScale": 2.0, "hornSpread": 0.12, "hunch": 0.3 },
-      "materials": ["moss", "coarse-cloth", "bone", "rust", "scales"],
+      "footprint": [
+        0.36,
+        0.36
+      ],
+      "axes": {
+        "headScale": 1.8,
+        "legShorten": 0.14,
+        "eyeScale": 2.0,
+        "hornSpread": 0.12,
+        "hunch": 0.3
+      },
+      "materials": [
+        "moss",
+        "coarse-cloth",
+        "bone",
+        "rust",
+        "scales"
+      ],
       "trim": "moss",
       "boxes": [
-        { "id": "legs", "part": "legs", "size": [0.2, 0.302, 0.18], "at": [0, 0.151, 0], "material": "moss" },
-        { "id": "torso", "part": "torso", "size": [0.22, 0.312, 0.2], "at": [0, 0.458, 0], "material": "coarse-cloth" },
-        { "id": "arm", "part": "arm", "size": [0.07, 0.25, 0.08], "at": [0.145, 0.489, 0], "rot": [0, 0, -0.12], "material": "coarse-cloth", "mirror": "x" },
-        { "id": "head", "part": "head", "size": [0.187, 0.342, 0.16], "at": [0, 0.785, 0.04], "rot": [-0.12, 0, 0], "material": "bone" },
-        { "id": "eye", "part": "eye", "size": [0.075, 0.075, 0.025], "at": [0.105, 0.825, 0.135], "material": "moss", "mirror": "x" },
-        { "id": "hood", "part": "hood", "size": [0.34, 0.16, 0.22], "at": [0, 0.93, -0.05], "material": "moss" },
-        { "id": "horn", "part": "horn", "size": [0.062, 0.092, 0.062], "at": [0.085, 0.952, 0.02], "material": "rust", "mirror": "x" }
+        {
+          "id": "legs",
+          "part": "legs",
+          "size": [
+            0.092,
+            0.302,
+            0.1512
+          ],
+          "at": [
+            0.058,
+            0.151,
+            0.0
+          ],
+          "material": "moss",
+          "mirror": "x"
+        },
+        {
+          "id": "foots",
+          "part": "foot",
+          "size": [
+            0.1214,
+            0.0725,
+            0.2087
+          ],
+          "at": [
+            0.058,
+            0.07853,
+            0.0333
+          ],
+          "material": "scales",
+          "mirror": "x"
+        },
+        {
+          "id": "hand",
+          "part": "hand",
+          "size": [
+            0.041,
+            0.085,
+            0.076
+          ],
+          "at": [
+            0.139,
+            0.3335,
+            0.004
+          ],
+          "material": "bone",
+          "rot": [
+            0.0,
+            0.0,
+            -0.06
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "torso",
+          "part": "torso",
+          "size": [
+            0.22,
+            0.312,
+            0.2
+          ],
+          "at": [
+            0,
+            0.458,
+            0
+          ],
+          "material": "coarse-cloth"
+        },
+        {
+          "id": "belt",
+          "part": "torso",
+          "size": [
+            0.22,
+            0.0624,
+            0.204
+          ],
+          "at": [
+            0.0,
+            0.3382,
+            0.0
+          ],
+          "material": "rust"
+        },
+        {
+          "id": "stinger",
+          "part": "stinger",
+          "size": [
+            0.042,
+            0.3125,
+            0.042
+          ],
+          "at": [
+            0.145,
+            0.4642,
+            0.025
+          ],
+          "material": "rust",
+          "rot": [
+            0.0,
+            0.0,
+            -0.16
+          ]
+        },
+        {
+          "id": "sac",
+          "part": "sac",
+          "size": [
+            0.1584,
+            0.1622,
+            0.068
+          ],
+          "at": [
+            0.0,
+            0.4393,
+            0.112
+          ],
+          "material": "scales"
+        },
+        {
+          "id": "arm",
+          "part": "arm",
+          "size": [
+            0.07,
+            0.25,
+            0.08
+          ],
+          "at": [
+            0.139,
+            0.489,
+            0.0
+          ],
+          "material": "coarse-cloth",
+          "rot": [
+            0.0,
+            0.0,
+            -0.12
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "mandible",
+          "part": "mandible",
+          "size": [
+            0.0374,
+            0.0684,
+            0.048
+          ],
+          "at": [
+            0.0505,
+            0.5034,
+            0.196
+          ],
+          "material": "rust",
+          "rot": [
+            0.12,
+            0.0,
+            0.0
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "shoulder",
+          "part": "shoulder",
+          "size": [
+            0.078,
+            0.0675,
+            0.0864
+          ],
+          "at": [
+            0.139,
+            0.5882,
+            0.0
+          ],
+          "material": "moss",
+          "mirror": "x"
+        },
+        {
+          "id": "stinger-tip",
+          "part": "stinger",
+          "size": [
+            0.075,
+            0.0813,
+            0.075
+          ],
+          "at": [
+            0.125,
+            0.6105,
+            0.025
+          ],
+          "material": "moss",
+          "rot": [
+            0.0,
+            0.0,
+            -0.16
+          ]
+        },
+        {
+          "id": "head",
+          "part": "head",
+          "size": [
+            0.187,
+            0.342,
+            0.16
+          ],
+          "at": [
+            0,
+            0.785,
+            0.04
+          ],
+          "rot": [
+            -0.12,
+            0,
+            0
+          ],
+          "material": "bone"
+        },
+        {
+          "id": "eye",
+          "part": "eye",
+          "size": [
+            0.075,
+            0.075,
+            0.025
+          ],
+          "at": [
+            0.105,
+            0.825,
+            0.135
+          ],
+          "material": "moss",
+          "mirror": "x"
+        },
+        {
+          "id": "hood-tail",
+          "part": "hood",
+          "size": [
+            0.2312,
+            0.144,
+            0.1056
+          ],
+          "at": [
+            0.0,
+            0.885,
+            -0.1512
+          ],
+          "material": "moss"
+        },
+        {
+          "id": "hood",
+          "part": "hood",
+          "size": [
+            0.34,
+            0.16,
+            0.22
+          ],
+          "at": [
+            0,
+            0.93,
+            -0.05
+          ],
+          "material": "moss"
+        },
+        {
+          "id": "horn",
+          "part": "horn",
+          "size": [
+            0.062,
+            0.092,
+            0.062
+          ],
+          "at": [
+            0.085,
+            0.952,
+            0.02
+          ],
+          "material": "rust",
+          "mirror": "x"
+        }
       ],
-      "texelDensity": { "moss": 1.0, "coarse-cloth": 1.0, "bone": 1.25, "rust": 0.75, "scales": 1.0 }
+      "texelDensity": {
+        "moss": 1.0,
+        "coarse-cloth": 1.0,
+        "bone": 1.25,
+        "rust": 0.75,
+        "scales": 1.0
+      }
     },
     "forgeborn-imp": {
-      "planVersion": 3,
+      "planVersion": 4,
       "race": "forgeborn",
       "role": "imp",
       "heightCells": 1.08,
-      "footprint": [0.52, 0.52],
-      "axes": { "headScale": 1.5, "legShorten": 0.32, "eyeScale": 1.7, "hornSpread": 0.16, "hunch": 0.06 },
-      "materials": ["rust", "scales", "bone", "moss", "coarse-cloth"],
+      "footprint": [
+        0.52,
+        0.52
+      ],
+      "axes": {
+        "headScale": 1.5,
+        "legShorten": 0.32,
+        "eyeScale": 1.7,
+        "hornSpread": 0.16,
+        "hunch": 0.06
+      },
+      "materials": [
+        "rust",
+        "scales",
+        "bone",
+        "moss",
+        "coarse-cloth"
+      ],
       "trim": "rust",
       "boxes": [
-        { "id": "legs", "part": "legs", "size": [0.36, 0.354, 0.26], "at": [0, 0.177, 0], "material": "rust" },
-        { "id": "torso", "part": "torso", "size": [0.44, 0.288, 0.32], "at": [0, 0.498, 0], "material": "scales" },
-        { "id": "arm", "part": "arm", "size": [0.08, 0.23, 0.128], "at": [0.221, 0.527, 0], "rot": [0, 0, -0.12], "material": "scales", "mirror": "x" },
-        { "id": "head", "part": "head", "size": [0.36, 0.266, 0.28], "at": [0, 0.775, 0.015], "rot": [-0.04, 0, 0], "material": "bone" },
-        { "id": "eye", "part": "eye", "size": [0.085, 0.085, 0.025], "at": [0.15, 0.842, 0.17], "material": "moss", "mirror": "x" },
-        { "id": "horn", "part": "horn", "size": [0.078, 0.156, 0.078], "at": [0.12, 0.981, 0], "material": "rust", "mirror": "x" }
+        {
+          "id": "legs",
+          "part": "legs",
+          "size": [
+            0.1512,
+            0.354,
+            0.2132
+          ],
+          "at": [
+            0.1008,
+            0.177,
+            0.0
+          ],
+          "material": "rust",
+          "mirror": "x"
+        },
+        {
+          "id": "foots",
+          "part": "foot",
+          "size": [
+            0.1996,
+            0.085,
+            0.2942
+          ],
+          "at": [
+            0.1008,
+            0.15578,
+            0.0469
+          ],
+          "material": "scales",
+          "mirror": "x"
+        },
+        {
+          "id": "hand",
+          "part": "hand",
+          "size": [
+            0.046,
+            0.0782,
+            0.1216
+          ],
+          "at": [
+            0.214,
+            0.3849,
+            0.004
+          ],
+          "material": "bone",
+          "rot": [
+            0.0,
+            0.0,
+            -0.06
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "torso",
+          "part": "torso",
+          "size": [
+            0.44,
+            0.288,
+            0.32
+          ],
+          "at": [
+            0,
+            0.498,
+            0
+          ],
+          "material": "scales"
+        },
+        {
+          "id": "pick",
+          "part": "pick",
+          "size": [
+            0.038,
+            0.3105,
+            0.038
+          ],
+          "at": [
+            0.23,
+            0.5128,
+            0.02
+          ],
+          "material": "rust",
+          "rot": [
+            0.0,
+            0.0,
+            -0.12
+          ]
+        },
+        {
+          "id": "belt",
+          "part": "torso",
+          "size": [
+            0.44,
+            0.0576,
+            0.3264
+          ],
+          "at": [
+            0.0,
+            0.3878,
+            0.0
+          ],
+          "material": "rust"
+        },
+        {
+          "id": "pouch",
+          "part": "pouch",
+          "size": [
+            0.132,
+            0.0979,
+            0.05
+          ],
+          "at": [
+            -0.1232,
+            0.4462,
+            0.185
+          ],
+          "material": "scales"
+        },
+        {
+          "id": "arm",
+          "part": "arm",
+          "size": [
+            0.08,
+            0.23,
+            0.128
+          ],
+          "at": [
+            0.214,
+            0.527,
+            0.0
+          ],
+          "material": "scales",
+          "rot": [
+            0.0,
+            0.0,
+            -0.12
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "jaw",
+          "part": "jaw",
+          "size": [
+            0.2088,
+            0.0505,
+            0.1288
+          ],
+          "at": [
+            0.0,
+            0.5622,
+            0.233
+          ],
+          "material": "rust"
+        },
+        {
+          "id": "shoulder",
+          "part": "shoulder",
+          "size": [
+            0.088,
+            0.0621,
+            0.1382
+          ],
+          "at": [
+            0.214,
+            0.619,
+            0.0
+          ],
+          "material": "rust",
+          "mirror": "x"
+        },
+        {
+          "id": "pick-head",
+          "part": "pick",
+          "size": [
+            0.16,
+            0.05,
+            0.055
+          ],
+          "at": [
+            0.215,
+            0.653,
+            0.02
+          ],
+          "material": "scales",
+          "rot": [
+            0.0,
+            0.0,
+            -0.12
+          ]
+        },
+        {
+          "id": "head",
+          "part": "head",
+          "size": [
+            0.36,
+            0.266,
+            0.28
+          ],
+          "at": [
+            0,
+            0.775,
+            0.015
+          ],
+          "rot": [
+            -0.04,
+            0,
+            0
+          ],
+          "material": "bone"
+        },
+        {
+          "id": "eye",
+          "part": "eye",
+          "size": [
+            0.085,
+            0.085,
+            0.025
+          ],
+          "at": [
+            0.15,
+            0.842,
+            0.17
+          ],
+          "material": "moss",
+          "mirror": "x"
+        },
+        {
+          "id": "horn",
+          "part": "horn",
+          "size": [
+            0.078,
+            0.156,
+            0.078
+          ],
+          "at": [
+            0.12,
+            0.981,
+            0
+          ],
+          "material": "rust",
+          "mirror": "x"
+        },
+        {
+          "id": "brow",
+          "part": "helm",
+          "size": [
+            0.3456,
+            0.0452,
+            0.1232
+          ],
+          "at": [
+            0.0,
+            0.9925,
+            0.029
+          ],
+          "material": "rust"
+        }
       ],
-      "texelDensity": { "rust": 0.75, "coarse-cloth": 1.0, "bone": 1.25, "scales": 1.0, "moss": 1.0 }
+      "texelDensity": {
+        "rust": 0.75,
+        "coarse-cloth": 1.0,
+        "bone": 1.25,
+        "scales": 1.0,
+        "moss": 1.0
+      }
     },
     "forgeborn-beetle": {
-      "planVersion": 3,
+      "planVersion": 4,
       "race": "forgeborn",
       "role": "beetle",
       "heightCells": 1.24,
-      "footprint": [0.72, 0.58],
-      "axes": { "headScale": 1.35, "legShorten": 0.3, "eyeScale": 1.8, "hornSpread": 0.0, "hunch": 0.08 },
-      "materials": ["rust", "scales", "bone", "moss"],
+      "footprint": [
+        0.72,
+        0.58
+      ],
+      "axes": {
+        "headScale": 1.35,
+        "legShorten": 0.3,
+        "eyeScale": 1.8,
+        "hornSpread": 0.0,
+        "hunch": 0.08
+      },
+      "materials": [
+        "rust",
+        "scales",
+        "bone",
+        "moss"
+      ],
       "trim": "rust",
       "boxes": [
-        { "id": "leg-front", "part": "legs", "size": [0.16, 0.234, 0.16], "at": [0.26, 0.117, -0.14], "material": "rust", "mirror": "x" },
-        { "id": "leg-rear", "part": "legs", "size": [0.18, 0.258, 0.18], "at": [0.28, 0.129, 0.16], "material": "rust", "mirror": "x" },
-        { "id": "shell", "part": "torso", "size": [0.72, 0.3, 0.6], "at": [0, 0.378, 0.02], "material": "scales" },
-        { "id": "arm", "part": "arm", "size": [0.08, 0.208, 0.208], "at": [0.3, 0.404, 0.102], "rot": [0, 0, -0.12], "material": "scales", "mirror": "x" },
-        { "id": "head", "part": "head", "size": [0.36, 0.332, 0.26], "at": [0, 0.674, 0.17], "rot": [-0.04, 0, 0], "material": "bone" },
-        { "id": "eye", "part": "eye", "size": [0.09, 0.09, 0.025], "at": [0.14, 0.716, 0.32], "material": "moss", "mirror": "x" }
+        {
+          "id": "leg-front",
+          "part": "legs",
+          "size": [
+            0.16,
+            0.234,
+            0.16
+          ],
+          "at": [
+            0.26,
+            0.117,
+            -0.14
+          ],
+          "material": "rust",
+          "mirror": "x"
+        },
+        {
+          "id": "leg-rear",
+          "part": "legs",
+          "size": [
+            0.18,
+            0.258,
+            0.18
+          ],
+          "at": [
+            0.28,
+            0.129,
+            0.16
+          ],
+          "material": "rust",
+          "mirror": "x"
+        },
+        {
+          "id": "foot-front",
+          "part": "foot",
+          "size": [
+            0.195,
+            0.0562,
+            0.2208
+          ],
+          "at": [
+            0.26,
+            0.1055,
+            -0.1048
+          ],
+          "material": "scales",
+          "mirror": "x"
+        },
+        {
+          "id": "foot-rear",
+          "part": "foot",
+          "size": [
+            0.155,
+            0.0619,
+            0.1758
+          ],
+          "at": [
+            0.28,
+            0.10835,
+            0.1996
+          ],
+          "material": "scales",
+          "mirror": "x"
+        },
+        {
+          "id": "shell",
+          "part": "torso",
+          "size": [
+            0.72,
+            0.3,
+            0.6
+          ],
+          "at": [
+            0,
+            0.378,
+            0.02
+          ],
+          "material": "scales"
+        },
+        {
+          "id": "belt",
+          "part": "torso",
+          "size": [
+            0.72,
+            0.06,
+            0.612
+          ],
+          "at": [
+            0.0,
+            0.263,
+            0.02
+          ],
+          "material": "rust"
+        },
+        {
+          "id": "hand",
+          "part": "hand",
+          "size": [
+            0.06,
+            0.0707,
+            0.1976
+          ],
+          "at": [
+            0.3,
+            0.2766,
+            0.106
+          ],
+          "material": "bone",
+          "rot": [
+            0.0,
+            0.0,
+            -0.06
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "arm",
+          "part": "arm",
+          "size": [
+            0.08,
+            0.208,
+            0.208
+          ],
+          "at": [
+            0.3,
+            0.404,
+            0.102
+          ],
+          "material": "scales",
+          "rot": [
+            0.0,
+            0.0,
+            -0.12
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "mandible",
+          "part": "mandible",
+          "size": [
+            0.0648,
+            0.0564,
+            0.0676
+          ],
+          "at": [
+            0.108,
+            0.4721,
+            0.3555
+          ],
+          "material": "rust",
+          "rot": [
+            0.1,
+            0.0,
+            0.0
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "shoulder",
+          "part": "shoulder",
+          "size": [
+            0.104,
+            0.0562,
+            0.2246
+          ],
+          "at": [
+            0.3,
+            0.4879,
+            0.102
+          ],
+          "material": "rust",
+          "mirror": "x"
+        },
+        {
+          "id": "ridge",
+          "part": "ridge",
+          "size": [
+            0.144,
+            0.15,
+            0.432
+          ],
+          "at": [
+            0.0,
+            0.578,
+            -0.004
+          ],
+          "material": "rust"
+        },
+        {
+          "id": "head",
+          "part": "head",
+          "size": [
+            0.36,
+            0.332,
+            0.26
+          ],
+          "at": [
+            0,
+            0.674,
+            0.17
+          ],
+          "rot": [
+            -0.04,
+            0,
+            0
+          ],
+          "material": "bone"
+        },
+        {
+          "id": "eye",
+          "part": "eye",
+          "size": [
+            0.09,
+            0.09,
+            0.025
+          ],
+          "at": [
+            0.14,
+            0.716,
+            0.32
+          ],
+          "material": "moss",
+          "mirror": "x"
+        },
+        {
+          "id": "head-shell",
+          "part": "shell",
+          "size": [
+            0.3096,
+            0.093,
+            0.1924
+          ],
+          "at": [
+            0.0,
+            0.9114,
+            0.0972
+          ],
+          "material": "bone"
+        },
+        {
+          "id": "brow",
+          "part": "shell",
+          "size": [
+            0.3672,
+            0.0664,
+            0.1248
+          ],
+          "at": [
+            0.0,
+            0.9181,
+            0.0972
+          ],
+          "material": "rust"
+        }
       ],
-      "texelDensity": { "rust": 0.75, "scales": 1.0, "bone": 1.25, "moss": 1.0 }
+      "texelDensity": {
+        "rust": 0.75,
+        "scales": 1.0,
+        "bone": 1.25,
+        "moss": 1.0
+      }
     },
     "forgeborn-spitter": {
-      "planVersion": 3,
+      "planVersion": 4,
       "race": "forgeborn",
       "role": "spitter",
       "heightCells": 1.18,
-      "footprint": [0.46, 0.46],
-      "axes": { "headScale": 1.65, "legShorten": 0.2, "eyeScale": 1.8, "hornSpread": 0.12, "hunch": 0.22 },
-      "materials": ["rust", "scales", "bone", "moss"],
+      "footprint": [
+        0.46,
+        0.46
+      ],
+      "axes": {
+        "headScale": 1.65,
+        "legShorten": 0.2,
+        "eyeScale": 1.8,
+        "hornSpread": 0.12,
+        "hunch": 0.22
+      },
+      "materials": [
+        "rust",
+        "scales",
+        "bone",
+        "moss"
+      ],
       "trim": "rust",
       "boxes": [
-        { "id": "legs", "part": "legs", "size": [0.26, 0.306, 0.22], "at": [0, 0.153, 0], "material": "rust" },
-        { "id": "torso", "part": "torso", "size": [0.3, 0.294, 0.24], "at": [0, 0.453, 0], "material": "scales" },
-        { "id": "arm", "part": "arm", "size": [0.07, 0.236, 0.096], "at": [0.185, 0.482, 0], "rot": [0, 0, -0.12], "material": "scales", "mirror": "x" },
-        { "id": "head", "part": "head", "size": [0.277, 0.368, 0.215], "at": [0, 0.784, 0.04], "rot": [-0.09, 0, 0], "material": "bone" },
-        { "id": "eye", "part": "eye", "size": [0.08, 0.08, 0.025], "at": [0.13, 0.827, 0.162], "material": "moss", "mirror": "x" },
-        { "id": "hood", "part": "hood", "size": [0.34, 0.16, 0.22], "at": [0, 0.93, -0.05], "material": "scales" },
-        { "id": "horn", "part": "horn", "size": [0.062, 0.092, 0.062], "at": [0.1, 0.964, 0.02], "material": "rust", "mirror": "x" }
+        {
+          "id": "legs",
+          "part": "legs",
+          "size": [
+            0.1196,
+            0.306,
+            0.1848
+          ],
+          "at": [
+            0.0754,
+            0.153,
+            0.0
+          ],
+          "material": "rust",
+          "mirror": "x"
+        },
+        {
+          "id": "foots",
+          "part": "foot",
+          "size": [
+            0.1579,
+            0.0734,
+            0.255
+          ],
+          "at": [
+            0.0754,
+            0.09790000000000001,
+            0.0407
+          ],
+          "material": "scales",
+          "mirror": "x"
+        },
+        {
+          "id": "hand",
+          "part": "hand",
+          "size": [
+            0.045,
+            0.0802,
+            0.0912
+          ],
+          "at": [
+            0.185,
+            0.3359,
+            0.004
+          ],
+          "material": "bone",
+          "rot": [
+            0.0,
+            0.0,
+            -0.06
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "torso",
+          "part": "torso",
+          "size": [
+            0.3,
+            0.294,
+            0.24
+          ],
+          "at": [
+            0,
+            0.453,
+            0
+          ],
+          "material": "scales"
+        },
+        {
+          "id": "belt",
+          "part": "torso",
+          "size": [
+            0.3,
+            0.0588,
+            0.2448
+          ],
+          "at": [
+            0.0,
+            0.3404,
+            0.0
+          ],
+          "material": "rust"
+        },
+        {
+          "id": "stinger",
+          "part": "stinger",
+          "size": [
+            0.042,
+            0.295,
+            0.042
+          ],
+          "at": [
+            0.195,
+            0.4593,
+            0.025
+          ],
+          "material": "rust",
+          "rot": [
+            0.0,
+            0.0,
+            -0.16
+          ]
+        },
+        {
+          "id": "sac",
+          "part": "sac",
+          "size": [
+            0.216,
+            0.1529,
+            0.0816
+          ],
+          "at": [
+            0.0,
+            0.4354,
+            0.132
+          ],
+          "material": "scales"
+        },
+        {
+          "id": "arm",
+          "part": "arm",
+          "size": [
+            0.07,
+            0.236,
+            0.096
+          ],
+          "at": [
+            0.185,
+            0.482,
+            0.0
+          ],
+          "material": "scales",
+          "rot": [
+            0.0,
+            0.0,
+            -0.12
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "mandible",
+          "part": "mandible",
+          "size": [
+            0.0554,
+            0.0736,
+            0.0645
+          ],
+          "at": [
+            0.0748,
+            0.5092,
+            0.2294
+          ],
+          "material": "rust",
+          "rot": [
+            0.12,
+            0.0,
+            0.0
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "shoulder",
+          "part": "shoulder",
+          "size": [
+            0.086,
+            0.0637,
+            0.1037
+          ],
+          "at": [
+            0.185,
+            0.5761,
+            0.0
+          ],
+          "material": "rust",
+          "mirror": "x"
+        },
+        {
+          "id": "stinger-tip",
+          "part": "stinger",
+          "size": [
+            0.075,
+            0.08,
+            0.075
+          ],
+          "at": [
+            0.175,
+            0.5968,
+            0.025
+          ],
+          "material": "rust",
+          "rot": [
+            0.0,
+            0.0,
+            -0.16
+          ]
+        },
+        {
+          "id": "head",
+          "part": "head",
+          "size": [
+            0.277,
+            0.368,
+            0.215
+          ],
+          "at": [
+            0,
+            0.784,
+            0.04
+          ],
+          "rot": [
+            -0.09,
+            0,
+            0
+          ],
+          "material": "bone"
+        },
+        {
+          "id": "eye",
+          "part": "eye",
+          "size": [
+            0.08,
+            0.08,
+            0.025
+          ],
+          "at": [
+            0.13,
+            0.827,
+            0.162
+          ],
+          "material": "moss",
+          "mirror": "x"
+        },
+        {
+          "id": "hood-tail",
+          "part": "hood",
+          "size": [
+            0.2312,
+            0.144,
+            0.1056
+          ],
+          "at": [
+            0.0,
+            0.885,
+            -0.1512
+          ],
+          "material": "scales"
+        },
+        {
+          "id": "hood",
+          "part": "hood",
+          "size": [
+            0.34,
+            0.16,
+            0.22
+          ],
+          "at": [
+            0,
+            0.93,
+            -0.05
+          ],
+          "material": "scales"
+        },
+        {
+          "id": "horn",
+          "part": "horn",
+          "size": [
+            0.062,
+            0.092,
+            0.062
+          ],
+          "at": [
+            0.1,
+            0.964,
+            0.02
+          ],
+          "material": "rust",
+          "mirror": "x"
+        }
       ],
-      "texelDensity": { "rust": 0.75, "scales": 1.0, "bone": 1.25, "moss": 1.0 }
+      "texelDensity": {
+        "rust": 0.75,
+        "scales": 1.0,
+        "bone": 1.25,
+        "moss": 1.0
+      }
     },
     "wraithkin-imp": {
-      "planVersion": 3,
+      "planVersion": 4,
       "race": "wraithkin",
       "role": "imp",
       "heightCells": 1.04,
-      "footprint": [0.4, 0.4],
-      "axes": { "headScale": 1.8, "legShorten": 0.12, "eyeScale": 2.1, "hornSpread": 0.14, "hunch": 0.06 },
-      "materials": ["scales", "coarse-cloth", "bone", "moss", "wax"],
+      "footprint": [
+        0.4,
+        0.4
+      ],
+      "axes": {
+        "headScale": 1.8,
+        "legShorten": 0.12,
+        "eyeScale": 2.1,
+        "hornSpread": 0.14,
+        "hunch": 0.06
+      },
+      "materials": [
+        "scales",
+        "coarse-cloth",
+        "bone",
+        "moss",
+        "wax"
+      ],
       "trim": "wax",
       "boxes": [
-        { "id": "legs", "part": "legs", "size": [0.26, 0.316, 0.2], "at": [0, 0.158, 0], "material": "moss" },
-        { "id": "torso", "part": "torso", "size": [0.3, 0.334, 0.24], "at": [0, 0.483, 0], "material": "coarse-cloth" },
-        { "id": "arm", "part": "arm", "size": [0.08, 0.268, 0.096], "at": [0.165, 0.516, 0], "rot": [0, 0, -0.12], "material": "coarse-cloth", "mirror": "x" },
-        { "id": "head", "part": "head", "size": [0.183, 0.246, 0.16], "at": [0, 0.773, 0.015], "rot": [-0.03, 0, 0], "material": "bone" },
-        { "id": "eye", "part": "eye", "size": [0.075, 0.075, 0.025], "at": [0.085, 0.835, 0.11], "material": "moss", "mirror": "x" },
-        { "id": "horn", "part": "horn", "size": [0.075, 0.182, 0.075], "at": [0.085, 0.977, 0], "material": "scales", "mirror": "x" }
+        {
+          "id": "legs",
+          "part": "legs",
+          "size": [
+            0.1092,
+            0.316,
+            0.164
+          ],
+          "at": [
+            0.0728,
+            0.158,
+            0.0
+          ],
+          "material": "moss",
+          "mirror": "x"
+        },
+        {
+          "id": "foots",
+          "part": "foot",
+          "size": [
+            0.1441,
+            0.0758,
+            0.2263
+          ],
+          "at": [
+            0.0728,
+            0.07582,
+            0.0361
+          ],
+          "material": "scales",
+          "mirror": "x"
+        },
+        {
+          "id": "hand",
+          "part": "hand",
+          "size": [
+            0.046,
+            0.0911,
+            0.0912
+          ],
+          "at": [
+            0.154,
+            0.3484,
+            0.004
+          ],
+          "material": "bone",
+          "rot": [
+            0.0,
+            0.0,
+            -0.06
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "torso",
+          "part": "torso",
+          "size": [
+            0.3,
+            0.334,
+            0.24
+          ],
+          "at": [
+            0,
+            0.483,
+            0
+          ],
+          "material": "coarse-cloth"
+        },
+        {
+          "id": "pick",
+          "part": "pick",
+          "size": [
+            0.038,
+            0.3618,
+            0.038
+          ],
+          "at": [
+            0.17,
+            0.4974,
+            0.02
+          ],
+          "material": "wax",
+          "rot": [
+            0.0,
+            0.0,
+            -0.12
+          ]
+        },
+        {
+          "id": "belt",
+          "part": "torso",
+          "size": [
+            0.3,
+            0.0668,
+            0.2448
+          ],
+          "at": [
+            0.0,
+            0.3544,
+            0.0
+          ],
+          "material": "wax"
+        },
+        {
+          "id": "pouch",
+          "part": "pouch",
+          "size": [
+            0.09,
+            0.1136,
+            0.05
+          ],
+          "at": [
+            -0.084,
+            0.4229,
+            0.145
+          ],
+          "material": "scales"
+        },
+        {
+          "id": "arm",
+          "part": "arm",
+          "size": [
+            0.08,
+            0.268,
+            0.096
+          ],
+          "at": [
+            0.154,
+            0.516,
+            0.0
+          ],
+          "material": "coarse-cloth",
+          "rot": [
+            0.0,
+            0.0,
+            -0.12
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "jaw",
+          "part": "jaw",
+          "size": [
+            0.1061,
+            0.0467,
+            0.0736
+          ],
+          "at": [
+            0.0,
+            0.5402,
+            0.167
+          ],
+          "material": "wax"
+        },
+        {
+          "id": "shoulder",
+          "part": "shoulder",
+          "size": [
+            0.088,
+            0.0724,
+            0.1037
+          ],
+          "at": [
+            0.154,
+            0.6218,
+            0.0
+          ],
+          "material": "wax",
+          "mirror": "x"
+        },
+        {
+          "id": "pick-head",
+          "part": "pick",
+          "size": [
+            0.144,
+            0.05,
+            0.055
+          ],
+          "at": [
+            0.155,
+            0.6633,
+            0.02
+          ],
+          "material": "scales",
+          "rot": [
+            0.0,
+            0.0,
+            -0.12
+          ]
+        },
+        {
+          "id": "head",
+          "part": "head",
+          "size": [
+            0.183,
+            0.246,
+            0.16
+          ],
+          "at": [
+            0,
+            0.773,
+            0.015
+          ],
+          "rot": [
+            -0.03,
+            0,
+            0
+          ],
+          "material": "bone"
+        },
+        {
+          "id": "eye",
+          "part": "eye",
+          "size": [
+            0.075,
+            0.075,
+            0.025
+          ],
+          "at": [
+            0.085,
+            0.835,
+            0.11
+          ],
+          "material": "moss",
+          "mirror": "x"
+        },
+        {
+          "id": "horn",
+          "part": "horn",
+          "size": [
+            0.075,
+            0.182,
+            0.075
+          ],
+          "at": [
+            0.085,
+            0.977,
+            0
+          ],
+          "material": "scales",
+          "mirror": "x"
+        },
+        {
+          "id": "brow",
+          "part": "helm",
+          "size": [
+            0.1757,
+            0.0418,
+            0.0704
+          ],
+          "at": [
+            0.0,
+            1.0124,
+            0.023
+          ],
+          "material": "wax"
+        }
       ],
-      "texelDensity": { "bone": 1.25, "coarse-cloth": 1.0, "wax": 1.5, "scales": 1.0, "moss": 1.0 }
+      "texelDensity": {
+        "bone": 1.25,
+        "coarse-cloth": 1.0,
+        "wax": 1.5,
+        "scales": 1.0,
+        "moss": 1.0
+      }
     },
     "wraithkin-beetle": {
-      "planVersion": 3,
+      "planVersion": 4,
       "race": "wraithkin",
       "role": "beetle",
       "heightCells": 1.2,
-      "footprint": [0.62, 0.5],
-      "axes": { "headScale": 1.6, "legShorten": 0.12, "eyeScale": 2.1, "hornSpread": 0.0, "hunch": 0.1 },
-      "materials": ["scales", "coarse-cloth", "bone", "moss", "wax"],
+      "footprint": [
+        0.62,
+        0.5
+      ],
+      "axes": {
+        "headScale": 1.6,
+        "legShorten": 0.12,
+        "eyeScale": 2.1,
+        "hornSpread": 0.0,
+        "hunch": 0.1
+      },
+      "materials": [
+        "scales",
+        "coarse-cloth",
+        "bone",
+        "moss",
+        "wax"
+      ],
       "trim": "wax",
       "boxes": [
-        { "id": "leg-front", "part": "legs", "size": [0.16, 0.22, 0.16], "at": [0.22, 0.11, -0.11], "material": "scales", "mirror": "x" },
-        { "id": "leg-rear", "part": "legs", "size": [0.18, 0.242, 0.18], "at": [0.24, 0.121, 0.13], "material": "scales", "mirror": "x" },
-        { "id": "shell", "part": "torso", "size": [0.64, 0.32, 0.54], "at": [0, 0.385, 0.02], "material": "coarse-cloth" },
-        { "id": "arm", "part": "arm", "size": [0.08, 0.244, 0.176], "at": [0.24, 0.416, 0.096], "rot": [0, 0, -0.12], "material": "coarse-cloth", "mirror": "x" },
-        { "id": "head", "part": "head", "size": [0.32, 0.302, 0.26], "at": [0, 0.689, 0.16], "rot": [-0.06, 0, 0], "material": "bone" },
-        { "id": "eye", "part": "eye", "size": [0.09, 0.09, 0.025], "at": [0.14, 0.727, 0.31], "material": "moss", "mirror": "x" }
+        {
+          "id": "leg-front",
+          "part": "legs",
+          "size": [
+            0.16,
+            0.22,
+            0.16
+          ],
+          "at": [
+            0.22,
+            0.11,
+            -0.11
+          ],
+          "material": "scales",
+          "mirror": "x"
+        },
+        {
+          "id": "leg-rear",
+          "part": "legs",
+          "size": [
+            0.18,
+            0.242,
+            0.18
+          ],
+          "at": [
+            0.24,
+            0.121,
+            0.13
+          ],
+          "material": "scales",
+          "mirror": "x"
+        },
+        {
+          "id": "foot-front",
+          "part": "foot",
+          "size": [
+            0.175,
+            0.0528,
+            0.2208
+          ],
+          "at": [
+            0.22,
+            0.055439999999999996,
+            -0.0748
+          ],
+          "material": "scales",
+          "mirror": "x"
+        },
+        {
+          "id": "foot-rear",
+          "part": "foot",
+          "size": [
+            0.135,
+            0.0581,
+            0.1558
+          ],
+          "at": [
+            0.24,
+            0.058089999999999996,
+            0.1696
+          ],
+          "material": "scales",
+          "mirror": "x"
+        },
+        {
+          "id": "hand",
+          "part": "hand",
+          "size": [
+            0.07,
+            0.083,
+            0.1672
+          ],
+          "at": [
+            0.24,
+            0.2645,
+            0.1
+          ],
+          "material": "bone",
+          "rot": [
+            0.0,
+            0.0,
+            -0.06
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "shell",
+          "part": "torso",
+          "size": [
+            0.64,
+            0.32,
+            0.54
+          ],
+          "at": [
+            0,
+            0.385,
+            0.02
+          ],
+          "material": "coarse-cloth"
+        },
+        {
+          "id": "belt",
+          "part": "torso",
+          "size": [
+            0.64,
+            0.064,
+            0.5508
+          ],
+          "at": [
+            0.0,
+            0.262,
+            0.02
+          ],
+          "material": "wax"
+        },
+        {
+          "id": "arm",
+          "part": "arm",
+          "size": [
+            0.08,
+            0.244,
+            0.176
+          ],
+          "at": [
+            0.24,
+            0.416,
+            0.096
+          ],
+          "material": "coarse-cloth",
+          "rot": [
+            0.0,
+            0.0,
+            -0.12
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "mandible",
+          "part": "mandible",
+          "size": [
+            0.0576,
+            0.0513,
+            0.0676
+          ],
+          "at": [
+            0.096,
+            0.4671,
+            0.378
+          ],
+          "material": "wax",
+          "rot": [
+            0.1,
+            0.0,
+            0.0
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "shoulder",
+          "part": "shoulder",
+          "size": [
+            0.104,
+            0.0659,
+            0.1901
+          ],
+          "at": [
+            0.24,
+            0.5131,
+            0.096
+          ],
+          "material": "wax",
+          "mirror": "x"
+        },
+        {
+          "id": "ridge",
+          "part": "ridge",
+          "size": [
+            0.128,
+            0.16,
+            0.3888
+          ],
+          "at": [
+            0.0,
+            0.6,
+            -0.0016
+          ],
+          "material": "wax"
+        },
+        {
+          "id": "head",
+          "part": "head",
+          "size": [
+            0.32,
+            0.302,
+            0.26
+          ],
+          "at": [
+            0,
+            0.689,
+            0.16
+          ],
+          "rot": [
+            -0.06,
+            0,
+            0
+          ],
+          "material": "bone"
+        },
+        {
+          "id": "eye",
+          "part": "eye",
+          "size": [
+            0.09,
+            0.09,
+            0.025
+          ],
+          "at": [
+            0.14,
+            0.727,
+            0.31
+          ],
+          "material": "moss",
+          "mirror": "x"
+        },
+        {
+          "id": "head-shell",
+          "part": "shell",
+          "size": [
+            0.2752,
+            0.0846,
+            0.1924
+          ],
+          "at": [
+            0.0,
+            0.9427,
+            0.0872
+          ],
+          "material": "bone"
+        },
+        {
+          "id": "brow",
+          "part": "shell",
+          "size": [
+            0.3264,
+            0.0604,
+            0.1248
+          ],
+          "at": [
+            0.0,
+            0.9506,
+            0.0872
+          ],
+          "material": "wax"
+        }
       ],
-      "texelDensity": { "bone": 1.25, "scales": 1.0, "wax": 1.5, "coarse-cloth": 1.0, "moss": 1.0 }
+      "texelDensity": {
+        "bone": 1.25,
+        "scales": 1.0,
+        "wax": 1.5,
+        "coarse-cloth": 1.0,
+        "moss": 1.0
+      }
     },
     "wraithkin-spitter": {
-      "planVersion": 3,
+      "planVersion": 4,
       "race": "wraithkin",
       "role": "spitter",
       "heightCells": 1.16,
-      "footprint": [0.42, 0.42],
-      "axes": { "headScale": 1.7, "legShorten": 0.06, "eyeScale": 1.9, "hornSpread": 0.12, "hunch": 0.32 },
-      "materials": ["scales", "coarse-cloth", "bone", "moss", "wax"],
+      "footprint": [
+        0.42,
+        0.42
+      ],
+      "axes": {
+        "headScale": 1.7,
+        "legShorten": 0.06,
+        "eyeScale": 1.9,
+        "hornSpread": 0.12,
+        "hunch": 0.32
+      },
+      "materials": [
+        "scales",
+        "coarse-cloth",
+        "bone",
+        "moss",
+        "wax"
+      ],
       "trim": "wax",
       "boxes": [
-        { "id": "legs", "part": "legs", "size": [0.22, 0.276, 0.2], "at": [0, 0.138, 0], "material": "scales" },
-        { "id": "torso", "part": "torso", "size": [0.26, 0.31, 0.22], "at": [0, 0.431, 0], "material": "coarse-cloth" },
-        { "id": "arm", "part": "arm", "size": [0.07, 0.248, 0.088], "at": [0.165, 0.462, 0], "rot": [0, 0, -0.12], "material": "coarse-cloth", "mirror": "x" },
-        { "id": "head", "part": "head", "size": [0.225, 0.366, 0.183], "at": [0, 0.769, 0.04], "rot": [-0.13, 0, 0], "material": "bone" },
-        { "id": "eye", "part": "eye", "size": [0.08, 0.08, 0.025], "at": [0.11, 0.812, 0.147], "material": "moss", "mirror": "x" },
-        { "id": "hood", "part": "hood", "size": [0.34, 0.16, 0.22], "at": [0, 0.93, -0.05], "material": "scales" },
-        { "id": "horn", "part": "horn", "size": [0.062, 0.092, 0.062], "at": [0.095, 0.948, 0.02], "material": "scales", "mirror": "x" }
+        {
+          "id": "legs",
+          "part": "legs",
+          "size": [
+            0.1012,
+            0.276,
+            0.168
+          ],
+          "at": [
+            0.0638,
+            0.138,
+            0.0
+          ],
+          "material": "scales",
+          "mirror": "x"
+        },
+        {
+          "id": "foots",
+          "part": "foot",
+          "size": [
+            0.1336,
+            0.0662,
+            0.2318
+          ],
+          "at": [
+            0.0638,
+            0.049659999999999996,
+            0.037
+          ],
+          "material": "scales",
+          "mirror": "x"
+        },
+        {
+          "id": "hand",
+          "part": "hand",
+          "size": [
+            0.045,
+            0.0843,
+            0.0836
+          ],
+          "at": [
+            0.165,
+            0.3078,
+            0.004
+          ],
+          "material": "bone",
+          "rot": [
+            0.0,
+            0.0,
+            -0.06
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "torso",
+          "part": "torso",
+          "size": [
+            0.26,
+            0.31,
+            0.22
+          ],
+          "at": [
+            0,
+            0.431,
+            0
+          ],
+          "material": "coarse-cloth"
+        },
+        {
+          "id": "belt",
+          "part": "torso",
+          "size": [
+            0.26,
+            0.062,
+            0.2244
+          ],
+          "at": [
+            0.0,
+            0.312,
+            0.0
+          ],
+          "material": "wax"
+        },
+        {
+          "id": "stinger",
+          "part": "stinger",
+          "size": [
+            0.042,
+            0.31,
+            0.042
+          ],
+          "at": [
+            0.175,
+            0.4375,
+            0.025
+          ],
+          "material": "wax",
+          "rot": [
+            0.0,
+            0.0,
+            -0.16
+          ]
+        },
+        {
+          "id": "sac",
+          "part": "sac",
+          "size": [
+            0.1872,
+            0.1612,
+            0.0748
+          ],
+          "at": [
+            0.0,
+            0.4124,
+            0.122
+          ],
+          "material": "scales"
+        },
+        {
+          "id": "arm",
+          "part": "arm",
+          "size": [
+            0.07,
+            0.248,
+            0.088
+          ],
+          "at": [
+            0.165,
+            0.462,
+            0.0
+          ],
+          "material": "coarse-cloth",
+          "rot": [
+            0.0,
+            0.0,
+            -0.12
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "mandible",
+          "part": "mandible",
+          "size": [
+            0.045,
+            0.0732,
+            0.0549
+          ],
+          "at": [
+            0.0608,
+            0.4865,
+            0.2076
+          ],
+          "material": "wax",
+          "rot": [
+            0.12,
+            0.0,
+            0.0
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "shoulder",
+          "part": "shoulder",
+          "size": [
+            0.086,
+            0.067,
+            0.095
+          ],
+          "at": [
+            0.165,
+            0.5605,
+            0.0
+          ],
+          "material": "wax",
+          "mirror": "x"
+        },
+        {
+          "id": "stinger-tip",
+          "part": "stinger",
+          "size": [
+            0.075,
+            0.0806,
+            0.075
+          ],
+          "at": [
+            0.155,
+            0.5825,
+            0.025
+          ],
+          "material": "wax",
+          "rot": [
+            0.0,
+            0.0,
+            -0.16
+          ]
+        },
+        {
+          "id": "head",
+          "part": "head",
+          "size": [
+            0.225,
+            0.366,
+            0.183
+          ],
+          "at": [
+            0,
+            0.769,
+            0.04
+          ],
+          "rot": [
+            -0.13,
+            0,
+            0
+          ],
+          "material": "bone"
+        },
+        {
+          "id": "eye",
+          "part": "eye",
+          "size": [
+            0.08,
+            0.08,
+            0.025
+          ],
+          "at": [
+            0.11,
+            0.812,
+            0.147
+          ],
+          "material": "moss",
+          "mirror": "x"
+        },
+        {
+          "id": "hood-tail",
+          "part": "hood",
+          "size": [
+            0.2312,
+            0.144,
+            0.1056
+          ],
+          "at": [
+            0.0,
+            0.885,
+            -0.1512
+          ],
+          "material": "scales"
+        },
+        {
+          "id": "hood",
+          "part": "hood",
+          "size": [
+            0.34,
+            0.16,
+            0.22
+          ],
+          "at": [
+            0,
+            0.93,
+            -0.05
+          ],
+          "material": "scales"
+        },
+        {
+          "id": "horn",
+          "part": "horn",
+          "size": [
+            0.062,
+            0.092,
+            0.062
+          ],
+          "at": [
+            0.095,
+            0.948,
+            0.02
+          ],
+          "material": "scales",
+          "mirror": "x"
+        }
       ],
-      "texelDensity": { "bone": 1.25, "coarse-cloth": 1.0, "wax": 1.5, "scales": 1.0, "moss": 1.0 }
+      "texelDensity": {
+        "bone": 1.25,
+        "coarse-cloth": 1.0,
+        "wax": 1.5,
+        "scales": 1.0,
+        "moss": 1.0
+      }
     },
     "hero": {
-      "planVersion": 2,
+      "planVersion": 3,
       "race": "hero",
       "role": "hero",
       "heightCells": 1.0,
-      "footprint": [0.82, 0.48],
-      "axes": { "headScale": 1.7, "legShorten": 0.12, "eyeScale": 1.8, "hornSpread": 0.0, "hunch": 0.06 },
-      "materials": ["scales", "gold-leaf", "coarse-cloth", "bone", "moss", "granite"],
+      "footprint": [
+        0.82,
+        0.48
+      ],
+      "axes": {
+        "headScale": 1.7,
+        "legShorten": 0.12,
+        "eyeScale": 1.8,
+        "hornSpread": 0.0,
+        "hunch": 0.06
+      },
+      "materials": [
+        "scales",
+        "gold-leaf",
+        "coarse-cloth",
+        "bone",
+        "moss",
+        "granite"
+      ],
       "trim": "gold-leaf",
       "boxes": [
-        { "id": "legs", "part": "legs", "size": [0.34, 0.34, 0.26], "at": [0, 0.17, 0], "material": "scales" },
-        { "id": "blade", "part": "blade", "size": [0.08, 0.62, 0.06], "at": [0.36, 0.55, 0.02], "rot": [0, 0, -0.12], "material": "scales" },
-        { "id": "shield", "part": "shield", "size": [0.1, 0.42, 0.34], "at": [-0.34, 0.52, 0.02], "rot": [0, 0, 0.08], "material": "gold-leaf" },
-        { "id": "torso", "part": "torso", "size": [0.44, 0.34, 0.3], "at": [0, 0.5, 0], "material": "coarse-cloth" },
-        { "id": "belt", "part": "torso", "size": [0.46, 0.08, 0.32], "at": [0, 0.43, 0], "material": "coarse-cloth" },
-        { "id": "head", "part": "head", "size": [0.28, 0.28, 0.26], "at": [0, 0.82, 0.015], "rot": [-0.04, 0, 0], "material": "bone" },
-        { "id": "eye", "part": "eye", "size": [0.085, 0.085, 0.025], "at": [0.14, 0.86, 0.157], "material": "moss", "mirror": "x" },
-        { "id": "helm", "part": "helm", "size": [0.36, 0.14, 0.3], "at": [0, 1.04, 0.01], "material": "granite" },
-        { "id": "plume", "part": "plume", "size": [0.1, 0.22, 0.12], "at": [0, 1.14, -0.02], "material": "gold-leaf" }
+        {
+          "id": "legs",
+          "part": "legs",
+          "size": [
+            0.34,
+            0.34,
+            0.26
+          ],
+          "at": [
+            0,
+            0.17,
+            0
+          ],
+          "material": "scales"
+        },
+        {
+          "id": "foots",
+          "part": "foot",
+          "size": [
+            0.4488,
+            0.0816,
+            0.3006
+          ],
+          "at": [
+            0.1,
+            0.0816,
+            0.0872
+          ],
+          "material": "scales",
+          "mirror": "x"
+        },
+        {
+          "id": "blade",
+          "part": "blade",
+          "size": [
+            0.08,
+            0.62,
+            0.06
+          ],
+          "at": [
+            0.36,
+            0.55,
+            0.02
+          ],
+          "rot": [
+            0,
+            0,
+            -0.12
+          ],
+          "material": "scales"
+        },
+        {
+          "id": "hand",
+          "part": "hand",
+          "size": [
+            0.1038,
+            0.0902,
+            0.1083
+          ],
+          "at": [
+            0.2596,
+            0.3513,
+            0.004
+          ],
+          "material": "bone",
+          "rot": [
+            0.0,
+            0.0,
+            -0.06
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "shield",
+          "part": "shield",
+          "size": [
+            0.1,
+            0.42,
+            0.34
+          ],
+          "at": [
+            -0.34,
+            0.52,
+            0.02
+          ],
+          "rot": [
+            0,
+            0,
+            0.08
+          ],
+          "material": "gold-leaf"
+        },
+        {
+          "id": "torso",
+          "part": "torso",
+          "size": [
+            0.44,
+            0.34,
+            0.3
+          ],
+          "at": [
+            0,
+            0.5,
+            0
+          ],
+          "material": "coarse-cloth"
+        },
+        {
+          "id": "belt",
+          "part": "torso",
+          "size": [
+            0.44,
+            0.068,
+            0.306
+          ],
+          "at": [
+            0.0,
+            0.369,
+            0.0
+          ],
+          "material": "granite"
+        },
+        {
+          "id": "pouch",
+          "part": "pouch",
+          "size": [
+            0.12,
+            0.12,
+            0.08
+          ],
+          "at": [
+            -0.2,
+            0.4,
+            0.16
+          ],
+          "material": "coarse-cloth"
+        },
+        {
+          "id": "arm",
+          "part": "arm",
+          "size": [
+            0.088,
+            0.2652,
+            0.114
+          ],
+          "at": [
+            0.2596,
+            0.517,
+            0.0
+          ],
+          "material": "scales",
+          "rot": [
+            0.0,
+            0.0,
+            -0.12
+          ],
+          "mirror": "x"
+        },
+        {
+          "id": "shield-boss",
+          "part": "shield",
+          "size": [
+            0.12,
+            0.1176,
+            0.055
+          ],
+          "at": [
+            -0.34,
+            0.54,
+            0.215
+          ],
+          "material": "granite",
+          "rot": [
+            0.0,
+            0.0,
+            0.08
+          ]
+        },
+        {
+          "id": "shoulder",
+          "part": "shoulder",
+          "size": [
+            0.1144,
+            0.0716,
+            0.1231
+          ],
+          "at": [
+            0.2596,
+            0.6218,
+            0.0
+          ],
+          "material": "gold-leaf",
+          "mirror": "x"
+        },
+        {
+          "id": "head",
+          "part": "head",
+          "size": [
+            0.28,
+            0.28,
+            0.26
+          ],
+          "at": [
+            0,
+            0.82,
+            0.015
+          ],
+          "rot": [
+            -0.04,
+            0,
+            0
+          ],
+          "material": "bone"
+        },
+        {
+          "id": "eye",
+          "part": "eye",
+          "size": [
+            0.085,
+            0.085,
+            0.025
+          ],
+          "at": [
+            0.14,
+            0.86,
+            0.157
+          ],
+          "material": "moss",
+          "mirror": "x"
+        },
+        {
+          "id": "blade-tip",
+          "part": "blade",
+          "size": [
+            0.0576,
+            0.1116,
+            0.06
+          ],
+          "at": [
+            0.36,
+            0.8972,
+            0.02
+          ],
+          "material": "scales",
+          "rot": [
+            0.0,
+            0.0,
+            -0.12
+          ]
+        },
+        {
+          "id": "helm",
+          "part": "helm",
+          "size": [
+            0.36,
+            0.14,
+            0.3
+          ],
+          "at": [
+            0,
+            1.04,
+            0.01
+          ],
+          "material": "granite"
+        },
+        {
+          "id": "crest",
+          "part": "crest",
+          "size": [
+            0.06,
+            0.16,
+            0.2
+          ],
+          "at": [
+            0.0,
+            1.1,
+            0.12
+          ],
+          "material": "gold-leaf"
+        },
+        {
+          "id": "plume",
+          "part": "plume",
+          "size": [
+            0.1,
+            0.22,
+            0.12
+          ],
+          "at": [
+            0,
+            1.14,
+            -0.02
+          ],
+          "material": "gold-leaf"
+        }
       ],
-      "texelDensity": { "granite": 0.75, "coarse-cloth": 1.0, "bone": 1.25, "gold-leaf": 1.5, "scales": 1.0, "moss": 1.0 }
+      "texelDensity": {
+        "granite": 0.75,
+        "coarse-cloth": 1.0,
+        "bone": 1.25,
+        "gold-leaf": 1.5,
+        "scales": 1.0,
+        "moss": 1.0
+      }
     },
     "heart": {
       "planVersion": 1,
       "race": "dungeon",
       "role": "heart",
       "heightCells": 1.35,
-      "footprint": [1.05, 1.05],
-      "axes": { "headScale": 1.0, "legShorten": 0.0, "eyeScale": 1.0, "hornSpread": 0.0, "hunch": 0.0 },
-      "materials": ["granite", "scales", "gold-leaf", "rust", "moss", "coarse-cloth", "wax"],
+      "footprint": [
+        1.05,
+        1.05
+      ],
+      "axes": {
+        "headScale": 1.0,
+        "legShorten": 0.0,
+        "eyeScale": 1.0,
+        "hornSpread": 0.0,
+        "hunch": 0.0
+      },
+      "materials": [
+        "granite",
+        "scales",
+        "gold-leaf",
+        "rust",
+        "moss",
+        "coarse-cloth",
+        "wax"
+      ],
       "trim": "gold-leaf",
       "boxes": [
-        { "id": "plinth-base", "part": "plinth", "size": [0.96, 0.16, 0.96], "at": [0, 0.08, 0], "material": "granite" },
-        { "id": "plinth-rune", "part": "plinth", "size": [0.36, 0.06, 0.02], "at": [0, 0.1, 0.49], "material": "gold-leaf" },
-        { "id": "plinth-step", "part": "plinth", "size": [0.78, 0.12, 0.78], "at": [0, 0.22, 0], "material": "granite" },
-        { "id": "plinth-lip", "part": "plinth", "size": [0.88, 0.08, 0.88], "at": [0, 0.32, 0], "material": "scales" },
-        { "id": "flesh-left", "part": "flesh", "size": [0.34, 0.48, 0.4], "at": [-0.19, 0.56, 0], "rot": [0, 0, -0.1], "material": "rust", "mirror": "x" },
-        { "id": "rib-outer", "part": "rib", "size": [0.07, 0.46, 0.08], "at": [0.33, 0.58, 0.2], "rot": [0.1, 0, -0.16], "material": "gold-leaf", "mirror": "x" },
-        { "id": "flesh-rear", "part": "flesh", "size": [0.44, 0.44, 0.3], "at": [0, 0.58, -0.16], "material": "moss" },
-        { "id": "rib-inner", "part": "rib", "size": [0.07, 0.52, 0.08], "at": [0.23, 0.62, 0.25], "rot": [0.08, 0, -0.2], "material": "gold-leaf", "mirror": "x" },
-        { "id": "vein", "part": "vein", "size": [0.05, 0.34, 0.04], "at": [0.12, 0.62, 0.3], "rot": [0.05, 0, -0.12], "material": "coarse-cloth", "mirror": "x" },
-        { "id": "core", "part": "core", "size": [0.26, 0.3, 0.18], "at": [0, 0.63, 0.32], "material": "gold-leaf" },
-        { "id": "core-inner", "part": "core", "size": [0.12, 0.16, 0.06], "at": [0, 0.65, 0.44], "material": "wax" },
-        { "id": "flesh-crown", "part": "flesh", "size": [0.38, 0.22, 0.34], "at": [0, 0.89, 0], "material": "rust" },
-        { "id": "crown-spine", "part": "flesh", "size": [0.12, 0.2, 0.16], "at": [0, 1.04, -0.05], "material": "moss" }
+        {
+          "id": "plinth-base",
+          "part": "plinth",
+          "size": [
+            0.96,
+            0.16,
+            0.96
+          ],
+          "at": [
+            0,
+            0.08,
+            0
+          ],
+          "material": "granite"
+        },
+        {
+          "id": "plinth-rune",
+          "part": "plinth",
+          "size": [
+            0.36,
+            0.06,
+            0.02
+          ],
+          "at": [
+            0,
+            0.1,
+            0.49
+          ],
+          "material": "gold-leaf"
+        },
+        {
+          "id": "plinth-step",
+          "part": "plinth",
+          "size": [
+            0.78,
+            0.12,
+            0.78
+          ],
+          "at": [
+            0,
+            0.22,
+            0
+          ],
+          "material": "granite"
+        },
+        {
+          "id": "plinth-lip",
+          "part": "plinth",
+          "size": [
+            0.88,
+            0.08,
+            0.88
+          ],
+          "at": [
+            0,
+            0.32,
+            0
+          ],
+          "material": "scales"
+        },
+        {
+          "id": "flesh-left",
+          "part": "flesh",
+          "size": [
+            0.34,
+            0.48,
+            0.4
+          ],
+          "at": [
+            -0.19,
+            0.56,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            -0.1
+          ],
+          "material": "rust",
+          "mirror": "x"
+        },
+        {
+          "id": "rib-outer",
+          "part": "rib",
+          "size": [
+            0.07,
+            0.46,
+            0.08
+          ],
+          "at": [
+            0.33,
+            0.58,
+            0.2
+          ],
+          "rot": [
+            0.1,
+            0,
+            -0.16
+          ],
+          "material": "gold-leaf",
+          "mirror": "x"
+        },
+        {
+          "id": "flesh-rear",
+          "part": "flesh",
+          "size": [
+            0.44,
+            0.44,
+            0.3
+          ],
+          "at": [
+            0,
+            0.58,
+            -0.16
+          ],
+          "material": "moss"
+        },
+        {
+          "id": "rib-inner",
+          "part": "rib",
+          "size": [
+            0.07,
+            0.52,
+            0.08
+          ],
+          "at": [
+            0.23,
+            0.62,
+            0.25
+          ],
+          "rot": [
+            0.08,
+            0,
+            -0.2
+          ],
+          "material": "gold-leaf",
+          "mirror": "x"
+        },
+        {
+          "id": "vein",
+          "part": "vein",
+          "size": [
+            0.05,
+            0.34,
+            0.04
+          ],
+          "at": [
+            0.12,
+            0.62,
+            0.3
+          ],
+          "rot": [
+            0.05,
+            0,
+            -0.12
+          ],
+          "material": "coarse-cloth",
+          "mirror": "x"
+        },
+        {
+          "id": "core",
+          "part": "core",
+          "size": [
+            0.26,
+            0.3,
+            0.18
+          ],
+          "at": [
+            0,
+            0.63,
+            0.32
+          ],
+          "material": "gold-leaf"
+        },
+        {
+          "id": "core-inner",
+          "part": "core",
+          "size": [
+            0.12,
+            0.16,
+            0.06
+          ],
+          "at": [
+            0,
+            0.65,
+            0.44
+          ],
+          "material": "wax"
+        },
+        {
+          "id": "flesh-crown",
+          "part": "flesh",
+          "size": [
+            0.38,
+            0.22,
+            0.34
+          ],
+          "at": [
+            0,
+            0.89,
+            0
+          ],
+          "material": "rust"
+        },
+        {
+          "id": "crown-spine",
+          "part": "flesh",
+          "size": [
+            0.12,
+            0.2,
+            0.16
+          ],
+          "at": [
+            0,
+            1.04,
+            -0.05
+          ],
+          "material": "moss"
+        }
       ],
-      "texelDensity": { "granite": 0.75, "scales": 1.0, "gold-leaf": 1.5, "rust": 0.75, "moss": 1.0, "coarse-cloth": 1.0, "wax": 1.5 }
+      "texelDensity": {
+        "granite": 0.75,
+        "scales": 1.0,
+        "gold-leaf": 1.5,
+        "rust": 0.75,
+        "moss": 1.0,
+        "coarse-cloth": 1.0,
+        "wax": 1.5
+      }
     }
   },
-  "aliases": { "hero-ranged": "hero" }
+  "aliases": {
+    "hero-ranged": "hero"
+  }
 }

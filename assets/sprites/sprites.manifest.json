@@ -337,8 +337,8 @@
             1280,
             1440
           ],
-          "bytes": 182688,
-          "sha256": "4b15d8e4fbba7d84718f42fadfd7d5d373683ff4a8953d503220044a8f306269"
+          "bytes": 218482,
+          "sha256": "08da96d02d21187378df5ec9ee9320195071ff802cf3daa95fac4a2e014f504e"
         },
         "beetle": {
           "anchor": [
@@ -492,8 +492,8 @@
             1280,
             1440
           ],
-          "bytes": 182688,
-          "sha256": "4b15d8e4fbba7d84718f42fadfd7d5d373683ff4a8953d503220044a8f306269"
+          "bytes": 218482,
+          "sha256": "08da96d02d21187378df5ec9ee9320195071ff802cf3daa95fac4a2e014f504e"
         },
         "spitter": {
           "anchor": [
@@ -647,8 +647,8 @@
             1280,
             1440
           ],
-          "bytes": 182688,
-          "sha256": "4b15d8e4fbba7d84718f42fadfd7d5d373683ff4a8953d503220044a8f306269"
+          "bytes": 218482,
+          "sha256": "08da96d02d21187378df5ec9ee9320195071ff802cf3daa95fac4a2e014f504e"
         },
         "brood-imp": {
           "anchor": [
@@ -802,8 +802,8 @@
             1280,
             1440
           ],
-          "bytes": 182688,
-          "sha256": "4b15d8e4fbba7d84718f42fadfd7d5d373683ff4a8953d503220044a8f306269"
+          "bytes": 218482,
+          "sha256": "08da96d02d21187378df5ec9ee9320195071ff802cf3daa95fac4a2e014f504e"
         },
         "brood-beetle": {
           "anchor": [
@@ -957,8 +957,8 @@
             1280,
             1440
           ],
-          "bytes": 182688,
-          "sha256": "4b15d8e4fbba7d84718f42fadfd7d5d373683ff4a8953d503220044a8f306269"
+          "bytes": 218482,
+          "sha256": "08da96d02d21187378df5ec9ee9320195071ff802cf3daa95fac4a2e014f504e"
         },
         "brood-spitter": {
           "anchor": [
@@ -1112,8 +1112,8 @@
             1280,
             1440
           ],
-          "bytes": 182688,
-          "sha256": "4b15d8e4fbba7d84718f42fadfd7d5d373683ff4a8953d503220044a8f306269"
+          "bytes": 218482,
+          "sha256": "08da96d02d21187378df5ec9ee9320195071ff802cf3daa95fac4a2e014f504e"
         },
         "forgeborn-imp": {
           "anchor": [
@@ -1267,8 +1267,8 @@
             1280,
             1440
           ],
-          "bytes": 182688,
-          "sha256": "4b15d8e4fbba7d84718f42fadfd7d5d373683ff4a8953d503220044a8f306269"
+          "bytes": 218482,
+          "sha256": "08da96d02d21187378df5ec9ee9320195071ff802cf3daa95fac4a2e014f504e"
         },
         "forgeborn-beetle": {
           "anchor": [
@@ -1422,8 +1422,8 @@
             1280,
             1440
           ],
-          "bytes": 182688,
-          "sha256": "4b15d8e4fbba7d84718f42fadfd7d5d373683ff4a8953d503220044a8f306269"
+          "bytes": 218482,
+          "sha256": "08da96d02d21187378df5ec9ee9320195071ff802cf3daa95fac4a2e014f504e"
         },
         "forgeborn-spitter": {
           "anchor": [
@@ -1577,8 +1577,8 @@
             1280,
             1440
           ],
-          "bytes": 182688,
-          "sha256": "4b15d8e4fbba7d84718f42fadfd7d5d373683ff4a8953d503220044a8f306269"
+          "bytes": 218482,
+          "sha256": "08da96d02d21187378df5ec9ee9320195071ff802cf3daa95fac4a2e014f504e"
         },
         "wraithkin-imp": {
           "anchor": [
@@ -1732,8 +1732,8 @@
             1280,
             1440
           ],
-          "bytes": 182688,
-          "sha256": "4b15d8e4fbba7d84718f42fadfd7d5d373683ff4a8953d503220044a8f306269"
+          "bytes": 218482,
+          "sha256": "08da96d02d21187378df5ec9ee9320195071ff802cf3daa95fac4a2e014f504e"
         },
         "wraithkin-beetle": {
           "anchor": [
@@ -1887,8 +1887,8 @@
             1280,
             1440
           ],
-          "bytes": 182688,
-          "sha256": "4b15d8e4fbba7d84718f42fadfd7d5d373683ff4a8953d503220044a8f306269"
+          "bytes": 218482,
+          "sha256": "08da96d02d21187378df5ec9ee9320195071ff802cf3daa95fac4a2e014f504e"
         },
         "wraithkin-spitter": {
           "anchor": [
@@ -2042,8 +2042,8 @@
             1280,
             1440
           ],
-          "bytes": 182688,
-          "sha256": "4b15d8e4fbba7d84718f42fadfd7d5d373683ff4a8953d503220044a8f306269"
+          "bytes": 218482,
+          "sha256": "08da96d02d21187378df5ec9ee9320195071ff802cf3daa95fac4a2e014f504e"
         },
         "hero": {
           "anchor": [
@@ -2197,8 +2197,8 @@
             1280,
             1440
           ],
-          "bytes": 182688,
-          "sha256": "4b15d8e4fbba7d84718f42fadfd7d5d373683ff4a8953d503220044a8f306269"
+          "bytes": 218482,
+          "sha256": "08da96d02d21187378df5ec9ee9320195071ff802cf3daa95fac4a2e014f504e"
         },
         "heart": {
           "anchor": [
