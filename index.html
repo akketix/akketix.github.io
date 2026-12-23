@@ -113,19 +113,19 @@
       /* HUD overlay: display-only, never intercepts pointer input. The boot
          overlays (z-index 100/200) still cover it while booting. */
       #dkinf-hud {
-        position: fixed;
-        top: 0;
-        left: 0;
-        z-index: 50;
-        pointer-events: none;
-        user-select: none;
-        padding: 0.75rem 1rem;
-        font-family: system-ui, sans-serif;
-        font-size: 0.8rem;
-        line-height: 1.4;
-        color: #e8dcc8;
-        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
-      }
+              position: fixed;
+              top: 0;
+              left: 0;
+              z-index: 50;
+              pointer-events: none;
+              user-select: none;
+              padding: var(--dkinf-space-sm) var(--dkinf-space-md);
+              font-family: system-ui, sans-serif;
+              font-size: var(--dkinf-type-dense);
+              line-height: 1.4;
+              color: var(--dkinf-text);
+              text-shadow: 0 var(--dkinf-space-3xs) var(--dkinf-space-2xs) rgba(0, 0, 0, 0.8);
+            }
       /* ── THE IN-GAME MENU — THE BOTTOM RIBBON ────────────────────────────────────────────────
          The player asks for what DK, WFTO and Dungeons all ship: a persistent bar along the bottom
          edge with a tab per category and a row of priced item buttons. Three rules make it honest:
@@ -139,79 +139,112 @@
          3. THE STATE IS LEGIBLE WITHOUT COLOUR: a button carries `data-ribbon-state` and prints its
             own sentence, and the armed button is also outlined. Colour is never the only channel. */
       :root {
-        --dkinf-ribbon-height: 8.5rem;
-      }
+              /* DAY 6 — THE FRAME'S ONE TYPE SCALE AND ONE SPACING SCALE.
+                 Every HUD, tab, card, legend and front-door rule below reads these. The values are
+                 mirrored by `FRAME_TYPE_SCALE`/`FRAME_SPACE_SCALE` in `ui/Hud.ts`, and a unit clause
+                 reads both homes so a scale cannot drift in one of them. */
+              --dkinf-type-caption: 0.68rem;
+              --dkinf-type-dense: 0.78rem;
+              --dkinf-type-body: 0.85rem;
+              --dkinf-type-lead: 1.05rem;
+              --dkinf-type-heading: 2rem;
+              --dkinf-type-display: clamp(3rem, 9vw, 6rem);
+
+              --dkinf-space-3xs: 0.125rem;
+              --dkinf-space-2xs: 0.25rem;
+              --dkinf-space-xs: 0.5rem;
+              --dkinf-space-sm: 0.75rem;
+              --dkinf-space-md: 1rem;
+              --dkinf-space-lg: 1.5rem;
+              --dkinf-space-xl: 2rem;
+              --dkinf-space-2xl: 3rem;
+
+              /* One accent FAMILY (gold), one text family, and two opaque panel surfaces. Opaque is
+                 the legibility law: a text surface composites over the same colour it names, so the
+                 measured contrast is the contrast a player actually gets over any canvas. */
+              --dkinf-accent: #d4a017;
+              --dkinf-accent-bright: #f0c14b;
+              --dkinf-text: #e8dcc8;
+              --dkinf-text-muted: #bdb2a0;
+              --dkinf-panel: #0a0806;
+              --dkinf-panel-raised: #100d0a;
+              --dkinf-radius-sm: 0.1875rem;
+              --dkinf-radius-md: 0.375rem;
+              --dkinf-grid-label: 11rem;
+
+              --dkinf-ribbon-height: 8.5rem;
+            }
       #dkinf-ribbon {
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        z-index: 54;
-        height: var(--dkinf-ribbon-height);
-        display: flex;
-        flex-direction: column;
-        background: rgba(10, 8, 6, 0.94);
-        border-top: 1px solid rgba(212, 160, 23, 0.45);
-        font-family: system-ui, sans-serif;
-        font-size: 0.74rem;
-        line-height: 1.3;
-        color: #e8dcc8;
-        user-select: none;
-        pointer-events: auto;
-      }
+              position: fixed;
+              left: 0;
+              right: 0;
+              bottom: 0;
+              z-index: 54;
+              height: var(--dkinf-ribbon-height);
+              display: flex;
+              flex-direction: column;
+              background: var(--dkinf-panel);
+              border-top: 1px solid rgba(212, 160, 23, 0.45);
+              font-family: system-ui, sans-serif;
+              font-size: var(--dkinf-type-dense);
+              line-height: 1.3;
+              color: var(--dkinf-text);
+              user-select: none;
+              pointer-events: auto;
+            }
       #dkinf-ribbon:empty {
         display: none;
       }
       #dkinf-ribbon .ribbon-tabs {
-        display: flex;
-        gap: 2px;
-        padding: 3px 6px 0;
-        flex: 0 0 auto;
-      }
-      #dkinf-ribbon .ribbon-tab {
-        font: inherit;
-        color: #cbbfa8;
-        background: rgba(232, 220, 200, 0.06);
-        border: 1px solid rgba(232, 220, 200, 0.18);
-        border-bottom: none;
-        border-radius: 5px 5px 0 0;
-        padding: 3px 10px;
-        cursor: pointer;
-        letter-spacing: 0.03em;
-      }
-      #dkinf-ribbon .ribbon-tab[data-ribbon-active='true'] {
-        color: #0a0806;
-        background: #d4a017;
-        border-color: #d4a017;
-        font-weight: 600;
-      }
-      #dkinf-ribbon .ribbon-items {
-        display: flex;
-        align-items: stretch;
-        gap: 6px;
-        overflow-x: auto;
-        overflow-y: hidden;
-        padding: 6px;
-        flex: 1 1 auto;
-      }
+              display: flex;
+              gap: var(--dkinf-space-3xs);
+              padding: var(--dkinf-space-2xs) var(--dkinf-space-xs) 0;
+              flex: 0 0 auto;
+            }
+            #dkinf-ribbon .ribbon-tab {
+              font: inherit;
+              color: #cbbfa8;
+              background: rgba(232, 220, 200, 0.06);
+              border: 1px solid rgba(232, 220, 200, 0.18);
+              border-bottom: none;
+              border-radius: var(--dkinf-radius-sm) var(--dkinf-radius-sm) 0 0;
+              padding: var(--dkinf-space-3xs) var(--dkinf-space-sm);
+              cursor: pointer;
+              letter-spacing: 0.03em;
+            }
+            #dkinf-ribbon .ribbon-tab[data-ribbon-active='true'] {
+              color: var(--dkinf-panel);
+              background: var(--dkinf-accent);
+              border-color: var(--dkinf-accent);
+              font-weight: 600;
+            }
+            #dkinf-ribbon .ribbon-items {
+              display: flex;
+              align-items: stretch;
+              gap: var(--dkinf-space-xs);
+              overflow-x: auto;
+              overflow-y: hidden;
+              padding: var(--dkinf-space-xs);
+              flex: 1 1 auto;
+            }
       #dkinf-ribbon .ribbon-item {
-        flex: 0 0 auto;
-        display: grid;
-        grid-template-columns: auto auto;
-        grid-template-rows: auto auto auto;
-        column-gap: 8px;
-        align-content: start;
-        min-width: 9.5rem;
-        max-width: 13rem;
-        text-align: left;
-        font: inherit;
-        color: #e8dcc8;
-        background: rgba(232, 220, 200, 0.07);
-        border: 1px solid rgba(232, 220, 200, 0.22);
-        border-radius: 5px;
-        padding: 4px 7px;
-        cursor: pointer;
-      }
+              flex: 0 0 auto;
+              display: grid;
+              grid-template-columns: auto auto;
+              grid-template-rows: auto auto auto;
+              column-gap: var(--dkinf-space-xs);
+              align-content: start;
+              min-width: 9.5rem;
+              max-width: 13rem;
+              text-align: left;
+              font: inherit;
+              color: var(--dkinf-text);
+              background: rgba(232, 220, 200, 0.07);
+              border: 1px solid rgba(232, 220, 200, 0.22);
+              border-radius: var(--dkinf-radius-sm);
+              padding: var(--dkinf-space-2xs) var(--dkinf-space-xs);
+              cursor: pointer;
+            }
       #dkinf-ribbon .ribbon-item:hover {
         background: rgba(232, 220, 200, 0.15);
       }
@@ -230,54 +263,154 @@
         outline-offset: -2px;
       }
       #dkinf-ribbon .ribbon-item-name {
-        grid-column: 1;
-        grid-row: 1;
-        font-weight: 600;
-        color: #f0c14b;
-      }
-      #dkinf-ribbon .ribbon-item-price {
-        grid-column: 1;
-        grid-row: 2;
-      }
-      #dkinf-ribbon .ribbon-item-key {
-        grid-column: 2;
-        grid-row: 1;
-        justify-self: end;
-        font: inherit;
-        color: #f0c14b;
-        border: 1px solid rgba(240, 193, 75, 0.5);
-        border-radius: 3px;
-        padding: 0 4px;
-      }
-      #dkinf-ribbon .ribbon-item-state {
-        grid-column: 1 / span 2;
-        grid-row: 3;
-        color: #cbbfa8;
-        font-size: 0.68rem;
-      }
+              grid-column: 1;
+              grid-row: 1;
+              font-weight: 600;
+              color: var(--dkinf-accent-bright);
+            }
+            #dkinf-ribbon .ribbon-item-price {
+              grid-column: 1;
+              grid-row: 2;
+            }
+            #dkinf-ribbon .ribbon-item-key {
+              grid-column: 2;
+              grid-row: 1;
+              justify-self: end;
+              font: inherit;
+              color: var(--dkinf-accent-bright);
+              border: 1px solid rgba(240, 193, 75, 0.5);
+              border-radius: var(--dkinf-radius-sm);
+              padding: 0 var(--dkinf-space-2xs);
+            }
+            #dkinf-ribbon .ribbon-item-state {
+              grid-column: 1 / span 2;
+              grid-row: 3;
+              color: #cbbfa8;
+              font-size: var(--dkinf-type-caption);
+            }
       #dkinf-hud .hud-summary {
-        margin-bottom: 0.35rem;
-        color: #d4a017;
-        letter-spacing: 0.04em;
+              margin-bottom: var(--dkinf-space-2xs);
+              color: var(--dkinf-accent);
+              letter-spacing: 0.04em;
+            }
+            /* ── DAY 6: THE PLAYING HUD IS FOUR LABEL/VALUE LINES, NOT A LOG ─────────────────────────
+               The composer in `ui/Hud.ts` fixes the order (seat, stores, forces, clock); this CSS fixes
+               the shape: one line per row, one type step, one accent, and no wrapping. The old seat
+               rows live in the collapsed `? seats` ledger, and prices/spells/tiers in `? costs`, so
+               neither is status and neither can push the playing HUD past four lines. */
+            #dkinf-hud .hud-status {
+                    display: flex;
+                    flex-direction: column;
+                    gap: var(--dkinf-space-3xs);
+                    max-width: min(34rem, 36vw);
+                    padding: var(--dkinf-space-2xs) var(--dkinf-space-xs);
+                    border-radius: var(--dkinf-radius-sm);
+                    background: var(--dkinf-panel);
+                    font-size: var(--dkinf-type-dense);
+                    font-variant-numeric: tabular-nums;
+                  }
+            #dkinf-hud .hud-status-line {
+              display: flex;
+              align-items: baseline;
+              gap: var(--dkinf-space-sm);
+              min-width: 0;
+              white-space: nowrap;
+              overflow: hidden;
+              text-overflow: ellipsis;
+            }
+            #dkinf-hud .hud-status-line[hidden] {
+              display: none;
+            }
+            #dkinf-hud .hud-status-line .hud-summary {
+              flex: 0 1 auto;
+              margin: 0;
+              overflow: hidden;
+              text-overflow: ellipsis;
+            }
+            #dkinf-hud .hud-status-segment {
+              display: inline-flex;
+              align-items: baseline;
+              gap: 0.25em;
+              min-width: 0;
+              overflow: hidden;
+              text-overflow: ellipsis;
+            }
+            #dkinf-hud .hud-status-segment[hidden] {
+        display: none;
       }
-      #dkinf-hud .hud-players {
-        list-style: none;
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-      }
-      #dkinf-hud .hud-row {
-        display: flex;
-        gap: 0.75rem;
-        padding: 2px 6px;
-        border-radius: 3px;
-        background: rgba(10, 8, 6, 0.55);
-      }
-      #dkinf-hud .hud-row.eliminated {
-        color: #fca5a5;
-        opacity: 0.45;
-        text-decoration: line-through;
-      }
+      #dkinf-hud .hud-status-label {
+              color: var(--dkinf-accent);
+              letter-spacing: 0.04em;
+            }
+            #dkinf-hud .hud-status-value {
+              color: var(--dkinf-text);
+            }
+            /* The two reference disclosures. The summary is a real native control, so it takes the
+               pointer (the HUD root does not) and keyboard activation for free. */
+            #dkinf-hud .hud-costs,
+            #dkinf-hud .hud-seats {
+              max-width: min(34rem, 36vw);
+              margin-top: var(--dkinf-space-2xs);
+              font-size: var(--dkinf-type-dense);
+            }
+            #dkinf-hud .hud-costs > summary,
+            #dkinf-hud .hud-seats > summary {
+              display: list-item;
+              width: fit-content;
+              padding: var(--dkinf-space-3xs) var(--dkinf-space-2xs);
+              border-radius: var(--dkinf-radius-sm);
+              color: var(--dkinf-accent-bright);
+              background: var(--dkinf-panel);
+              cursor: pointer;
+              pointer-events: auto;
+              user-select: none;
+            }
+            #dkinf-hud .hud-costs > summary:hover,
+            #dkinf-hud .hud-seats > summary:hover {
+              background: var(--dkinf-panel-raised);
+            }
+            #dkinf-hud .hud-costs-body,
+            #dkinf-hud .hud-seats-body {
+              max-height: 40vh;
+              overflow: auto;
+              margin-top: var(--dkinf-space-3xs);
+              padding: var(--dkinf-space-xs) var(--dkinf-space-sm);
+              border-left: 1px solid var(--dkinf-accent);
+              border-radius: var(--dkinf-radius-sm);
+              background: var(--dkinf-panel);
+              pointer-events: auto;
+            }
+            #dkinf-hud .hud-events {
+                    display: flex;
+                    flex-direction: column;
+                    gap: var(--dkinf-space-3xs);
+                    max-width: min(34rem, 36vw);
+                    margin-top: var(--dkinf-space-2xs);
+                    border-radius: var(--dkinf-radius-sm);
+                    background: var(--dkinf-panel);
+                  }
+            #dkinf-hud .hud-events:empty {
+              display: none;
+            }
+            #dkinf-hud .hud-players {
+              list-style: none;
+              display: flex;
+              flex-direction: column;
+              gap: var(--dkinf-space-3xs);
+            }
+            #dkinf-hud .hud-row {
+              display: flex;
+              flex-wrap: wrap;
+              gap: var(--dkinf-space-sm);
+              padding: var(--dkinf-space-3xs) var(--dkinf-space-2xs);
+              border-radius: var(--dkinf-radius-sm);
+              background: var(--dkinf-panel);
+            }
+            #dkinf-hud .hud-row.eliminated {
+              color: #fca5a5;
+              opacity: 0.7;
+              text-decoration: line-through;
+            }
       #dkinf-hud .hud-slot {
         min-width: 3.5rem;
       }
@@ -294,65 +427,65 @@
             the module toggles it, so a page that never clicked a body carries an `hidden` empty div
             — absent from the accessibility tree and from every pixel. */
       #dkinf-creature-panel {
-        position: fixed;
-        top: 0.75rem;
-        right: 0.75rem;
-        z-index: 53;
-        width: 17rem;
-        max-height: calc(100vh - var(--dkinf-ribbon-height) - 1.5rem);
-        overflow-y: auto;
-        padding: 0.5rem 0.75rem;
-        border: 1px solid rgba(212, 160, 23, 0.45);
-        border-radius: 6px;
-        background: rgba(10, 8, 6, 0.92);
-        color: #e8dcc8;
-        font-family: system-ui, sans-serif;
-        font-size: 0.76rem;
-        line-height: 1.4;
-        user-select: text;
-        pointer-events: auto;
-      }
+              position: fixed;
+              top: var(--dkinf-space-sm);
+              right: var(--dkinf-space-sm);
+              z-index: 53;
+              width: 17rem;
+              max-height: calc(100vh - var(--dkinf-ribbon-height) - var(--dkinf-space-md));
+              overflow-y: auto;
+              padding: var(--dkinf-space-xs) var(--dkinf-space-sm);
+              border: 1px solid rgba(212, 160, 23, 0.45);
+              border-radius: var(--dkinf-radius-md);
+              background: var(--dkinf-panel-raised);
+              color: var(--dkinf-text);
+              font-family: system-ui, sans-serif;
+              font-size: var(--dkinf-type-dense);
+              line-height: 1.4;
+              user-select: text;
+              pointer-events: auto;
+            }
       #dkinf-creature-panel[hidden] {
         display: none;
       }
       #dkinf-creature-panel .creature-panel-title {
-        color: #f0c14b;
-        font-weight: 600;
-        letter-spacing: 0.03em;
-        margin-bottom: 0.2rem;
-      }
-      #dkinf-creature-panel .creature-panel-refusal {
-        color: #fca5a5;
-        font-weight: 600;
-        margin-bottom: 0.2rem;
-      }
-      #dkinf-creature-panel .creature-panel-rows {
-        display: flex;
-        flex-direction: column;
-        gap: 1px;
-      }
-      #dkinf-creature-panel .creature-panel-row {
-        display: flex;
-        gap: 0.5rem;
-        align-items: baseline;
-      }
-      #dkinf-creature-panel .creature-panel-label {
-        flex: 0 0 5.5rem;
-        color: #d4a017;
-      }
-      #dkinf-creature-panel .creature-panel-value {
-        flex: 1 1 auto;
-      }
-      #dkinf-creature-panel .creature-panel-close {
-        margin-top: 0.4rem;
-        font: inherit;
-        color: #e8dcc8;
-        background: rgba(232, 220, 200, 0.12);
-        border: 1px solid rgba(232, 220, 200, 0.35);
-        border-radius: 4px;
-        padding: 0.15rem 0.6rem;
-        cursor: pointer;
-      }
+              color: var(--dkinf-accent-bright);
+              font-weight: 600;
+              letter-spacing: 0.03em;
+              margin-bottom: var(--dkinf-space-3xs);
+            }
+            #dkinf-creature-panel .creature-panel-refusal {
+              color: #fca5a5;
+              font-weight: 600;
+              margin-bottom: var(--dkinf-space-3xs);
+            }
+            #dkinf-creature-panel .creature-panel-rows {
+              display: flex;
+              flex-direction: column;
+              gap: var(--dkinf-space-3xs);
+            }
+            #dkinf-creature-panel .creature-panel-row {
+              display: flex;
+              gap: var(--dkinf-space-xs);
+              align-items: baseline;
+            }
+            #dkinf-creature-panel .creature-panel-label {
+              flex: 0 0 5.5rem;
+              color: var(--dkinf-accent);
+            }
+            #dkinf-creature-panel .creature-panel-value {
+              flex: 1 1 auto;
+            }
+            #dkinf-creature-panel .creature-panel-close {
+              margin-top: var(--dkinf-space-2xs);
+              font: inherit;
+              color: var(--dkinf-text);
+              background: rgba(232, 220, 200, 0.12);
+              border: 1px solid rgba(232, 220, 200, 0.35);
+              border-radius: var(--dkinf-radius-sm);
+              padding: var(--dkinf-space-3xs) var(--dkinf-space-sm);
+              cursor: pointer;
+            }
       #dkinf-creature-panel .creature-panel-close:hover {
         background: rgba(232, 220, 200, 0.22);
       }
@@ -366,21 +499,23 @@
          there (a player who releases must recognise the screen they left); `pointer-events` is already
          off for the whole HUD, so nothing here can take a click. */
       #dkinf-hud[data-possession='true'] .hud-summary,
-      #dkinf-hud[data-possession='true'] .hud-players,
-      #dkinf-hud[data-possession='true'] .hud-prices,
-      #dkinf-hud[data-possession='true'] .hud-spells,
-      #dkinf-hud[data-possession='true'] .hud-build,
-      #dkinf-hud[data-possession='true'] .hud-targets {
-        opacity: 0.2;
-      }
+            #dkinf-hud[data-possession='true'] .hud-status-line > *,
+            #dkinf-hud[data-possession='true'] .hud-players,
+            #dkinf-hud[data-possession='true'] .hud-prices,
+            #dkinf-hud[data-possession='true'] .hud-spells,
+            #dkinf-hud[data-possession='true'] .hud-build,
+            #dkinf-hud[data-possession='true'] .hud-targets,
+            #dkinf-hud[data-possession='true'] .hud-events {
+              opacity: 0.49;
+            }
       /* …and what it DOES see keeps full contrast and gets a mark so the mode is legible at a glance. */
       #dkinf-hud .hud-possession {
-        margin: 0.2rem 0 0.35rem;
-        padding: 2px 6px;
-        border-left: 2px solid #f0c14b;
-        background: rgba(10, 8, 6, 0.72);
-        color: #f0c14b;
-      }
+              margin: var(--dkinf-space-3xs) 0 var(--dkinf-space-2xs);
+              padding: var(--dkinf-space-3xs) var(--dkinf-space-xs);
+              border-left: 2px solid var(--dkinf-accent-bright);
+              background: var(--dkinf-panel);
+              color: var(--dkinf-accent-bright);
+            }
       /* THE TUTORIAL (the page half of the curriculum). Same palette and pointer discipline as the
          legend: it is a reading surface, so `pointer-events: none` keeps every click on the board.
          Top-RIGHT — the HUD owns the top-left and the legend + minimap own the bottom-left, so the
@@ -388,41 +523,41 @@
          overlays, so a match verdict still outranks it. `hidden` is set on the container by the
          panel whenever no step is current (the pre-tutorial page drew nothing here). */
       #dkinf-tutorial {
-        position: fixed;
-        top: 0;
-        right: 0;
-        z-index: 51;
-        max-width: 26rem;
-        padding: 0.6rem 0.75rem;
-        border-bottom: 1px solid rgba(212, 160, 23, 0.35);
-        border-left: 1px solid rgba(212, 160, 23, 0.35);
-        border-bottom-left-radius: 6px;
-        border-top-left-radius: 6px;
-        background: rgba(10, 8, 6, 0.92);
-        font-family: system-ui, sans-serif;
-        font-size: 0.78rem;
-        line-height: 1.45;
-        color: #e8dcc8;
-        pointer-events: none;
-        user-select: none;
-      }
+              position: fixed;
+              top: 0;
+              right: 0;
+              z-index: 51;
+              max-width: 26rem;
+              padding: var(--dkinf-space-sm) var(--dkinf-space-sm);
+              border-bottom: 1px solid rgba(212, 160, 23, 0.35);
+              border-left: 1px solid rgba(212, 160, 23, 0.35);
+              border-bottom-left-radius: var(--dkinf-radius-md);
+              border-top-left-radius: var(--dkinf-radius-md);
+              background: var(--dkinf-panel);
+              font-family: system-ui, sans-serif;
+              font-size: var(--dkinf-type-dense);
+              line-height: 1.45;
+              color: var(--dkinf-text);
+              pointer-events: none;
+              user-select: none;
+            }
       #dkinf-tutorial[hidden] {
         display: none;
       }
       #dkinf-tutorial .tutorial-head {
-        color: #d4a017;
-        letter-spacing: 0.04em;
-      }
-      #dkinf-tutorial .tutorial-keys {
-        color: #f0c14b;
-        font-weight: 600;
-      }
-      /* The wait line: a step that is LOCKED says what it waits on, in the gate's own words. It is
-         a different colour from the key so a player can tell "do this" from "not yet". */
-      #dkinf-tutorial .tutorial-wait {
-        color: #f0c14b;
-        opacity: 0.8;
-      }
+              color: var(--dkinf-accent);
+              letter-spacing: 0.04em;
+            }
+            #dkinf-tutorial .tutorial-keys {
+              color: var(--dkinf-accent-bright);
+              font-weight: 600;
+            }
+            /* The wait line: a step that is LOCKED says what it waits on, in the gate's own words. It is
+               a different colour from the key so a player can tell "do this" from "not yet". */
+            #dkinf-tutorial .tutorial-wait {
+              color: var(--dkinf-accent-bright);
+              opacity: 0.8;
+            }
       #dkinf-tutorial .tutorial-wait[hidden] {
         display: none;
       }
@@ -452,53 +587,53 @@
            is the narrow-viewport allowance: a phone may overlay, but the panel never leaves the
            screen. The panel is fixed, so "push" is impossible; this is the cover bound. */
         max-width: min(22rem, 90vw);
-        padding: 0.5rem 0.75rem;
-        border-top: 1px solid rgba(212, 160, 23, 0.35);
-        border-right: 1px solid rgba(212, 160, 23, 0.35);
-        border-top-right-radius: 6px;
-        background: rgba(10, 8, 6, 0.92);
-        font-family: system-ui, sans-serif;
-        font-size: 0.78rem;
-        line-height: 1.45;
-        color: #e8dcc8;
-        pointer-events: none;
-        user-select: none;
-      }
+                padding: var(--dkinf-space-xs) var(--dkinf-space-sm);
+                border-top: 1px solid rgba(212, 160, 23, 0.35);
+                border-right: 1px solid rgba(212, 160, 23, 0.35);
+                border-top-right-radius: var(--dkinf-radius-md);
+                background: rgba(10, 8, 6, 0.92);
+                font-family: system-ui, sans-serif;
+                font-size: var(--dkinf-type-dense);
+                line-height: 1.45;
+                color: #e8dcc8;
+                pointer-events: none;
+                user-select: none;
+              }
       /* COLLAPSED = ONE LINE. The hint is the whole affordance while `data-open` is false:
          `? / — controls`, no list, no second row. Tightening only the closed state's padding keeps
          the open panel's reading measure and takes the resting footprint to about 91px (6.3% of a
          1440px board). The list is `hidden`, so it is also absent from the accessibility tree. */
       #dkinf-controls[data-open='false'] {
-        padding: 0.25rem 0.5rem;
-      }
-      #dkinf-controls .controls-hint {
-        color: #d4a017;
-        letter-spacing: 0.04em;
-      }
-      #dkinf-controls .controls-list {
-        list-style: none;
-        margin-top: 0.25rem;
-        display: flex;
-        flex-direction: column;
-        gap: 1px;
-      }
-      /* `display: flex` above would beat the UA's `[hidden] { display: none }`, so the
-         closed state is spelled out: a closed legend draws NO row (and, because the
-         attribute is `hidden`, it is also absent from the accessibility tree). */
-      #dkinf-controls .controls-list[hidden] {
-        display: none;
-      }
-      #dkinf-controls .controls-row {
-        display: flex;
-        gap: 0.5rem;
-        align-items: baseline;
-      }
-      #dkinf-controls .controls-keys {
-        flex: 0 0 auto;
-        min-width: 7rem;
-        color: #f0c14b;
-        font-weight: 600;
-      }
+              padding: 0.25rem 0.5rem;
+            }
+            #dkinf-controls .controls-hint {
+              color: var(--dkinf-accent);
+              letter-spacing: 0.04em;
+            }
+            #dkinf-controls .controls-list {
+              list-style: none;
+              margin-top: var(--dkinf-space-2xs);
+              display: flex;
+              flex-direction: column;
+              gap: var(--dkinf-space-3xs);
+            }
+            /* `display: flex` above would beat the UA's `[hidden] { display: none }`, so the
+               closed state is spelled out: a closed legend draws NO row (and, because the
+               attribute is `hidden`, it is also absent from the accessibility tree). */
+            #dkinf-controls .controls-list[hidden] {
+              display: none;
+            }
+            #dkinf-controls .controls-row {
+              display: flex;
+              gap: var(--dkinf-space-xs);
+              align-items: baseline;
+            }
+            #dkinf-controls .controls-keys {
+              flex: 0 0 auto;
+              min-width: 7rem;
+              color: #f0c14b;
+              font-weight: 600;
+            }
       #dkinf-controls .controls-key {
         font: inherit;
       }
@@ -508,20 +643,61 @@
       /* The minimap (wave 52): 128 screen pixels for a 64x64 board, one canvas pixel per tile and no
          smoothing — a DIAGRAM, not a picture. z-index 52 sits between the HUD (50) and the legend
          (55), so the legend still covers it when opened. */
-      #dkinf-minimap {
+      /* THE HOVER CARD — the same frame, one type step, one panel, one accent. The component now
+         writes only DYNAMIC geometry (left/top and atlas offsets); every static style is here. */
+      #dkinf-hover-inspector {
         position: fixed;
-        left: 12px;
-        /* ABOVE THE RIBBON — a diagram a player clicks must never be half-covered by the menu. */
-        bottom: calc(var(--dkinf-ribbon-height) + 12px);
-        width: 128px;
-        height: 128px;
-        z-index: 52;
-        image-rendering: pixelated;
-        border: 1px solid rgba(232, 220, 200, 0.25);
-        background: #0a0806;
-        cursor: crosshair;
-        display: block;
+        left: 0;
+        top: 0;
+        z-index: 80;
+        display: none;
+        align-items: flex-start;
+        gap: var(--dkinf-space-xs);
+        max-width: min(18.75rem, 90vw);
+        padding: var(--dkinf-space-xs);
+        border: 1px solid rgba(232, 220, 200, 0.35);
+        border-radius: var(--dkinf-radius-md);
+        background: var(--dkinf-panel-raised);
+        color: var(--dkinf-text);
+        font-family: system-ui, sans-serif;
+        font-size: var(--dkinf-type-dense);
+        line-height: 1.35;
+        pointer-events: none;
+        box-shadow: 0 var(--dkinf-space-3xs) var(--dkinf-space-md) rgba(0, 0, 0, 0.45);
       }
+      #dkinf-hover-inspector .dkinf-hover-thumbnail {
+        position: relative;
+        flex: 0 0 auto;
+        width: 3rem;
+        height: 3rem;
+        border-radius: var(--dkinf-radius-sm);
+        overflow: hidden;
+        background: #1a1712;
+      }
+      #dkinf-hover-inspector .dkinf-hover-title {
+        font-weight: 600;
+        margin-bottom: var(--dkinf-space-3xs);
+      }
+      #dkinf-hover-inspector .dkinf-hover-art {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      #dkinf-minimap {
+              position: fixed;
+              left: var(--dkinf-space-sm);
+              /* ABOVE THE RIBBON — a diagram a player clicks must never be half-covered by the menu. */
+              bottom: calc(var(--dkinf-ribbon-height) + var(--dkinf-space-sm));
+              width: calc(var(--dkinf-space-xl) * 4);
+              height: calc(var(--dkinf-space-xl) * 4);
+              z-index: 52;
+              image-rendering: pixelated;
+              border: 1px solid rgba(232, 220, 200, 0.25);
+              background: var(--dkinf-panel);
+              cursor: crosshair;
+              display: block;
+            }
       /* Lobby overlay (wave 11A): hidden by default; the mount owner adds
          `.visible` once the relay lobby snapshot exists. It IS interactive
          (seat picks, ready toggles), so it takes pointer input back from the
@@ -774,67 +950,84 @@
          non-title route. Colour pairs are the page's own: #f0c14b on #0a0806 is 11.8:1, #e8dcc8 is
          14.8:1, and the #bdb2a0 hint text is 9.1:1 — all above WCAG AA. */
       #dkinf-front-door {
-        position: fixed;
-        inset: 0;
-        z-index: 150;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: auto;
-        padding: 2rem;
-        background:
-          radial-gradient(circle at 50% 28%, rgba(212, 160, 23, 0.12), transparent 62%),
-          #0a0806;
-        color: #e8dcc8;
-        font-family: system-ui, sans-serif;
-      }
-      #dkinf-front-door .front-door-panel {
-        width: min(46rem, 100%);
-        animation: front-door-in 0.35s ease-out both;
-      }
-      @keyframes front-door-in {
-        from {
-          opacity: 0;
-          transform: translateY(8px);
-        }
-        to {
-          opacity: 1;
-          transform: none;
-        }
-      }
-      #dkinf-front-door .front-door-title {
-        color: #f0c14b;
-        font-size: clamp(3rem, 9vw, 6rem);
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        line-height: 1;
-      }
-      #dkinf-front-door .front-door-promise {
-        margin: 0.9rem 0 2rem;
-        max-width: 40rem;
-        font-size: 1.05rem;
-        line-height: 1.45;
-      }
+              position: fixed;
+              inset: 0;
+              z-index: 150;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              overflow: auto;
+              padding: var(--dkinf-space-xl);
+              background:
+                radial-gradient(circle at 50% 28%, rgba(212, 160, 23, 0.12), transparent 62%),
+                var(--dkinf-panel);
+              color: var(--dkinf-text);
+              font-family: system-ui, sans-serif;
+              font-size: var(--dkinf-type-body);
+            }
+            #dkinf-front-door .front-door-panel {
+              width: min(46rem, 100%);
+              animation: front-door-in 0.35s ease-out both;
+            }
+            @keyframes front-door-in {
+              from {
+                opacity: 0;
+                transform: translateY(8px);
+              }
+              to {
+                opacity: 1;
+                transform: none;
+              }
+            }
+            /* THE TITLE IS A TREATMENT, not a large default heading: one accent, the frame's display
+               step, a rule under it, and a two-layer shadow in the existing gold/black palette. */
+            #dkinf-front-door .front-door-title {
+              display: flex;
+              align-items: center;
+              gap: var(--dkinf-space-md);
+              padding-bottom: var(--dkinf-space-sm);
+              border-bottom: 1px solid var(--dkinf-accent);
+              color: var(--dkinf-accent-bright);
+              font-size: var(--dkinf-type-display);
+              font-weight: 700;
+              letter-spacing: 0.14em;
+              line-height: 1;
+              text-shadow:
+                0 var(--dkinf-space-3xs) 0 var(--dkinf-panel),
+                0 0 var(--dkinf-space-lg) rgba(212, 160, 23, 0.35);
+            }
+            #dkinf-front-door .front-door-title::after {
+              content: '';
+              flex: 1 1 auto;
+              height: var(--dkinf-space-3xs);
+              background: linear-gradient(90deg, var(--dkinf-accent), transparent);
+            }
+            #dkinf-front-door .front-door-promise {
+              margin: var(--dkinf-space-sm) 0 var(--dkinf-space-lg);
+              max-width: 40rem;
+              font-size: var(--dkinf-type-lead);
+              line-height: 1.45;
+            }
       #dkinf-front-door .front-door-list,
       #dkinf-front-door .front-door-settings {
         list-style: none;
       }
       #dkinf-front-door .front-door-list {
-        display: flex;
-        flex-direction: column;
-        gap: 0.15rem;
-      }
-      #dkinf-front-door .front-door-item {
-        display: grid;
-        grid-template-columns: 11rem 1fr;
-        gap: 1rem;
-        align-items: baseline;
-        padding: 0.55rem 0.75rem;
-        border-left: 2px solid transparent;
-        border-radius: 4px;
-        color: #e8dcc8;
-        text-decoration: none;
-      }
+              display: flex;
+              flex-direction: column;
+              gap: var(--dkinf-space-3xs);
+            }
+            #dkinf-front-door .front-door-item {
+              display: grid;
+              grid-template-columns: var(--dkinf-grid-label) minmax(0, 1fr);
+              gap: var(--dkinf-space-md);
+              align-items: baseline;
+              padding: var(--dkinf-space-xs) var(--dkinf-space-sm);
+              border-left: 2px solid transparent;
+              border-radius: var(--dkinf-radius-sm);
+              color: var(--dkinf-text);
+              text-decoration: none;
+            }
       #dkinf-front-door .front-door-item:hover {
         background: rgba(232, 220, 200, 0.07);
       }
@@ -849,100 +1042,100 @@
         background: rgba(212, 160, 23, 0.12);
       }
       #dkinf-front-door .front-door-label {
-        color: #f0c14b;
-        font-size: 1.05rem;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-      }
-      #dkinf-front-door .front-door-item-hint {
-        color: #bdb2a0;
-        font-size: 0.85rem;
-        line-height: 1.35;
-      }
-      #dkinf-front-door .front-door-hint {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.35rem;
-        align-items: center;
-        margin-top: 1.75rem;
-        color: #bdb2a0;
-        font-size: 0.8rem;
-      }
-      #dkinf-front-door .front-door-hint > span {
-        margin-right: 0.6rem;
-      }
-      #dkinf-front-door .front-door-separator {
-        opacity: 0.45;
-        margin: 0 0.35rem;
-      }
-      #dkinf-front-door .front-door-key,
-      #dkinf-front-door kbd {
-        display: inline-block;
-        min-width: 1.4rem;
-        padding: 0 0.3rem;
-        border: 1px solid rgba(212, 160, 23, 0.45);
-        border-radius: 3px;
-        color: #f0c14b;
-        font-family: inherit;
-        font-size: 0.78rem;
-        line-height: 1.35;
-        text-align: center;
-      }
-      #dkinf-front-door .front-door-heading {
-        color: #f0c14b;
-        font-size: 2rem;
-        letter-spacing: 0.04em;
-        margin-bottom: 0.5rem;
-      }
-      #dkinf-front-door .front-door-note {
-        max-width: 44rem;
-        margin-bottom: 1.5rem;
-        color: #bdb2a0;
-        font-size: 0.85rem;
-        line-height: 1.45;
-      }
+              color: var(--dkinf-accent-bright);
+              font-size: var(--dkinf-type-lead);
+              font-weight: 600;
+              letter-spacing: 0.04em;
+            }
+            #dkinf-front-door .front-door-item-hint {
+              color: var(--dkinf-text-muted);
+              font-size: var(--dkinf-type-body);
+              line-height: 1.35;
+            }
+            #dkinf-front-door .front-door-hint {
+              display: flex;
+              flex-wrap: wrap;
+              gap: var(--dkinf-space-2xs);
+              align-items: center;
+              margin-top: var(--dkinf-space-lg);
+              color: var(--dkinf-text-muted);
+              font-size: var(--dkinf-type-dense);
+            }
+            #dkinf-front-door .front-door-hint > span {
+              margin-right: var(--dkinf-space-sm);
+            }
+            #dkinf-front-door .front-door-separator {
+              opacity: 0.45;
+              margin: 0 var(--dkinf-space-2xs);
+            }
+            #dkinf-front-door .front-door-key,
+            #dkinf-front-door kbd {
+              display: inline-block;
+              min-width: 1.4rem;
+              padding: 0 var(--dkinf-space-2xs);
+              border: 1px solid rgba(212, 160, 23, 0.45);
+              border-radius: var(--dkinf-radius-sm);
+              color: var(--dkinf-accent-bright);
+              font-family: inherit;
+              font-size: var(--dkinf-type-dense);
+              line-height: 1.35;
+              text-align: center;
+            }
+            #dkinf-front-door .front-door-heading {
+              color: var(--dkinf-accent-bright);
+              font-size: var(--dkinf-type-heading);
+              letter-spacing: 0.04em;
+              margin-bottom: var(--dkinf-space-xs);
+            }
+            #dkinf-front-door .front-door-note {
+              max-width: 44rem;
+              margin-bottom: var(--dkinf-space-md);
+              color: var(--dkinf-text-muted);
+              font-size: var(--dkinf-type-body);
+              line-height: 1.45;
+            }
       /* 2026-12-05 — THE GENERATED SCORE'S ONE VISIBLE FAILURE. A track the browser cannot decode is
          printed beside the promise in the menu's own colours (warm, small, no dialog), because the
          title screen's music is the only thing on this page that can fail without a control to
          explain it. */
       #dkinf-front-door .front-door-audio-error {
-        max-width: 44rem;
-        margin-bottom: 1rem;
-        padding: 0.5rem 0.75rem;
-        border-left: 3px solid #c0563b;
-        background: rgba(192, 86, 59, 0.12);
-        color: #e8dcc8;
-        font-size: 0.8rem;
-        line-height: 1.45;
-      }
+              max-width: 44rem;
+              margin-bottom: var(--dkinf-space-md);
+              padding: var(--dkinf-space-xs) var(--dkinf-space-sm);
+              border-left: 3px solid #c0563b;
+              background: rgba(192, 86, 59, 0.12);
+              color: var(--dkinf-text);
+              font-size: var(--dkinf-type-dense);
+              line-height: 1.45;
+            }
       #dkinf-front-door .front-door-settings {
-        display: grid;
-        gap: 0.75rem;
-        max-width: 46rem;
-      }
-      #dkinf-front-door .front-door-setting {
-        display: grid;
-        grid-template-columns: 11rem 1fr;
-        gap: 0.35rem 1rem;
-        align-items: center;
-        padding: 0.5rem 0;
-        border-bottom: 1px solid rgba(232, 220, 200, 0.14);
-      }
-      #dkinf-front-door .front-door-setting-label {
-        color: #f0c14b;
-        font-weight: 600;
-      }
-      #dkinf-front-door .front-door-setting-field {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-      }
-      #dkinf-front-door .front-door-setting-note {
-        grid-column: 2;
-        color: #bdb2a0;
-        font-size: 0.78rem;
-        line-height: 1.35;
-      }
+              display: grid;
+              gap: var(--dkinf-space-sm);
+              max-width: 46rem;
+            }
+            #dkinf-front-door .front-door-setting {
+              display: grid;
+              grid-template-columns: var(--dkinf-grid-label) minmax(0, 1fr);
+              gap: var(--dkinf-space-2xs) var(--dkinf-space-md);
+              align-items: center;
+              padding: var(--dkinf-space-xs) 0;
+              border-bottom: 1px solid rgba(232, 220, 200, 0.14);
+            }
+            #dkinf-front-door .front-door-setting-label {
+              color: var(--dkinf-accent-bright);
+              font-weight: 600;
+            }
+            #dkinf-front-door .front-door-setting-field {
+              display: flex;
+              align-items: center;
+              gap: var(--dkinf-space-sm);
+            }
+            #dkinf-front-door .front-door-setting-note {
+              grid-column: 2;
+              color: var(--dkinf-text-muted);
+              font-size: var(--dkinf-type-dense);
+              line-height: 1.35;
+            }
       #dkinf-front-door input[type='range'] {
         width: 16rem;
         max-width: 100%;
@@ -960,81 +1153,81 @@
         outline-offset: 2px;
       }
       #dkinf-front-door select {
-        font: inherit;
-        color: #e8dcc8;
-        background: rgba(232, 220, 200, 0.08);
-        border: 1px solid rgba(212, 160, 23, 0.35);
-        border-radius: 4px;
-        padding: 2px 6px;
-      }
-      #dkinf-front-door .front-door-setting-value {
-        min-width: 6rem;
-        color: #e8dcc8;
-      }
+              font: inherit;
+              color: var(--dkinf-text);
+              background: rgba(232, 220, 200, 0.08);
+              border: 1px solid rgba(212, 160, 23, 0.35);
+              border-radius: var(--dkinf-radius-sm);
+              padding: var(--dkinf-space-3xs) var(--dkinf-space-xs);
+            }
+            #dkinf-front-door .front-door-setting-value {
+              min-width: 6rem;
+              color: var(--dkinf-text);
+            }
       #dkinf-front-door .front-door-setting-keys .front-door-setting-note {
-        grid-column: auto;
-        margin-top: 0.3rem;
-      }
+              grid-column: auto;
+              margin-top: var(--dkinf-space-2xs);
+            }
       #dkinf-front-door .front-door-howto {
-        max-height: calc(100vh - 16rem);
-        overflow: auto;
-        display: grid;
-        gap: 0.35rem;
-        padding-left: 1.4rem;
-      }
-      #dkinf-front-door .front-door-howto-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.55rem;
-        align-items: baseline;
-        padding: 0.25rem 0.15rem;
-      }
-      #dkinf-front-door .front-door-howto-family {
-        min-width: 5.2rem;
-        color: #8a8172;
-        font-size: 0.65rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-      #dkinf-front-door .front-door-howto-keys {
-        min-width: 4.5rem;
-      }
-      #dkinf-front-door .front-door-howto-sentence {
-        flex: 1 1 20rem;
-        font-size: 0.88rem;
-        line-height: 1.4;
-      }
-      #dkinf-front-door .front-door-howto-count {
-        color: #d4a017;
-        font-size: 0.8rem;
-        letter-spacing: 0.04em;
-        margin-bottom: 0.75rem;
-      }
-      #dkinf-front-door .front-door-howto-refusals {
-        margin-top: 1.5rem;
-        color: #bdb2a0;
-        font-size: 0.78rem;
-        line-height: 1.4;
-      }
-      #dkinf-front-door .front-door-howto-refusals h2 {
-        color: #d4a017;
-        font-size: 0.85rem;
-        letter-spacing: 0.04em;
-        margin-bottom: 0.4rem;
-      }
-      #dkinf-front-door .front-door-howto-refusals ul {
-        list-style: none;
-        display: grid;
-        gap: 0.3rem;
-      }
-      #dkinf-front-door .front-door-back {
-        display: inline-block;
-        margin-top: 1.75rem;
-        color: #f0c14b;
-        font-size: 0.85rem;
-        letter-spacing: 0.04em;
-        text-decoration: none;
-      }
+              max-height: calc(100vh - 16rem);
+              overflow: auto;
+              display: grid;
+              gap: var(--dkinf-space-2xs);
+              padding-left: var(--dkinf-space-md);
+            }
+            #dkinf-front-door .front-door-howto-row {
+              display: flex;
+              flex-wrap: wrap;
+              gap: var(--dkinf-space-xs);
+              align-items: baseline;
+              padding: var(--dkinf-space-2xs) var(--dkinf-space-3xs);
+            }
+            #dkinf-front-door .front-door-howto-family {
+              min-width: 5.2rem;
+              color: var(--dkinf-text-muted);
+              font-size: var(--dkinf-type-caption);
+              letter-spacing: 0.08em;
+              text-transform: uppercase;
+            }
+            #dkinf-front-door .front-door-howto-keys {
+              min-width: 4.5rem;
+            }
+            #dkinf-front-door .front-door-howto-sentence {
+              flex: 1 1 20rem;
+              font-size: var(--dkinf-type-body);
+              line-height: 1.4;
+            }
+            #dkinf-front-door .front-door-howto-count {
+              color: var(--dkinf-accent);
+              font-size: var(--dkinf-type-dense);
+              letter-spacing: 0.04em;
+              margin-bottom: var(--dkinf-space-sm);
+            }
+            #dkinf-front-door .front-door-howto-refusals {
+              margin-top: var(--dkinf-space-md);
+              color: var(--dkinf-text-muted);
+              font-size: var(--dkinf-type-dense);
+              line-height: 1.4;
+            }
+            #dkinf-front-door .front-door-howto-refusals h2 {
+              color: var(--dkinf-accent);
+              font-size: var(--dkinf-type-dense);
+              letter-spacing: 0.04em;
+              margin-bottom: var(--dkinf-space-2xs);
+            }
+            #dkinf-front-door .front-door-howto-refusals ul {
+              list-style: none;
+              display: grid;
+              gap: var(--dkinf-space-2xs);
+            }
+            #dkinf-front-door .front-door-back {
+              display: inline-block;
+              margin-top: var(--dkinf-space-lg);
+              color: var(--dkinf-accent-bright);
+              font-size: var(--dkinf-type-body);
+              letter-spacing: 0.04em;
+              text-decoration: none;
+            }
       #dkinf-front-door .front-door-back:hover {
         text-decoration: underline;
       }
@@ -1076,10 +1269,10 @@
       }
     </style>
       <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="/assets/index-BdQlQ0-T.js"></script>
+    <script type="module" crossorigin src="/assets/index-CdtYeiDM.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/babylon-core-BEnW7ZpL.js">
     <link rel="modulepreload" crossorigin href="/assets/substrate-Ddt79YkV.js">
-    <link rel="modulepreload" crossorigin href="/assets/game-8eNcT-zW.js">
+    <link rel="modulepreload" crossorigin href="/assets/game-DPNRPWuL.js">
   </head>
   <body>
     <canvas id="renderCanvas"></canvas>
