@@ -110,6 +110,54 @@
       #dkinf-match-actions button:hover {
         background: rgba(232, 220, 200, 0.22);
       }
+      /* ── THE CONFIGURED-VICTORY CARD ───────────────────────────────────────────────────────────
+         One readout, three outcomes. Every size/space/colour is a `--dkinf-*` frame token: the
+         heading is the frame heading step, the condition the lead step, the sentence the body step.
+         `pointer-events: none` keeps the board clickable so the named input refusal is visible. */
+      #dkinf-victory-card {
+        position: fixed;
+        inset: 0;
+        z-index: 210;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: var(--dkinf-space-lg);
+        pointer-events: none;
+        font-family: system-ui, sans-serif;
+      }
+      #dkinf-victory-card[hidden] {
+        display: none;
+      }
+      #dkinf-victory-card .dkinf-victory-panel {
+        max-width: 42rem;
+        padding: var(--dkinf-space-lg) var(--dkinf-space-xl);
+        text-align: center;
+        color: var(--dkinf-text);
+        background: var(--dkinf-panel-raised);
+        border: 1px solid var(--dkinf-accent);
+        border-radius: var(--dkinf-radius-md);
+        box-shadow: 0 var(--dkinf-space-xs) var(--dkinf-space-lg) rgba(0, 0, 0, 0.65);
+      }
+      #dkinf-victory-card .dkinf-victory-heading {
+        color: var(--dkinf-accent-bright);
+        font-size: var(--dkinf-type-heading);
+        font-weight: 600;
+        letter-spacing: 0.12em;
+      }
+      #dkinf-victory-card[data-outcome='lost'] .dkinf-victory-heading {
+        color: #fca5a5;
+      }
+      #dkinf-victory-card .dkinf-victory-condition {
+        margin-top: var(--dkinf-space-xs);
+        color: var(--dkinf-accent);
+        font-size: var(--dkinf-type-lead);
+      }
+      #dkinf-victory-card .dkinf-victory-sentence {
+        margin-top: var(--dkinf-space-sm);
+        color: var(--dkinf-text);
+        font-size: var(--dkinf-type-body);
+        line-height: 1.5;
+      }
       /* HUD overlay: display-only, never intercepts pointer input. The boot
          overlays (z-index 100/200) still cover it while booting. */
       #dkinf-hud {
@@ -1269,10 +1317,10 @@
       }
     </style>
       <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="/assets/index-CLDN02ce.js"></script>
+    <script type="module" crossorigin src="/assets/index-efquk_lF.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/babylon-core-BEnW7ZpL.js">
     <link rel="modulepreload" crossorigin href="/assets/substrate-Ddt79YkV.js">
-    <link rel="modulepreload" crossorigin href="/assets/game-DYnOwDZ_.js">
+    <link rel="modulepreload" crossorigin href="/assets/game-CCmTlxWU.js">
   </head>
   <body>
     <canvas id="renderCanvas"></canvas>
